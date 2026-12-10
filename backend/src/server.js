@@ -37,7 +37,12 @@ const app = createApp(env, transporter);
 // Solo desarrollo local: sirve el formulario y permite probar fetch sin CORS.
 if (process.env.NODE_ENV !== 'production') {
   const { default: express } = await import('express');
-  app.use(express.static(fileURLToPath(new URL('../frontend/', import.meta.url))));
+
+  app.use(
+    express.static(
+      fileURLToPath(new URL('../../frontend/', import.meta.url))
+    )
+  );
 }
 const server = app.listen(env.PORT, '127.0.0.1', () => {
   console.info(`ITELE: http://127.0.0.1:${env.PORT} · correo: ${env.MAIL_MODE}`);

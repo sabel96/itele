@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <!-- Título y descripción de esta página -->
 <title>ITE e IEE en León | Inspección de edificios · ITELE</title>
@@ -874,7 +876,7 @@
           <div class="contact-alternatives">
             <p class="contact-alternatives-label">También puedes contactar directamente</p>
             <div class="contact-links">
-              <a class="contact-link" href="tel:+34XXXXXXXXX">
+              <a class="contact-link" href="tel:+34639207671">
                 <i class="bi bi-telephone" aria-hidden="true"></i>
                 <span>Llamar</span>
               </a>
@@ -882,7 +884,7 @@
                 <i class="bi bi-envelope" aria-hidden="true"></i>
                 <span>Enviar correo</span>
               </a>
-              <a class="contact-link" href="https://wa.me/34XXXXXXXXX" target="_blank" rel="noopener noreferrer">
+              <a class="contact-link" href="https://wa.me/34639207671" target="_blank" rel="noopener noreferrer">
                 <i class="bi bi-whatsapp" aria-hidden="true"></i>
                 <span>WhatsApp</span>
                 <span class="visually-hidden">(se abre en una pestaña nueva)</span>
@@ -893,6 +895,7 @@
           <div class="contact-card contact-card-final">
             <form
               id="formularioContacto"
+              method="post" action="/api/contact"
               aria-describedby="camposObligatorios"
             >
 
@@ -1038,22 +1041,30 @@
               </fieldset>
 
               <div class="contact-submit">
-                <!-- Incorporar la información de privacidad antes de activar el envío -->
+                <div class="visually-hidden" aria-hidden="true">
+                  <label for="website">Deja este campo vacío</label>
+                  <input id="website" name="website" type="text" maxlength="200" tabindex="-1" autocomplete="off">
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="consent" name="consent" required>
+                  <label class="form-check-label" for="consent">
+                    He leído la <a href="./politica-privacidad.html" target="_blank" rel="noopener">política de privacidad</a>
+                    y autorizo el tratamiento de mis datos para atender esta consulta.
+                  </label>
+                </div>
+                <p class="contact-help">Responsable: Abel Saña Reñones. Finalidad: atender tu consulta.
+                  Consulta la información completa sobre el tratamiento de datos y tus derechos en la política de privacidad.</p>
 
                 <button
                   class="btn btn-primary contact-submit-button"
-                  id="probarFormulario"
-                  type="button"
+                  id="enviarFormulario"
+                  type="submit"
                   
                 >
                   Enviar
                   <!-- <span aria-hidden="true">↗</span> -->
                 </button>
-<!-- 
-                <p id="avisoDemo" class="contact-help mb-0">
-                  Vista previa del formulario: puedes probar los campos,
-                  pero todavía no se envían solicitudes
-                </p> -->
+
 
                 <p
                   id="estadoFormulario"
@@ -1066,7 +1077,7 @@
 
             <noscript>
               <p class="contact-help mt-3">
-                Activa JavaScript para probar la validación del formulario
+                Activa JavaScript para enviar el formulario o utiliza los enlaces de teléfono y correo
               </p>
             </noscript>
           </div>
@@ -1106,72 +1117,6 @@
     crossorigin="anonymous"
   ></script>
 
-  <script>
-    // Demostración local: no se transmiten ni guardan datos.
-    const formulario = document.getElementById("formularioContacto");
-    const estado = document.getElementById("estadoFormulario");
-
-    formulario.addEventListener("submit", (event) => event.preventDefault());
-    document.getElementById("probarFormulario").addEventListener("click", () => {
-      if (!formulario.reportValidity()) return;
-      estado.textContent = "Los campos están completos. Esta es una vista previa: no se ha enviado ninguna solicitud";
-    });
-    formulario.addEventListener("input", () => { estado.textContent = ""; });
-
-    const cabecera = document.getElementById("cabecera");
-    const menu = document.getElementById("menuPrincipal");
-    const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    function medirCabecera() {
-      document.documentElement.style.setProperty(
-        "--altura-navbar", `${cabecera.getBoundingClientRect().height}px`
-      );
-    }
-
-    medirCabecera();
-    new ResizeObserver(medirCabecera).observe(cabecera);
-
-    function irA(destino, hash) {
-      medirCabecera();
-      destino.setAttribute("tabindex", "-1");
-      destino.focus({ preventScroll: true });
-      destino.scrollIntoView({
-        block: "start",
-        behavior: reducirMovimiento.matches ? "instant" : "smooth"
-      });
-      if (location.hash !== hash) history.pushState(null, "", hash);
-    }
-
-    document.querySelectorAll('a[href^="#"]').forEach((enlace) => {
-      enlace.addEventListener("click", (event) => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        const hash = enlace.getAttribute("href");
-        const destino = document.getElementById(hash.slice(1));
-        if (!destino) return;
-        event.preventDefault();
-
-        const menuMovil = window.matchMedia("(max-width: 991.98px)").matches;
-        if (menuMovil && window.bootstrap &&
-            (menu.classList.contains("show") || menu.classList.contains("collapsing"))) {
-          const instancia = bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false });
-          menu.addEventListener("hidden.bs.collapse", () => irA(destino, hash), { once: true });
-          if (menu.classList.contains("collapsing") &&
-              document.querySelector(".navbar-toggler").getAttribute("aria-expanded") === "true") {
-            menu.addEventListener("shown.bs.collapse", () => instancia.hide(), { once: true });
-          } else {
-            instancia.hide();
-          }
-        } else {
-          irA(destino, hash);
-        }
-      });
-    });
-
-    window.addEventListener("load", () => {
-      medirCabecera();
-      const destino = document.getElementById(location.hash.slice(1));
-      if (destino) destino.scrollIntoView({ block: "start", behavior: "instant" });
-    });
-  </script>
+  <script src="./js/main.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,6 @@
+/* Avisos del formulario: cargar después de style.css. */
+#formularioContacto .field-error { color: #b42318; font-size: .9rem; line-height: 1.5; margin: .4rem 0 0; }
+#formularioContacto .field-error[hidden] { display: none; }
+#formularioContacto .is-invalid { border-color: #b42318; }
+#formularioContacto .is-invalid:focus { border-color: #b42318; box-shadow: 0 0 0 .2rem rgb(180 35 24 / 15%); }
+#formularioContacto input, #formularioContacto textarea { scroll-margin-block: calc(var(--altura-navbar, 80px) + 1.5rem); }

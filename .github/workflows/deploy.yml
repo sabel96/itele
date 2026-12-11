@@ -1,10 +1,8 @@
 name: Deploy to GitHub Pages
 
 on:
-  # Se ejecuta cada vez que haces push a la rama 'main' (cámbiala a 'master' si es tu caso)
   push:
     branches: [ version-astro ]
-  # Permite lanzar el despliegue manualmente desde la pestaña Actions de GitHub
   workflow_dispatch:
 
 permissions:
@@ -20,6 +18,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Install, build, and upload your site
         uses: withastro/action@v6
+        with:
+          package-manager: npm
 
   deploy:
     needs: build

@@ -21,6 +21,8 @@ jobs:
         with:
           package-manager: npm
           path: ./frontend
+          node-version: 24
+          build-cmd: npm run build:github
 
   deploy:
     needs: build
@@ -32,3 +34,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+

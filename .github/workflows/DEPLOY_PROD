@@ -1,0 +1,40 @@
+name: Compilar para producción
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Compilar para producción
+        run: npm run build
+
+      - name: Guardar archivos compilados
+        uses: actions/upload-artifact@v4
+        with:
+          name: itele-produccion
+          path: frontend/dist/
+          if-no-files-found: error
+          retention-days: 7

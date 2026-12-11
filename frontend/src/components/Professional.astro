@@ -1,3 +1,6 @@
+---
+import { url } from '@/utils/paths';
+---
 <section class="section professional-section" id="profesional" aria-labelledby="titulo-profesional">
       <div class="container">
         <div class="row align-items-center g-4 g-lg-5">
@@ -52,7 +55,8 @@
             </div>
 
             <div class="professional-actions">
-              <a class="btn btn-primary" href="/contacto/">Consultar con Abel</a>
+              <a class="btn btn-primary" href={url('/contacto/')}
+>Consultar con Abel</a>
 
               <a class="contact-link" href="https://www.linkedin.com/in/abel-saña-reñones-8b9b535b?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">
                 <i class="bi bi-linkedin" aria-hidden="true"></i>

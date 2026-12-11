@@ -2,9 +2,12 @@
 import Base from '../layouts/Base.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
+import { url } from '@/utils/paths';
 ---
 <Base title="IEE en León | Informe de Evaluación del Edificio · ITELE" description="Informe de Evaluación del Edificio en León capital y provincia. Visita, informe, explicación del resultado y presentación en el Ayuntamiento." >
-<section class="page-intro"><div class="container"><nav class="breadcrumbs" aria-label="Migas de pan"><a href="/">Inicio</a> / IEE</nav><span class="eyebrow">León capital y provincia</span><h1>Informe de Evaluación del Edificio en León</h1><p class="lead mt-4">Una evaluación del estado de conservación, la accesibilidad y la eficiencia energética del edificio.</p><a class="btn btn-primary" href="/contacto/?servicio=iee">Solicitar presupuesto de IEE</a></div></section><section class="section" id="iee" aria-labelledby="titulo-iee">
+<section class="page-intro"><div class="container"><nav class="breadcrumbs" aria-label="Migas de pan"><a href={url('/')}
+>Inicio</a> / IEE</nav><span class="eyebrow">León capital y provincia</span><h1>Informe de Evaluación del Edificio en León</h1><p class="lead mt-4">Una evaluación del estado de conservación, la accesibilidad y la eficiencia energética del edificio.</p><a class="btn btn-primary" href={url('/contacto/?servicio=iee')}
+>Solicitar presupuesto de IEE</a></div></section><section class="section" id="iee" aria-labelledby="titulo-iee">
       <div class="container">
         <div class="measure mb-5">
           <span class="eyebrow">IEE · Evaluación del edificio</span>
@@ -51,8 +54,10 @@ import CTA from '../components/CTA.astro';
             Revisamos el trámite solicitado y los informes existentes para concretar
             la documentación necesaria
           </p>
-          <a class="btn btn-primary" href="/contacto/">Consúltanos sobre tu IEE</a>
+          <a class="btn btn-primary" href={url('/contacto/')}
+>Consúltanos sobre tu IEE</a>
         </div>
       </div>
-    </section><section class="section"><div class="container"><h2>Qué incluye nuestro trabajo</h2><ol class="mt-4"><li>Visita e inspección del edificio.</li><li>Identificación y clasificación de patologías y defectos constructivos, análisis de sus causas y consecuencias y definición de soluciones.</li><li>Elaboración del informe, explicación del resultado y resolución de dudas.</li><li>Presentación en el Ayuntamiento.</li></ol><p>Los servicios adicionales, como nuevas visitas o trabajos relacionados con reparaciones, se valoran y presupuestan aparte.</p><h2 class="mt-5">Un presupuesto para tu inmueble</h2><p>Indícanos el municipio y la información disponible sobre el edificio. Concretaremos el alcance y el presupuesto antes de comenzar.</p></div></section><FAQ items={[["¿Trabajáis fuera de León capital?", "Sí, atendemos edificios en León capital y toda la provincia. Consulta la disponibilidad para tu municipio."], ["¿Sirve la misma documentación para una ITE y un IEE?", "Revisamos los informes existentes y los requisitos del trámite para determinar qué documentación puede aprovecharse y qué debe completarse."], ["¿Qué ocurre si aparecen deficiencias?", "Te explicamos las deficiencias y las soluciones recogidas en el informe. Los trabajos adicionales se presupuestan aparte."], ["¿Cuánto cuesta?", "El presupuesto es personalizado según el inmueble y el alcance del servicio. Puedes solicitarlo mediante el formulario, por teléfono o por WhatsApp."]]}/><div class="container"><p>Consulta también nuestro <a href="/ite/">servicio de ITE</a>.</p></div><CTA/>
+    </section><section class="section"><div class="container"><h2>Qué incluye nuestro trabajo</h2><ol class="mt-4"><li>Visita e inspección del edificio.</li><li>Identificación y clasificación de patologías y defectos constructivos, análisis de sus causas y consecuencias y definición de soluciones.</li><li>Elaboración del informe, explicación del resultado y resolución de dudas.</li><li>Presentación en el Ayuntamiento.</li></ol><p>Los servicios adicionales, como nuevas visitas o trabajos relacionados con reparaciones, se valoran y presupuestan aparte.</p><h2 class="mt-5">Un presupuesto para tu inmueble</h2><p>Indícanos el municipio y la información disponible sobre el edificio. Concretaremos el alcance y el presupuesto antes de comenzar.</p></div></section><FAQ items={[["¿Trabajáis fuera de León capital?", "Sí, atendemos edificios en León capital y toda la provincia. Consulta la disponibilidad para tu municipio."], ["¿Sirve la misma documentación para una ITE y un IEE?", "Revisamos los informes existentes y los requisitos del trámite para determinar qué documentación puede aprovecharse y qué debe completarse."], ["¿Qué ocurre si aparecen deficiencias?", "Te explicamos las deficiencias y las soluciones recogidas en el informe. Los trabajos adicionales se presupuestan aparte."], ["¿Cuánto cuesta?", "El presupuesto es personalizado según el inmueble y el alcance del servicio. Puedes solicitarlo mediante el formulario, por teléfono o por WhatsApp."]]}/><div class="container"><p>Consulta también nuestro <a href={url('/ite/')}
+>servicio de ITE</a>.</p></div><CTA/>
 </Base>

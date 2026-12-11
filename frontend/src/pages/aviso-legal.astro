@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-
+import { url } from '@/utils/paths';
 ---
 <Base title="Aviso legal | ITELE" description="Identificación del titular y condiciones de uso de ITELE." noindex>
 <div class="legal-wrap">
@@ -19,8 +19,10 @@ Finalidad: La finalidad del Sitio Web es: Arquitecto Técnico</p>
 <section aria-labelledby="legal-2"><h2 id="legal-2">Condiciones de Uso</h2>
 <p>La utilización del Sitio Web le otorga la condición de Usuario, e implica la aceptación completa de todas las cláusulas y condiciones de uso incluidas en las páginas:</p>
 <p>Aviso Legal<br>
-<a href="/privacidad/">Política de Privacidad</a><br>
-<a href="/cookies/">Política de Cookies</a></p>
+<a href={url('/privacidad/')}
+>Política de Privacidad</a><br>
+<a href={url('/cookies/')}
+>Política de Cookies</a></p>
 <p>Si no estuviera conforme con todas y cada una de estas cláusulas y condiciones absténgase de utilizar el Sitio Web.</p>
 <p>El acceso al Sitio Web no supone, en modo alguno, el inicio de una relación comercial con el Titular.</p>
 <p>A través del Sitio Web, el Titular le facilita el acceso y la utilización de diversos contenidos que el Titular y/o sus colaboradores han publicado por medio de Internet.</p>
@@ -31,7 +33,8 @@ Finalidad: La finalidad del Sitio Web es: Arquitecto Técnico</p>
 <p>No obstante, debe ser consciente de que las medidas de seguridad de los sistemas informáticos en Internet no son enteramente fiables y que, por tanto el Titular no puede garantizar la inexistencia de virus u otros elementos que puedan producir alteraciones en los sistemas informáticos (software y hardware) del Usuario o en sus documentos electrónicos y ficheros contenidos en los mismos aunque el Titular pone todos los medios necesarios y toma las medidas de seguridad oportunas para evitar la presencia de estos elementos dañinos.</p>
 </section>
 <section aria-labelledby="legal-4"><h2 id="legal-4">Tratamiento de Datos Personales</h2>
-<p>Puede consultar toda la información relativa al tratamiento de datos personales que recoge el Titular en la página de <a href="/privacidad/">Política de Privacidad</a>.</p>
+<p>Puede consultar toda la información relativa al tratamiento de datos personales que recoge el Titular en la página de <a href={url('/privacidad/')}
+>Política de Privacidad</a>.</p>
 </section>
 <section aria-labelledby="legal-5"><h2 id="legal-5">Contenidos</h2>
 <p>El Titular ha obtenido la información, el contenido multimedia y los materiales incluidos en el Sitio Web de fuentes que considera fiables, pero, si bien ha tomado todas las medidas razonables para asegurar que la información contenida es correcta, el Titular no garantiza que sea exacta, completa o actualizada. El Titular declina expresamente cualquier responsabilidad por error u omisión en la información contenida en las páginas del Sitio Web.</p>
@@ -41,7 +44,8 @@ Finalidad: La finalidad del Sitio Web es: Arquitecto Técnico</p>
 <p>El Titular no es responsable de los daños y perjuicios que pudieran derivarse de la utilización de la información del Sitio Web.</p>
 </section>
 <section aria-labelledby="legal-6"><h2 id="legal-6">Política de cookies</h2>
-<p>Puede consultar toda la información relativa a la política de recogida y tratamiento de las cookies en la página de <a href="/cookies/">Política de Cookies</a>.</p>
+<p>Puede consultar toda la información relativa a la política de recogida y tratamiento de las cookies en la página de <a href={url('/cookies/')}
+>Política de Cookies</a>.</p>
 </section>
 <section aria-labelledby="legal-7"><h2 id="legal-7">Enlaces a otros sitios Web</h2>
 <p>El Titular puede proporcionarle acceso a sitios Web de terceros mediante enlaces con la finalidad exclusiva de informar sobre la existencia de otras fuentes de información en Internet en las que podrá ampliar los datos ofrecidos en el Sitio Web.</p>

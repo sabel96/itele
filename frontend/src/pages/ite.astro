@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import FAQ from "../components/FAQ.astro";
 import CTA from "../components/CTA.astro";
+import { url } from '@/utils/paths';
 ---
 
 <Base
@@ -11,7 +12,8 @@ import CTA from "../components/CTA.astro";
   <section class="page-intro">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Migas de pan">
-        <a href="/">Inicio</a> / ITE
+        <a href={url('/')}
+>Inicio</a> / ITE
       </nav>
       <span class="eyebrow">León capital y provincia</span>
       <h1>Inspección Técnica de Edificios en León</h1>
@@ -19,7 +21,8 @@ import CTA from "../components/CTA.astro";
         Conoce el estado de conservación de tu edificio y las actuaciones que
         necesita
       </p>
-      <a class="btn btn-primary" href="/contacto/?servicio=ite">
+      <a class="btn btn-primary" href={url('/contacto/?servicio=ite')}
+>
         Solicitar presupuesto de ITE
       </a>
     </div>
@@ -83,7 +86,8 @@ import CTA from "../components/CTA.astro";
       </p>
 
       <div class="measure mt-4">
-        <a class="btn btn-primary" href="/contacto/">
+        <a class="btn btn-primary" href={url('/contacto/')}
+>
           Consúltanos sobre tu ITE
         </a>
       </div>
@@ -137,7 +141,8 @@ import CTA from "../components/CTA.astro";
   />
   <div class="container">
     <p>
-      Consulta también nuestro <a href="/iee/">servicio de IEE</a>.
+      Consulta también nuestro <a href={url('/iee/')}
+>servicio de IEE</a>.
     </p>
   </div>
   <CTA />

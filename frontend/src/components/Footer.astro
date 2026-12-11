@@ -1,13 +1,21 @@
+---
+import { url } from '@/utils/paths';
+---
+
 <footer class="site-footer py-5">
   <div class="container">
-    <a class="footer-brand" href="/" aria-label="ITELE, inicio">
+    <a class="footer-brand" href={url('/')}
+ aria-label="ITELE, inicio">
       <span class="brand-name">ITELE<span aria-hidden="true">.</span></span>
     </a>
     <p class="mt-2 mb-3">Inspección y evaluación de edificios · ITE e IEE · León</p>
     <nav aria-label="Información legal">
-      <a href="/aviso-legal/">Aviso legal y condiciones de uso</a>
-      <a href="/privacidad/">Privacidad</a>
-      <a href="/cookies/">Cookies</a>
+      <a href={url('/aviso-legal/')}
+>Aviso legal y condiciones de uso</a>
+      <a href={url('/privacidad/')}
+>Privacidad</a>
+      <a href={url('/cookies/')}
+>Cookies</a>
     </nav>
   </div>
 </footer>

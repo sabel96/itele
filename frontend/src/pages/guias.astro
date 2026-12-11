@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { url } from '@/utils/paths';
 ---
 
 <Base
@@ -27,15 +28,18 @@ import Base from '../layouts/Base.astro';
       </p>
 
       <div class="guide-actions">
-        <a class="contact-link" href="/ite/">
+        <a class="contact-link" href={url('/ite/')}
+>
           Información sobre la ITE
         </a>
 
-        <a class="contact-link" href="/iee/">
+        <a class="contact-link" href={url('/iee/')}
+>
           Información sobre el IEE
         </a>
 
-        <a class="btn btn-primary" href="/contacto/">
+        <a class="btn btn-primary" href={url('/contacto/')}
+>
           Consultar mi caso
         </a>
       </div>

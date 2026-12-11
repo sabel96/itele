@@ -1,9 +1,5 @@
 name: Deploy to GitHub Pages
-uses: withastro/action@v6
-with:
-  package-manager: npm
-  # Cambia 'frontend' por el nombre exacto de la carpeta donde está tu package.json
-  path: ./frontend 
+
 on:
   push:
     branches: [ version-astro ]
@@ -24,6 +20,7 @@ jobs:
         uses: withastro/action@v6
         with:
           package-manager: npm
+          path: ./frontend
 
   deploy:
     needs: build
@@ -34,4 +31,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4 
+        uses: actions/deploy-pages@v4

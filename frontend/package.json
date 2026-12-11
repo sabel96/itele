@@ -3,9 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "dev": "node scripts/astro.mjs production dev",
+    "build": "node scripts/astro.mjs production build",
+    "preview": "node scripts/astro.mjs production preview",
+    "dev:github": "node scripts/astro.mjs github dev",
+    "build:github": "node scripts/astro.mjs github build",
+    "preview:github": "node scripts/astro.mjs github preview",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "astro": "7.5.0",

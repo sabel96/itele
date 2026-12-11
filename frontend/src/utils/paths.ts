@@ -1,5 +1,6 @@
-export function url(path: string) {
-  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-  const cleanPath = path.startsWith('/') ? path : `/${path}`;
-  return `${base}${cleanPath}`;
+import { withBase } from './route-utils.mjs';
+
+/** Rutas internas y archivos de public. No modifica anclas ni URLs externas. */
+export function url(path = '/') {
+  return withBase(path, import.meta.env.BASE_URL);
 }

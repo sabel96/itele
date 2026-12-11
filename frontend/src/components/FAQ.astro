@@ -1,16 +1,39 @@
 ---
-const { items } = Astro.props;
+import questions from '../data/faq.json';
+import { url } from '../utils/paths';
+const { variant = 'ite' } = Astro.props;
+const id = `faq-${variant}`;
+const indices = variant === 'iee' ? [9, 2, 6, 5, 10, 7, 8, 4, 11] : questions.map((_, index) => index);
+const items = indices.map((index) => questions[index]);
 ---
-
-<section class="section">
+<section class="section" id="preguntas" aria-labelledby={`${id}-titulo`}>
   <div class="container">
-    <span class="eyebrow">Resolvemos tus dudas</span>
-    <h2>Preguntas frecuentes</h2>
-    {items.map(([question, answer]) => (
-      <details class="faq-item">
-        <summary>{question}</summary>
-        <p>{answer}</p>
-      </details>
-    ))}
+    <div class="measure mb-5">
+      <span class="eyebrow">Normativa y preguntas frecuentes</span>
+      <h2 id={`${id}-titulo`}>ITE e IEE en León: resolvemos tus dudas</h2>
+      <p>Las respuestas sobre requisitos y plazos se refieren a <strong>León capital</strong> y se basan en la ordenanza municipal publicada el 1 de diciembre de 2025. Para otros municipios de la provincia comprobamos la normativa aplicable.</p>
+      <p class="reference-text"><a href="https://aytoleon.es/es/tu-ayuntamiento/corporaci%C3%B3n/secretaria/Ordenanzas%20Generales/20251201%20Ordenanza%20de%20la%20Inspecci%C3%B3n%20T%C3%A9cnica%20de%20Edificos.pdf" target="_blank" rel="noopener noreferrer">Consultar la ordenanza municipal de ITE del Ayuntamiento de León (PDF)<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a></p>
+    </div>
+    <div class="accordion accordion-flush" id={id}>
+      {items.map(({question, html}, index) => {
+        const answerId = `${id}-respuesta-${index}`;
+        return (
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target={`#${answerId}`} aria-expanded="false" aria-controls={answerId}>{question}</button>
+            </h3>
+            <div id={answerId} class="accordion-collapse collapse" data-bs-parent={`#${id}`}>
+              <!-- HTML editorial local, nunca contenido enviado por visitantes. -->
+              <div class="accordion-body" set:html={html} />
+            </div>
+          </div>
+        );
+      })}
+    </div>
+    <div class="mt-5">
+      <p>Te ayudamos a comprobar qué necesita tu edificio y a preparar su presentación</p>
+      <a class="btn btn-primary" href={url(`/contacto/?servicio=${variant}`)}>Consultar mi caso</a>
+    </div>
+    <noscript><style is:inline>.accordion-collapse.collapse { display: block; }</style></noscript>
   </div>
 </section>

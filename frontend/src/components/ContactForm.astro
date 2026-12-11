@@ -1,5 +1,6 @@
 ---
 import { url } from '@/utils/paths';
+const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT;
 ---
 <section
       class="section contact-section"
@@ -41,9 +42,9 @@ import { url } from '@/utils/paths';
           </div>
 
           <div class="contact-card contact-card-final">
-            <form
+            {contactEndpoint ? <form
               id="formularioContacto"
-              method="post" action="/api/contact"
+              method="post" action={contactEndpoint}
               aria-describedby="camposObligatorios"
             >
 
@@ -188,8 +189,7 @@ import { url } from '@/utils/paths';
                 </div>
               </fieldset>
 
-              <div class="contact-submit"><details class="contact-help"><summary>Información sobre el uso de tus datos</summary><p>Responsable: Abel Saña Reñones. Utilizaremos los datos para atender tu consulta con tu consentimiento. Para gestionar la consulta utilizamos proveedores de alojamiento y correo. Puedes retirar el consentimiento y ejercer tus derechos escribiendo a contacta.itele@gmail.com. <a href={url('/privacidad/')}
- target="_blank" rel="noopener">Información completa de privacidad (nueva pestaña)</a>.</p></details>
+              <div class="contact-submit"><details class="contact-help"><summary>Información sobre el uso de tus datos</summary><p>Responsable: Abel Saña Reñones. Utilizaremos los datos para atender tu consulta con tu consentimiento. Para gestionar la consulta utilizamos proveedores de alojamiento y correo. Puedes retirar el consentimiento y ejercer tus derechos escribiendo a contacta.itele@gmail.com. <a href={url('/privacidad/')} target="_blank" rel="noopener">Información completa de privacidad (nueva pestaña)</a>.</p></details>
                 <div class="visually-hidden" aria-hidden="true">
                   <label for="website">Deja este campo vacío</label>
                   <input id="website" name="website" type="text" maxlength="200" tabindex="-1" autocomplete="off">
@@ -220,7 +220,7 @@ import { url } from '@/utils/paths';
                   aria-live="polite"
                 ></p>
               </div>
-            </form>
+            </form> : <p class="mb-0">Puedes solicitar información o presupuesto por teléfono, correo o WhatsApp mediante los enlaces anteriores.</p>}
 
             <noscript>
               <p class="contact-help mt-3">

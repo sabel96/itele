@@ -12,8 +12,7 @@ import { url } from '@/utils/paths';
   <section class="page-intro">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Migas de pan">
-        <a href={url('/')}
->Inicio</a> / ITE
+        <a href={url('/')} >Inicio</a> / ITE
       </nav>
       <span class="eyebrow">León capital y provincia</span>
       <h1>Inspección Técnica de Edificios en León</h1>
@@ -21,8 +20,7 @@ import { url } from '@/utils/paths';
         Conoce el estado de conservación de tu edificio y las actuaciones que
         necesita
       </p>
-      <a class="btn btn-primary" href={url('/contacto/?servicio=ite')}
->
+      <a class="btn btn-primary" href={url('/contacto/?servicio=ite')} >
         Solicitar presupuesto de ITE
       </a>
     </div>
@@ -86,8 +84,7 @@ import { url } from '@/utils/paths';
       </p>
 
       <div class="measure mt-4">
-        <a class="btn btn-primary" href={url('/contacto/')}
->
+        <a class="btn btn-primary" href={url('/contacto/')} >
           Consúltanos sobre tu ITE
         </a>
       </div>
@@ -119,30 +116,10 @@ import { url } from '@/utils/paths';
       </p>
     </div>
   </section>
-  <FAQ
-    items={[
-      [
-        "¿Trabajáis fuera de León capital?",
-        "Sí, atendemos edificios en León capital y toda la provincia. Consulta la disponibilidad para tu municipio",
-      ],
-      [
-        "¿Puedo consultar si no sé qué informe necesito?",
-        "Sí. Si has recibido una notificación del Ayuntamiento, indícanos qué trámite solicita y te ayudaremos a concretar el servicio",
-      ],
-      [
-        "¿Qué ocurre si aparecen deficiencias?",
-        "Te explicamos las deficiencias y las soluciones recogidas en el informe. Los trabajos adicionales se presupuestan aparte",
-      ],
-      [
-        "¿Cuánto cuesta?",
-        "El presupuesto es personalizado según el inmueble y el alcance del servicio. Puedes solicitarlo mediante el formulario, por teléfono o por WhatsApp",
-      ],
-    ]}
-  />
+  <FAQ variant="ite" />
   <div class="container">
     <p>
-      Consulta también nuestro <a href={url('/iee/')}
->servicio de IEE</a>.
+      Consulta también nuestro <a href={url('/iee/')} >servicio de IEE</a>.
     </p>
   </div>
   <CTA />

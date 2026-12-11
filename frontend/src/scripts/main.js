@@ -101,7 +101,7 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 45000);
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch(form.action, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload), signal: controller.signal, credentials: 'same-origin',
       });

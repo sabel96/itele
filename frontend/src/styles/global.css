@@ -936,7 +936,7 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: url("/img/edificios-referencia-tenue.svg");
+  background-image: var(--architecture-image);
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: min(1600px, 100%) auto;

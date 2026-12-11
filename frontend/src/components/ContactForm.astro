@@ -1,0 +1,230 @@
+<section
+      class="section contact-section"
+      id="contacto"
+      aria-labelledby="titulo-contacto"
+    >
+      <div class="container">
+        <div class="contact-layout">
+
+          <div class="contact-intro">
+            <span class="eyebrow">Cuéntanos tu caso</span>
+
+            <h1 id="titulo-contacto" class="mb-4">
+              Hablemos de tu edificio
+            </h1>
+
+            <p class="mb-0">
+              Indícanos dónde está el inmueble y qué necesitas
+            </p>
+          </div>
+
+          <div class="contact-alternatives">
+            <p class="contact-alternatives-label">También puedes contactar directamente</p>
+            <div class="contact-links">
+              <a class="contact-link" href="tel:+34639207671">
+                <i class="bi bi-telephone" aria-hidden="true"></i>
+                <span>Llamar</span>
+              </a>
+              <a class="contact-link" href="mailto:contacta.itele@gmail.com">
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+                <span>Enviar correo</span>
+              </a>
+              <a class="contact-link" href="https://wa.me/34639207671" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                <span>WhatsApp</span>
+                <span class="visually-hidden">(se abre en una pestaña nueva)</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-card contact-card-final">
+            <form
+              id="formularioContacto"
+              method="post" action="/api/contact"
+              aria-describedby="camposObligatorios"
+            >
+
+              <fieldset class="contact-fieldset">
+                <legend>¿En qué podemos ayudarte?</legend>
+
+                <div class="service-options">
+                  <label class="service-option">
+                    <input
+                      type="radio"
+                      name="servicio"
+                      value="ite"
+                    >
+                    <span>
+                      <strong>ITE</strong>
+                      <span>Inspección técnica</span>
+                    </span>
+                  </label>
+
+                  <label class="service-option">
+                    <input
+                      type="radio"
+                      name="servicio"
+                      value="iee"
+                    >
+                    <span>
+                      <strong>IEE</strong>
+                      <span>Evaluación del edificio</span>
+                    </span>
+                  </label>
+
+                  <label class="service-option">
+                    <input
+                      type="radio"
+                      name="servicio"
+                      value="orientacion"
+                      checked
+                    >
+                    <span>
+                      <strong>Necesito orientación</strong>
+                      <span>Te ayudamos a concretarlo</span>
+                    </span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="contact-fieldset">
+                <legend>Tus datos de contacto</legend>
+
+                <p id="camposObligatorios" class="contact-help">
+                  Los campos marcados con * son obligatorios
+                </p>
+
+                <div class="contact-fields">
+                  <div>
+                    <label class="form-label" for="nombre">
+                      Nombre y apellidos *
+                    </label>
+                    <input
+                      class="form-control"
+                      id="nombre"
+                      name="nombre"
+                      type="text"
+                      autocomplete="name"
+                      maxlength="120"
+                      required
+                    >
+                  </div>
+
+                  <div>
+                    <label class="form-label" for="email">
+                      Correo electrónico *
+                    </label>
+                    <input
+                      class="form-control"
+                      id="email"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      maxlength="254"
+                      required
+                    >
+                  </div>
+
+                  <div>
+                    <label class="form-label" for="telefono">
+                      Teléfono
+                      <span class="optional-label">(opcional)</span>
+                    </label>
+                    <input
+                      class="form-control"
+                      id="telefono"
+                      name="telefono"
+                      type="tel"
+                      autocomplete="tel"
+                      maxlength="30"
+                    >
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="contact-fieldset">
+                <legend>Sobre el edificio</legend>
+
+                <div class="contact-fields">
+                  <div>
+                    <label class="form-label" for="municipio">
+                      Municipio del edificio *
+                    </label>
+                    <input
+                      class="form-control"
+                      id="municipio"
+                      name="municipio"
+                      type="text"
+                      maxlength="120"
+                      placeholder="Por ejemplo, León"
+                      required
+                    >
+                  </div>
+
+                  <div>
+                    <label class="form-label" for="mensaje">
+                      ¿Qué necesitas?
+                      <span class="optional-label">(opcional)</span>
+                    </label>
+                    <textarea
+                      class="form-control"
+                      id="mensaje"
+                      name="mensaje"
+                      rows="5"
+                      maxlength="3000"
+                      aria-describedby="ayudaMensaje"
+                    ></textarea>
+
+                    <div class="form-text" id="ayudaMensaje">
+                      Puedes indicar la antigüedad aproximada, la superficie aproximada, el número
+                      de viviendas o cualquier duda que tengas. Si has
+                      recibido una notificación del ayuntamiento,
+                      indica el trámite y la fecha límite
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="contact-submit"><details class="contact-help"><summary>Información sobre el uso de tus datos</summary><p>Responsable: Abel Saña Reñones. Utilizaremos los datos para atender tu consulta con tu consentimiento. Para gestionar la consulta utilizamos proveedores de alojamiento y correo. Puedes retirar el consentimiento y ejercer tus derechos escribiendo a contacta.itele@gmail.com. <a href="/privacidad/" target="_blank" rel="noopener">Información completa de privacidad (nueva pestaña)</a>.</p></details>
+                <div class="visually-hidden" aria-hidden="true">
+                  <label for="website">Deja este campo vacío</label>
+                  <input id="website" name="website" type="text" maxlength="200" tabindex="-1" autocomplete="off">
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="consent" name="consent" required>
+                  <label class="form-check-label" for="consent">
+                    Autorizo a Abel Saña Reñones a utilizar mis datos para responder a esta consulta.
+                  </label>
+                </div>
+                
+
+                <button
+                  class="btn btn-primary contact-submit-button"
+                  id="enviarFormulario"
+                  type="submit"
+                  
+                >
+                  Enviar
+                  
+                </button>
+
+
+                <p
+                  id="estadoFormulario"
+                  class="contact-status mb-0"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </div>
+            </form>
+
+            <noscript>
+              <p class="contact-help mt-3">
+                Activa JavaScript para enviar el formulario o utiliza los enlaces de teléfono y correo
+              </p>
+            </noscript>
+          </div>
+
+        </div>
+      </div>
+    </section>

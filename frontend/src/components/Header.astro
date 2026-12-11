@@ -1,0 +1,9 @@
+---
+const links = [['/', 'Inicio'], ['/ite/', 'ITE'], ['/iee/', 'IEE'], ['/#profesional', 'El profesional']];
+---
+<header class="sticky-top" id="cabecera"><nav class="navbar navbar-expand-lg" data-bs-theme="dark" aria-label="Navegación principal"><div class="container">
+<a class="navbar-brand" href="/" aria-label="ITELE, inicio"><span class="brand-name">ITELE<span aria-hidden="true">.</span></span></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="menuPrincipal"><ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3 py-3 py-lg-0">
+{links.map(([href,label]) => <li class="nav-item"><a class="nav-link" href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a></li>)}
+<li class="nav-item"><a class="btn btn-primary" href="/contacto/">Solicitar presupuesto</a></li></ul></div></div></nav></header>

@@ -1,0 +1,4 @@
+---
+const {items} = Astro.props;
+---
+<section class="section"><div class="container"><span class="eyebrow">Resolvemos tus dudas</span><h2>Preguntas frecuentes</h2>{items.map(([question,answer]) => <details class="faq-item"><summary>{question}</summary><p>{answer}</p></details>)}</div></section>

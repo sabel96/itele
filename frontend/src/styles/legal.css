@@ -1,0 +1,8 @@
+/* Solo contenido legal: el navbar utiliza style.css, igual que index.html. */
+.legal-content { width: min(850px, calc(100% - 3rem)); margin-inline: auto; padding-block: clamp(2.5rem, 5vw, 5rem); }
+.legal-content h1 { margin: .5rem 0 1.5rem; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.15; }
+.legal-content h2 { font-size: clamp(1.3rem, 3vw, 1.65rem); margin: 0 0 1rem; line-height: 1.15; }
+.legal-content p { color: #555b66; margin: 0 0 1.25rem; line-height: 1.7; overflow-wrap: anywhere; }
+.legal-content section { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid #ccd2db; }
+.legal-content a { color: #465d79; text-underline-offset: .2em; }
+.legal-content .pending { padding: 1rem 1.25rem; border-left: 3px solid #465d79; background: #e6ecf3; font-size: .95rem; }

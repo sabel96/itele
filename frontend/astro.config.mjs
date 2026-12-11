@@ -6,5 +6,5 @@ export default defineConfig({
 //  server: { host: 'localhost', port: 4321 },
 //  vite: { server: { strictPort: true } }
   site: 'https://github.io',
-  base: '/nombre-repo',
+  base: '/itele',
 });

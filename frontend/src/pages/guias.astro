@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Guías sobre ITE e IEE | ITELE"
+  description="Información para entender la inspección y evaluación de edificios en León."
+  noindex={true}
+>
+  <section class="section" aria-labelledby="titulo-guias">
+    <div class="container">
+      <span class="eyebrow">Guías e información</span>
+
+      <h1 id="titulo-guias" class="mb-4">
+        Resuelve tus dudas sobre la ITE y el IEE
+      </h1>
+
+      <p class="measure">
+        Estamos preparando guías para ayudarte a entender qué necesita
+        tu edificio, cómo se realiza la inspección y cuáles son los
+        siguientes pasos.
+      </p>
+
+      <p class="measure">
+        Mientras tanto, puedes consultar nuestros servicios o contactar
+        directamente con nosotros.
+      </p>
+
+      <div class="guide-actions">
+        <a class="contact-link" href="/ite/">
+          Información sobre la ITE
+        </a>
+
+        <a class="contact-link" href="/iee/">
+          Información sobre el IEE
+        </a>
+
+        <a class="btn btn-primary" href="/contacto/">
+          Consultar mi caso
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .guide-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 575.98px) {
+    .guide-actions > a {
+      width: 100%;
+    }
+  }
+</style>

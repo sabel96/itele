@@ -12,7 +12,9 @@
   --bs-body-color: var(--grafito);
   --bs-body-font-family: Arial, Helvetica, sans-serif;
   --bs-link-color: var(--grafito);
+  --bs-link-color-rgb: 34, 38, 49;
   --bs-link-hover-color: var(--pizarra);
+  --bs-link-hover-color-rgb: 85, 91, 102;
   --interlineado-lectura: 1.7;
   --texto-lectura: clamp(
         1.0625rem,
@@ -32,6 +34,10 @@ html {
 }
 
 body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
   line-height: 1.7;
 }
 
@@ -65,13 +71,20 @@ a {
   max-width: 1140px;
 }
 
-.section {
+/* .section {
   min-height: calc(100vh - var(--altura-navbar));
   min-height: calc(100svh - var(--altura-navbar));
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding-block: clamp(2rem, 4vw, 3rem);
+} */
+
+.section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(2rem, 4vw, 4rem);
 }
 
 .section > .container {
@@ -131,6 +144,11 @@ main:focus, section:focus {
   font-size: 0.95rem;
 }
 
+.hero {
+  min-height: calc(100vh - var(--altura-navbar));
+  min-height: calc(100svh - var(--altura-navbar));
+}
+
 .hero h1 {
   max-width: 950px;
 }
@@ -172,7 +190,7 @@ main:focus, section:focus {
 }
 
 .accordion-button {
-  padding-block: 1.5rem;
+  /* padding-block: 1.5rem; */
   font-weight: 600;
 }
 
@@ -1075,9 +1093,11 @@ main, main.fondo-arquitectura, main > section.section {
   color: #fff;
 }
 
-/* Espaciado de la nueva web multipágina */
-.section { min-height: auto; padding-block: clamp(3rem, 6vw, 5rem); }
-.hero { min-height: min(700px, calc(100svh - var(--altura-navbar))); }
+/* El contenido crece y mantiene el footer al pie en páginas cortas. */
+body > main { flex: 1 0 auto; }
+body > header, body > footer { flex-shrink: 0; }
+
+/* Estilos de la web multipágina; las secciones conservan su altura original. */
 .page-intro {padding-block: clamp(3rem, 7vw, 6rem);}
 .page-intro h1 {max-width: 900px; font-size: clamp(2.4rem, 5vw, 4.5rem);}
 .page-intro p {max-width: 720px;}
@@ -1088,9 +1108,26 @@ main, main.fondo-arquitectura, main > section.section {
 .faq-item {border-bottom:1px solid var(--borde);padding:1.2rem 0;}
 .faq-item summary {font-weight:700;cursor:pointer;}
 .faq-item p {margin:1rem 0 0;max-width:75ch;}
-footer a {color:inherit;text-underline-offset:.25em;}
+
 .nav-link[aria-current="page"] {text-decoration:underline;text-underline-offset:.4em;}
 .legal-wrap {max-width:850px;margin:auto;padding:3rem 1.5rem;}
 .legal-wrap h2 {font-size:1.5rem;margin-top:2rem;}
-@media(max-width:767px){.service-grid{grid-template-columns:1fr}.hero{min-height:auto;padding-block:4rem;}}
+@media(max-width:767px){.service-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;}}
+
+.site-footer { text-align: center; }
+.site-footer .footer-brand {
+  display: inline-block;
+  color: var(--blanco);
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.08em;
+  text-decoration: none;
+}
+.site-footer p { color: #e2e9f2; }
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem 1.5rem;
+}

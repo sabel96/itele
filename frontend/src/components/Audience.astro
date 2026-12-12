@@ -4,9 +4,9 @@ import {url} from '../utils/paths';
 <h3 class="mt-5 mb-4">¿A quién ayudamos?</h3>
 <div class="row g-4">
   {[
-    ['house','Propietarios','Comprobamos qué trámite necesita tu inmueble según su ubicación y antigüedad.'],
-    ['buildings','Comunidades','Coordinamos el acceso a las viviendas y a las zonas comunes con la comunidad.'],
-    ['folder2-open','Administradores de fincas','Revisamos la documentación disponible y concretamos qué falta antes de la visita.']
+    ['house','Propietarios','Comprobamos qué trámite necesita tu inmueble según su ubicación y antigüedad'],
+    ['buildings','Comunidades','Coordinamos el acceso a las viviendas y a las zonas comunes con la comunidad'],
+    ['folder2-open','Administradores de fincas','Revisamos la documentación disponible y concretamos qué falta antes de la visita']
   ].map(([icon,title,text]) => <div class="col-md-4"><h4 class="h5"><i class={'bi bi-'+icon+' me-2'} aria-hidden="true"/>{title}</h4><p>{text}</p></div>)}
 </div>
-<a class="contact-link mt-3" href={url('/ite-leon-obligatoria/')}>¿Tu edificio tiene que pasar la ITE? Consulta los plazos en León →</a>
+<a class="contact-link mt-3" href={url('/ite-leon-obligatoria/')}>¿Tu edificio tiene que pasar la ITE? Consulta los plazos en León</a>

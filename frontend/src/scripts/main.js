@@ -23,21 +23,21 @@
   }
   function errorFor(input) {
     const value = input.value.trim();
-    if (input.name === 'consent') return input.checked ? '' : 'Debes aceptar la política de privacidad para enviar tu consulta.';
-    if (input.name === 'email' && !value && !form.elements.telefono.value.trim()) return 'Escribe tu correo o tu teléfono.';
-    if (input.name === 'telefono' && value && !/^[0-9]{7,15}$/.test(value.replace(/\D/g,''))) return 'Revisa el teléfono indicado.';
+    if (input.name === 'consent') return input.checked ? '' : 'Debes aceptar la política de privacidad para enviar tu consulta';
+    if (input.name === 'email' && !value && !form.elements.telefono.value.trim()) return 'Escribe tu correo o tu teléfono';
+    if (input.name === 'telefono' && value && !/^[0-9]{7,15}$/.test(value.replace(/\D/g,''))) return 'Revisa el teléfono indicado';
     if (input.required && !value) {
-      return { nombre: 'Indica tu nombre y apellidos.', email: 'Indica un correo electrónico para poder responderte.', municipio: 'Indica el municipio donde está el edificio.' }[input.name];
+      return { nombre: 'Indica tu nombre y apellidos', email: 'Indica un correo electrónico para poder responderte', municipio: 'Indica el municipio donde está el edificio' }[input.name];
     }
     if (!value) return '';
-    if (input.maxLength > 0 && value.length > input.maxLength) return `Utiliza como máximo ${input.maxLength} caracteres.`;
-    if (['nombre', 'municipio'].includes(input.name) && /[\r\n\0]/.test(value)) return 'Escribe este dato en una sola línea.';
+    if (input.maxLength > 0 && value.length > input.maxLength) return `Utiliza como máximo ${input.maxLength} caracteres`;
+    if (['nombre', 'municipio'].includes(input.name) && /[\r\n\0]/.test(value)) return 'Escribe este dato en una sola línea';
     if (input.name === 'email') {
 
       const emailPattern = /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/;
-      if (!emailPattern.test(value)) return 'Introduce un correo válido, por ejemplo: nombre@dominio.es.';
+      if (!emailPattern.test(value)) return 'Introduce un correo válido, por ejemplo: nombre@dominio.es';
     }
-    if (input.name === 'telefono' && !/^[0-9+().\s-]*$/.test(value)) return 'Utiliza números y, si lo necesitas, +, espacios, guiones o paréntesis.';
+    if (input.name === 'telefono' && !/^[0-9+().\s-]*$/.test(value)) return 'Utiliza números y, si lo necesitas, +, espacios, guiones o paréntesis';
     return '';
   }
   function validate(input) {
@@ -70,7 +70,7 @@
     attempted = true;
     const invalid = inputs.filter(input => !validate(input));
     if (!invalid.length) return true;
-    status.textContent = invalid.length === 1 ? 'Revisa el campo señalado antes de enviar.' : `Revisa los ${invalid.length} campos señalados antes de enviar.`;
+    status.textContent = invalid.length === 1 ? 'Revisa el campo señalado antes de enviar' : `Revisa los ${invalid.length} campos señalados antes de enviar`;
     status.dataset.validation = 'true';
     invalid[0].focus();
     invalid[0].scrollIntoView({ block: 'center', behavior: 'auto' });
@@ -112,14 +112,14 @@
       if (response.ok && data?.ok === true && !data.preview) {
         form.reset();
         resetValidation();
-        status.textContent = 'Tu consulta se ha enviado correctamente. Te responderemos lo antes posible.';
+        status.textContent = 'Tu consulta se ha enviado correctamente. Te responderemos lo antes posible';
       } else if (response.ok && data?.preview) {
-        status.textContent = 'Modo de prueba: datos válidos. No se ha enviado ningún correo.';
+        status.textContent = 'Modo de prueba: datos válidos. No se ha enviado ningún correo';
       } else {
-        status.textContent = data?.error || 'No hemos podido confirmar el envío. Contacta por teléfono o correo.';
+        status.textContent = data?.error || 'No hemos podido confirmar el envío. Contacta por teléfono o correo';
       }
     } catch {
-      status.textContent = 'No hemos podido confirmar el envío. Puede haberse procesado; evita repetirlo inmediatamente y contacta por teléfono o correo.';
+      status.textContent = 'No hemos podido confirmar el envío. Puede haberse procesado; evita repetirlo inmediatamente y contacta por teléfono o correo';
     } finally {
       clearTimeout(timeout);
       busy = false;

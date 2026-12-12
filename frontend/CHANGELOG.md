@@ -18,3 +18,8 @@
 - Tres pruebas de rutas superadas. Se comprobaron 11 HTML por destino, enlaces internos, anclas, metadatos, sitemap, FAQ y disponibilidad del formulario.
 - Chromium local a 320, 360 y 1366 px sin desbordamiento horizontal en las 11 páginas. Búsqueda, limpieza, acordeón, preselección IEE, falta de contacto y envíos con solo correo o solo teléfono comprobados con respuesta simulada.
 - No se ha desplegado ni enviado correo. Pendientes de validación técnica, legal, enlaces externos, dispositivos reales y servidor enumerados en README.
+
+## Ajustes de Guías y puntuación
+
+- Enlaces de tarjeta completa, títulos sin subrayado y filas de texto alineadas mediante CSS Grid. Comprobados en Chromium de 320 a 1600 px con clic y teclado.
+- Retiradas las flechas de texto y los puntos finales de párrafos, listas y mensajes. Se conserva la puntuación entre frases.

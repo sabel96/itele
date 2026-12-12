@@ -12,7 +12,7 @@ if (search) {
       if (!node.hidden) count++;
     }
     for (const group of groups) group.hidden=!group.querySelector('.accordion-item:not([hidden])');
-    document.querySelector('#resultados').textContent = count ? count+' de '+items.length+' preguntas' : 'Sin resultados. Prueba otras palabras o consulta tu caso con el técnico.';
+    document.querySelector('#resultados').textContent = count ? count+' de '+items.length+' preguntas' : 'Sin resultados. Prueba otras palabras o consulta tu caso con el técnico';
     document.querySelector('#guias-destacadas').hidden=words.length>0;
   }
   search.addEventListener('input', filter);

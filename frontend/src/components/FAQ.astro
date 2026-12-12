@@ -16,7 +16,7 @@ const groups=all?[...new Set(items.map(q=>q.group))]:[({'iee':'Preguntas frecuen
         <div class="accordion-item" data-tags={q.tags} id={q.id}>
           <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target={'#r-'+q.id} aria-expanded="false" aria-controls={'r-'+q.id}>{q.question}</button></h3>
           <div class="accordion-collapse collapse" id={'r-'+q.id} data-bs-parent={'#grupo-'+i}>
-            <div class="accordion-body"><p>{q.answer}</p>{q.path && q.path!=='/'+variant+'/' && <a class="text-reset" href={url(q.path)}>{q.link} →</a>}</div>
+            <div class="accordion-body"><p>{q.answer}</p>{q.path && q.path!=='/'+variant+'/' && <a class="text-reset" href={url(q.path)}>{q.link}</a>}</div>
           </div>
         </div>)}
     </div>

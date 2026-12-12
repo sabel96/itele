@@ -7,7 +7,7 @@
     ],
     "group": "Obligaciones y normativa",
     "question": "¿Cómo sé si mi edificio tiene que pasar la ITE en León?",
-    "answer": "En León capital, la primera inspección corresponde al año natural siguiente a cumplir 40 años desde la terminación. Las siguientes, al año natural siguiente a cumplir diez años desde la anterior. Comprueba también si hubo una rehabilitación integral.",
+    "answer": "En León capital, la primera inspección corresponde al año natural siguiente a cumplir 40 años desde la terminación. Las siguientes, al año natural siguiente a cumplir diez años desde la anterior. Comprueba también si hubo una rehabilitación integral",
     "tags": "obligatoria antigüedad años cuando toca",
     "path": "/ite-leon-obligatoria/",
     "link": "Comprobar plazos y padrón"
@@ -19,7 +19,7 @@
     ],
     "group": "Obligaciones y normativa",
     "question": "¿Dónde consulto el padrón de edificios?",
-    "answer": "El Ayuntamiento de León publica los padrones de ITE. Busca tu dirección y contrasta la fecha con la documentación del edificio. Si no coincide, consulta al Ayuntamiento.",
+    "answer": "El Ayuntamiento de León publica los padrones de ITE. Busca tu dirección y contrasta la fecha con la documentación del edificio. Si no coincide, consulta al Ayuntamiento",
     "tags": "listado calle catastro",
     "path": "/ite-leon-obligatoria/",
     "link": "Comprobar plazos y padrón"
@@ -31,7 +31,7 @@
     ],
     "group": "Obligaciones y normativa",
     "question": "¿Quién tiene que encargar la inspección?",
-    "answer": "Corresponde a la propiedad. En un edificio en propiedad horizontal, la comunidad puede encargar la inspección del inmueble completo.",
+    "answer": "Corresponde a la propiedad. En un edificio en propiedad horizontal, la comunidad puede encargar la inspección del inmueble completo",
     "tags": "administrador presidente vecinos",
     "path": "",
     "link": ""
@@ -43,7 +43,7 @@
     ],
     "group": "Obligaciones y normativa",
     "question": "¿Quién presenta el informe en el Ayuntamiento?",
-    "answer": "Incluimos la presentación en todos los municipios donde trabajamos. En León capital el certificado y su informe anexo deben presentarse dentro del mes siguiente a su emisión.",
+    "answer": "Incluimos la presentación en todos los municipios donde trabajamos. En León capital el certificado y su informe anexo deben presentarse dentro del mes siguiente a su emisión",
     "tags": "registro trámite",
     "path": "/ite-leon-obligatoria/",
     "link": "Comprobar plazos y padrón"
@@ -56,7 +56,7 @@
     ],
     "group": "Inspección Técnica de Edificios",
     "question": "¿Cuánto cuesta una ITE en León?",
-    "answer": "Valoramos la superficie, las plantas, las viviendas y locales, los accesos y la complejidad de la visita. Con esos datos preparamos un presupuesto individual.",
+    "answer": "Valoramos la superficie, las plantas, las viviendas y locales, los accesos y la complejidad de la visita. Con esos datos preparamos un presupuesto individual",
     "tags": "precio costes tarifas comunidad vale",
     "path": "/precio-ite-leon/",
     "link": "Consultar el precio"
@@ -68,7 +68,7 @@
     ],
     "group": "Inspección Técnica de Edificios",
     "question": "¿Qué se revisa durante la ITE?",
-    "answer": "Se examinan elementos como estructura, fachada, cubierta e instalaciones. En León capital la ordenanza contempla además accesibilidad y eficiencia energética.",
+    "answer": "Se examinan elementos como estructura, fachada, cubierta e instalaciones. En León capital la ordenanza contempla además accesibilidad y eficiencia energética",
     "tags": "edificio seguridad",
     "path": "",
     "link": ""
@@ -78,7 +78,7 @@
     "pages": [],
     "group": "Inspección Técnica de Edificios",
     "question": "¿Cuánto dura la visita y cuándo recibiré el informe?",
-    "answer": "Depende del número de dependencias, de los accesos disponibles y de la documentación. Al valorar el edificio concretamos contigo la planificación de la visita y la entrega.",
+    "answer": "Depende del número de dependencias, de los accesos disponibles y de la documentación. Al valorar el edificio concretamos contigo la planificación de la visita y la entrega",
     "tags": "tiempo tarda duración plazo",
     "path": "",
     "link": ""
@@ -90,7 +90,7 @@
     ],
     "group": "Inspección Técnica de Edificios",
     "question": "¿Realizáis inspecciones fuera de León capital?",
-    "answer": "Sí. Atendemos la provincia de León previa valoración del desplazamiento. Comprobamos la normativa de cada municipio y el presupuesto incluye el desplazamiento acordado.",
+    "answer": "Sí. Atendemos la provincia de León previa valoración del desplazamiento. Comprobamos la normativa de cada municipio y el presupuesto incluye el desplazamiento acordado",
     "tags": "viaje pueblos precio",
     "path": "",
     "link": ""
@@ -102,7 +102,7 @@
     ],
     "group": "Preparación de la visita",
     "question": "¿Es necesario entrar en todas las viviendas?",
-    "answer": "El técnico determina los accesos necesarios según el edificio y los requisitos aplicables. Antes de la visita coordinamos con la comunidad qué viviendas, locales y zonas comunes deben estar disponibles.",
+    "answer": "El técnico determina los accesos necesarios según el edificio y los requisitos aplicables. Antes de la visita coordinamos con la comunidad qué viviendas, locales y zonas comunes deben estar disponibles",
     "tags": "entrar casa interior piso domicilio",
     "path": "",
     "link": ""
@@ -114,7 +114,7 @@
     ],
     "group": "Preparación de la visita",
     "question": "¿Qué documentación conviene preparar?",
-    "answer": "Si dispones de informes anteriores, requerimientos municipales o contratos de mantenimiento de instalaciones, tenlos a mano. Te indicaremos cuáles necesitamos para tu edificio.",
+    "answer": "Si dispones de informes anteriores, requerimientos municipales o contratos de mantenimiento de instalaciones, tenlos a mano. Te indicaremos cuáles necesitamos para tu edificio",
     "tags": "papeles documentos administrador",
     "path": "",
     "link": ""
@@ -126,7 +126,7 @@
     ],
     "group": "Preparación de la visita",
     "question": "¿Qué ocurre si un propietario no puede acudir?",
-    "answer": "Avísanos para intentar reorganizar los accesos. Si es necesario volver fuera de las visitas previstas, se aplica el importe indicado en el presupuesto para una visita adicional.",
+    "answer": "Avísanos para intentar reorganizar los accesos. Si es necesario volver fuera de las visitas previstas, se aplica el importe indicado en el presupuesto para una visita adicional",
     "tags": "precio coste visitas adicionales ausente",
     "path": "/precio-ite-leon/",
     "link": "Consultar el precio"
@@ -138,7 +138,7 @@
     ],
     "group": "Presupuesto y contratación",
     "question": "¿Qué incluye el presupuesto de inspección?",
-    "answer": "Incluye desplazamiento, visitas acordadas, informe y presentación municipal. Las tasas, los informes adicionales y las reparaciones se valoran aparte.",
+    "answer": "Incluye desplazamiento, visitas acordadas, informe y presentación municipal. Las tasas, los informes adicionales y las reparaciones se valoran aparte",
     "tags": "precio costes gastos extras",
     "path": "/precio-ite-leon/",
     "link": "Consultar el precio"
@@ -150,7 +150,7 @@
     ],
     "group": "Presupuesto y contratación",
     "question": "¿Cuánto tiempo es válido el presupuesto?",
-    "answer": "Tiene una validez de seis meses. Verás los honorarios, el IVA y el importe total desglosados.",
+    "answer": "Tiene una validez de seis meses. Verás los honorarios, el IVA y el importe total desglosados",
     "tags": "precio caduca impuestos duración cuanto dura",
     "path": "",
     "link": ""
@@ -162,7 +162,7 @@
     ],
     "group": "Presupuesto y contratación",
     "question": "¿Están incluidas las tasas municipales?",
-    "answer": "No. La gestión de presentación está incluida, pero las tasas administrativas que correspondan se abonan aparte.",
+    "answer": "No. La gestión de presentación está incluida, pero las tasas administrativas que correspondan se abonan aparte",
     "tags": "precio coste",
     "path": "",
     "link": ""
@@ -175,7 +175,7 @@
     ],
     "group": "Resultados y deficiencias",
     "question": "¿Qué ocurre si la ITE es desfavorable?",
-    "answer": "El informe identifica deficiencias y las actuaciones necesarias. Revisa primero si señala medidas urgentes y consulta los plazos del Ayuntamiento. El resultado por sí solo no implica demolición.",
+    "answer": "El informe identifica deficiencias y las actuaciones necesarias. Revisa primero si señala medidas urgentes y consulta los plazos del Ayuntamiento. El resultado por sí solo no implica demolición",
     "tags": "negativa suspenso reparaciones",
     "path": "/ite-desfavorable/",
     "link": "Ver los pasos tras el informe"
@@ -187,7 +187,7 @@
     ],
     "group": "Resultados y deficiencias",
     "question": "¿Podéis revisar el informe de otro técnico?",
-    "answer": "Sí. Revisamos informes de terceros, aclaramos las deficiencias y valoramos la documentación que puedas necesitar para subsanarlas.",
+    "answer": "Sí. Revisamos informes de terceros, aclaramos las deficiencias y valoramos la documentación que puedas necesitar para subsanarlas",
     "tags": "segunda opinión desfavorable",
     "path": "/ite-desfavorable/",
     "link": "Ver los pasos tras el informe"
@@ -200,7 +200,7 @@
     ],
     "group": "Resultados y deficiencias",
     "question": "¿Tengo que contratar las reparaciones con ITELE?",
-    "answer": "No. La inspección es independiente de las obras. Puedes pedirnos por separado el proyecto de reparación, la dirección de obra o los certificados de subsanación.",
+    "answer": "No. La inspección es independiente de las obras. Puedes pedirnos por separado el proyecto de reparación, la dirección de obra o los certificados de subsanación",
     "tags": "desfavorable precio obras",
     "path": "",
     "link": ""
@@ -212,7 +212,7 @@
     ],
     "group": "Resultados y deficiencias",
     "question": "¿Qué hago si el resultado es favorable?",
-    "answer": "Conserva el certificado, el informe y el justificante de presentación. Anota la fecha de inspección para calcular la próxima revisión.",
+    "answer": "Conserva el certificado, el informe y el justificante de presentación. Anota la fecha de inspección para calcular la próxima revisión",
     "tags": "renovar",
     "path": "",
     "link": ""
@@ -225,7 +225,7 @@
     ],
     "group": "Informe de Evaluación de Edificios",
     "question": "¿Qué diferencia hay entre una ITE y un IEE?",
-    "answer": "La ITE es una inspección periódica. El IEE documenta conservación, accesibilidad y eficiencia energética. En León capital la ITE hecha conforme al título II de la ordenanza surte los efectos de IEE previstos en su artículo 17. Comprueba qué exige tu trámite.",
+    "answer": "La ITE es una inspección periódica. El IEE documenta conservación, accesibilidad y eficiencia energética. En León capital la ITE hecha conforme al título II de la ordenanza surte los efectos de IEE previstos en su artículo 17. Comprueba qué exige tu trámite",
     "tags": "comparación",
     "path": "/iee-leon/",
     "link": "Conocer el IEE"
@@ -237,7 +237,7 @@
     ],
     "group": "Informe de Evaluación de Edificios",
     "question": "¿Incluye el IEE la certificación energética?",
-    "answer": "Sí. El servicio de ITELE incluye tanto la certificación energética como su registro.",
+    "answer": "Sí. El servicio de ITELE incluye tanto la certificación energética como su registro",
     "tags": "certificado energía",
     "path": "/iee-leon/",
     "link": "Conocer el IEE"
@@ -249,7 +249,7 @@
     ],
     "group": "Informe de Evaluación de Edificios",
     "question": "¿Tramitáis subvenciones de rehabilitación?",
-    "answer": "No gestionamos las subvenciones. Si una convocatoria solicita un IEE, indícanos sus requisitos para comprobar qué documentación necesitas.",
+    "answer": "No gestionamos las subvenciones. Si una convocatoria solicita un IEE, indícanos sus requisitos para comprobar qué documentación necesitas",
     "tags": "ayuda rehabilitar",
     "path": "/iee-leon/",
     "link": "Conocer el IEE"

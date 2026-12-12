@@ -28,18 +28,18 @@ import { url } from '@/utils/paths';
         presentación ante el ayuntamiento, con atención directa durante todo el
         proceso
       </p>
-
+      
       <div class="containter d-flex flex-wrap gap-2">
         <a class="btn btn-primary mb-4 text-nowrap" href={url('/contacto/')} >
           Solicitar presupuesto
         </a>
-        <a class="btn btn-primary mb-4 text-nowrap" href={url('/guias/')} >
+        <!-- <a class="btn btn-primary mb-4 text-nowrap" href={url('/guias/')} >
           Necesito ayuda
-        </a>
+        </a> -->
       </div>
 
       <div class="contact-alternatives">
-        <p class="contact-alternatives-label">También puedes contactar directamente</p>
+        <p class="contact-alternatives-label">También puedes contactar directamente con el técnico</p>
         <div class="contact-links">
           <a class="contact-link" href="tel:+34639207671">
             <i class="bi bi-telephone" aria-hidden="true"></i>
@@ -53,8 +53,8 @@ import { url } from '@/utils/paths';
             <i class="bi bi-whatsapp" aria-hidden="true"></i>
             <span>WhatsApp</span>
             <span class="visually-hidden">(se abre en una pestaña nueva)</span>
-          </a>
-        </div>
+          </a>        
+        </div>        
       </div>
 
       <!-- <div class="hero-details">
@@ -65,10 +65,14 @@ import { url } from '@/utils/paths';
     </div>
   </section>
 
-  <section class="section">
+  <!-- <section class="section">
     <div class="container">
-      <span class="eyebrow">Servicios · León capital y provincia</span>
+      <div class="section-heading">
+        <span class="section-label">Servicios · León capital y provincia</span>
+        <p>¿Qué podemos hacer por ti?</p>
+    </div> 
       <h2 class="mb-4">Inspección de edificios</h2>
+      <h2>Servicios de inspección de edificios en León</h2>
       <div class="service-grid">
         <article class="service-card">
           <h3>Inspección Técnica de Edificios</h3>
@@ -92,8 +96,132 @@ import { url } from '@/utils/paths';
         </article>
       </div>
     </div>
+  </section>  -->
+
+  <section class="section services-section">
+    <div class="container">
+
+      <div class="section-heading">
+        <span class="section-label">
+          Servicios · León capital y provincia
+        </span>
+
+        <p class="section-title">
+          ¿Qué podemos hacer por ti?
+        </p>
+
+        <h2 class="section-description">
+          Servicios de inspección de edificios en León
+        </h2>
+      </div>
+
+      <div class="service-grid">
+
+        <article class="service-card">
+          <h3>Inspección Técnica de Edificios</h3>
+
+          <p>
+            Revisamos el estado de conservación del inmueble,
+            elaboramos el informe y te explicamos el resultado.
+          </p>
+
+          <a class="btn btn-primary" href={url('/ite/')}>
+            Conocer el servicio de ITE
+          </a>
+        </article>
+
+        <article class="service-card">
+          <h3>Informe de Evaluación del Edificio</h3>
+
+          <p>
+            Evaluamos conservación, accesibilidad y eficiencia
+            energética según el alcance aplicable al edificio.
+          </p>
+
+          <a class="btn btn-primary" href={url('/iee/')}>
+            Conocer el servicio de IEE
+          </a>
+        </article>
+
+      </div>
+      <div class="service-grid">
+        <a class="service-card" href={url('/ite/')}>
+          <h3>Inspección Técnica de Edificios</h3>
+
+          <p>
+            Revisamos el estado de conservación del inmueble,
+            elaboramos el informe y te explicamos el resultado.
+          </p>
+
+          <div class="service-card-link">
+            <span>Conoce nuestro servicio de ITE</span>
+          </div>
+        </a>
+
+        <a class="service-card" href={url('/iee/')}>
+          <h3>Informe de Evaluación del Edificio</h3>
+
+          <p>
+            Evaluamos conservación, accesibilidad y eficiencia
+            energética según el alcance aplicable al edificio.
+          </p>
+
+          <div class="service-card-link">
+            <span>Conoce nuestro servicio de IEE</span>            
+          </div>
+        </a>
+
+      </div>
+      <div class="itele-services-grid">
+
+        <a class="itele-service-card" href={url('/ite/')}>
+
+          <span class="itele-service-acronym">ITE</span>
+
+          <h3>Inspección Técnica de Edificios</h3>
+
+          <p>
+            Revisamos el estado de conservación del inmueble,
+            elaboramos el informe y te explicamos el resultado.
+          </p>
+
+          <div class="itele-service-navigation">
+            <span>Conocer el servicio de ITE</span>
+
+            <span class="itele-service-arrow" aria-hidden="true">
+              <i class="bi bi-arrow-right"></i>
+            </span>
+          </div>
+
+        </a>
+
+        <a class="itele-service-card" href={url('/iee/')}>
+
+          <span class="itele-service-acronym">IEE</span>
+
+          <h3>Informe de Evaluación del Edificio</h3>
+
+          <p>
+            Evaluamos conservación, accesibilidad y eficiencia
+            energética según el alcance aplicable al edificio.
+          </p>
+
+          <div class="itele-service-navigation">
+            <span>Conocer el servicio de IEE</span>
+
+            <span class="itele-service-arrow" aria-hidden="true">
+              <i class="bi bi-arrow-right"></i>
+            </span>
+          </div>
+
+        </a>
+
+      </div>      
+    </div>
   </section>
 
+
+  
   <Professional />
 
   <CTA />

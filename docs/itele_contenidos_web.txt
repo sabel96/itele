@@ -1,0 +1,214 @@
+ITELE — PROPUESTA DE CONTENIDOS WEB
+11/12/2026 | DOCUMENTO PARA VALIDACIÓN PROFESIONAL
+Los textos entre corchetes son anotaciones internas y NO deben publicarse.
+
+ÍNDICE
+1. Inicio /
+2. Informe de Evaluación de Edificios /iee-leon/
+3. Precio de la ITE /precio-ite-leon/
+4. Cuándo es obligatoria la ITE /ite-leon-obligatoria/
+5. ITE desfavorable /ite-desfavorable/
+6. Contacto /contacto/
+7. Elementos comunes y páginas legales pendientes
+
+==================================================
+PÁGINA: INICIO — ITE EN LEÓN
+URL PROPUESTA: /
+==================================================
+TITLE SEO: ITE en León | Inspección Técnica de Edificios · ITELE
+META DESCRIPTION: Inspección Técnica de Edificios en León capital y provincia. Consulta si tu edificio necesita la ITE y solicita un presupuesto personalizado.
+
+SECCIÓN 1 — PRESENTACIÓN
+H1: Inspección Técnica de Edificios (ITE) en León
+Subtítulo: Inspecciones de edificios para propietarios y comunidades en León capital y provincia.
+Texto: ¿Necesitas pasar la ITE de tu edificio? En ITELE puedes consultar las obligaciones aplicables, conocer cómo se realiza una inspección y solicitar un presupuesto adaptado a las características del inmueble. El servicio lo presta un arquitecto técnico [REQUIERE CONFIRMACIÓN DEL PROFESIONAL: identificación y alcance del servicio].
+CTA principal: Solicitar presupuesto
+CTA secundario: Comprobar cuándo es obligatoria la ITE
+
+SECCIÓN 2 — QUÉ ES LA ITE
+H2: ¿Qué es la Inspección Técnica de Edificios?
+Texto: La ITE es una evaluación técnica periódica del edificio destinada a comprobar su estado y las condiciones exigibles conforme a la normativa aplicable. En León capital, la ordenanza municipal contempla, entre otros aspectos, conservación, accesibilidad y eficiencia energética. La inspección permite identificar deficiencias y determinar las actuaciones que puedan ser necesarias. No garantiza que el resultado sea favorable.
+
+SECCIÓN 3 — A QUIÉN AYUDAMOS
+H2: ITE para comunidades de propietarios y propietarios particulares
+Texto: Si eres presidente de una comunidad, administrador de fincas o propietario, podemos estudiar las características del edificio y el trámite que necesitas. La obligación de realizar la inspección corresponde a la propiedad; en edificios en régimen de propiedad horizontal, la comunidad puede encargar la inspección de la totalidad del inmueble.
+
+SECCIÓN 4 — CÓMO SE REALIZA
+H2: Del primer contacto al informe técnico
+H3: 1. Consulta inicial
+Texto: Indícanos el municipio, la dirección aproximada, la antigüedad y las características del edificio. Con esa información podremos valorar el encargo y preparar un presupuesto.
+H3: 2. Inspección del edificio
+Texto: El técnico examina los elementos que correspondan según la normativa, las características del inmueble y las condiciones de acceso. La visita puede requerir coordinación con la comunidad y acceso a determinadas dependencias.
+H3: 3. Informe y tramitación
+Texto: Tras la inspección se elabora la documentación técnica correspondiente. [REQUIERE CONFIRMACIÓN DEL PROFESIONAL: especificar si la presentación ante el ayuntamiento está incluida en todos los presupuestos y para qué municipios].
+CTA: Cuéntanos cómo es tu edificio
+
+SECCIÓN 5 — CUÁNDO ES OBLIGATORIA
+H2: ¿Tu edificio tiene que pasar la ITE en León?
+Texto: En el municipio de León, la ordenanza vigente establece la primera inspección dentro del año natural siguiente a aquel en que el edificio cumple 40 años desde su terminación. Las siguientes se realizan dentro del año natural siguiente al cumplimiento de diez años desde la inspección anterior. Una rehabilitación integral puede modificar el cómputo. En otros municipios de la provincia deben comprobarse las reglas aplicables en cada caso.
+Enlace: Consultar los plazos, el padrón y la normativa de León
+
+SECCIÓN 6 — PRECIO
+H2: ¿Cuánto cuesta pasar la ITE?
+Texto: El presupuesto depende de las características del edificio y de la complejidad de la inspección. Para valorarlo conviene conocer su tamaño, número de plantas, uso, ubicación, accesibilidad y posibles particularidades. No todos los edificios requieren el mismo trabajo.
+CTA: Ver cómo se calcula el presupuesto
+
+SECCIÓN 7 — PROFESIONAL
+H2: Un arquitecto técnico para tu inspección
+Texto: El servicio está a cargo de [DATO PENDIENTE DE VALIDACIÓN: nombre completo], arquitecto técnico [REQUIERE CONFIRMACIÓN DEL PROFESIONAL: titulación, colegiación y trayectoria]. Antes de contratar, podrás conocer quién realizará la inspección y plantear tus dudas sobre el encargo.
+[ANOTACIÓN: añadir fotografía real y acreditaciones solo con autorización y validación.]
+
+SECCIÓN 8 — PREGUNTAS FRECUENTES
+H2: Preguntas frecuentes sobre la ITE
+H3: ¿La ITE es obligatoria para todos los edificios?
+Texto: La obligación depende de la normativa aplicable y de los plazos correspondientes. En León capital, la ordenanza regula la inspección de toda clase de edificios. Conviene verificar la antigüedad y si existe una inspección anterior.
+H3: ¿Qué ocurre si la ITE sale desfavorable?
+Texto: El informe identifica deficiencias y puede dar lugar a actuaciones de conservación y trámites administrativos. Un resultado desfavorable no significa por sí solo que el edificio deba demolerse. Consulta nuestra guía específica.
+H3: ¿La ITE y el IEE son lo mismo?
+Texto: Son instrumentos relacionados, pero su alcance y los requisitos de cada procedimiento deben comprobarse según la normativa aplicable. El IEE se relaciona con la evaluación de conservación, accesibilidad y eficiencia energética; una ITE puede surtir determinados efectos de IEE cuando cumple las condiciones exigidas.
+H3: ¿Trabajáis fuera de León capital?
+Texto: Atendemos consultas sobre edificios de la provincia de León. [REQUIERE CONFIRMACIÓN DEL PROFESIONAL: municipios realmente cubiertos y condiciones de desplazamiento].
+
+SECCIÓN 9 — CONTACTO
+H2: Hablemos de tu edificio
+Texto: Cuéntanos qué inspección necesitas y dónde se encuentra el inmueble. Te indicaremos qué información hace falta para preparar un presupuesto personalizado.
+CTA: Solicitar presupuesto
+
+==================================================
+PÁGINA: INFORME DE EVALUACIÓN DE EDIFICIOS
+URL PROPUESTA: /iee-leon/
+==================================================
+TITLE SEO: IEE en León | Informe de Evaluación de Edificios · ITELE
+META DESCRIPTION: Información sobre el Informe de Evaluación de Edificios (IEE) en León. Consulta su alcance y solicita una valoración para tu edificio.
+SECCIÓN 1 — PRESENTACIÓN
+H1: Informe de Evaluación de Edificios (IEE) en León
+Texto: El Informe de Evaluación de Edificios permite documentar determinados aspectos del inmueble relacionados con su conservación, accesibilidad y eficiencia energética. Su exigencia y contenido concreto dependen de la normativa y del procedimiento para el que se solicita.
+CTA: Consultar un IEE
+SECCIÓN 2 — QUÉ SE EVALÚA
+H2: ¿Qué información incluye un IEE?
+Texto: Según el régimen aplicable, puede incorporar una evaluación del estado de conservación, las condiciones de accesibilidad y la eficiencia energética del edificio. Antes de encargarlo es importante comprobar qué documentación requiere la administración o el trámite concreto.
+SECCIÓN 3 — DIFERENCIA CON LA ITE
+H2: Diferencias entre ITE e IEE
+Texto: La ITE responde a una obligación de inspección periódica en los supuestos previstos por la normativa urbanística. El IEE tiene una finalidad de evaluación más amplia en los contextos donde se exige. En León, la ordenanza municipal de ITE contempla que la inspección pueda surtir efectos previstos para el IEE si se cumplen las condiciones aplicables. No debe asumirse que cualquier informe sirve automáticamente para cualquier trámite.
+SECCIÓN 4 — CUÁNDO SOLICITARLO
+H2: ¿Necesitas un IEE para tu edificio?
+Texto: Si una administración, convocatoria de ayudas o trámite te solicita un IEE, envíanos el requerimiento o indícanos para qué lo necesitas. Así podremos comprobar qué documentación corresponde preparar.
+[REQUIERE CONFIRMACIÓN DEL PROFESIONAL: si el servicio incluye certificación energética, accesibilidad, registro y gestiones complementarias.]
+CTA: Solicitar información sobre el IEE
+
+==================================================
+PÁGINA: PRECIO DE LA ITE
+URL PROPUESTA: /precio-ite-leon/
+==================================================
+TITLE SEO: Precio de la ITE en León | Presupuesto personalizado · ITELE
+META DESCRIPTION: Descubre qué factores influyen en el precio de la ITE en León y qué datos necesitas para solicitar un presupuesto de inspección de edificios.
+SECCIÓN 1 — PRECIO
+H1: ¿Cuánto cuesta la ITE en León?
+Texto: No existe un precio único válido para todos los edificios. Los honorarios dependen del trabajo necesario para realizar la inspección y elaborar la documentación correspondiente. En ITELE preparamos presupuestos personalizados a partir de los datos del inmueble.
+CTA: Pedir presupuesto de ITE
+SECCIÓN 2 — FACTORES
+H2: Qué influye en el precio de una inspección
+H3: Tamaño y configuración
+Texto: La superficie, el número de plantas, las viviendas o locales y la distribución de los espacios influyen en el alcance de la visita.
+H3: Estado y características constructivas
+Texto: Las particularidades de la estructura, la cubierta, las fachadas y el estado del edificio pueden exigir una evaluación más compleja.
+H3: Accesibilidad y ubicación
+Texto: La posibilidad de acceder a los elementos que deben examinarse y la ubicación del inmueble también pueden condicionar la organización del trabajo.
+H3: Documentación y gestiones
+Texto: Conviene aclarar qué informes, archivos, tasas o trámites administrativos están incluidos y cuáles se presupuestan por separado.
+SECCIÓN 3 — SOLICITAR PRESUPUESTO
+H2: Qué datos necesitamos
+Texto: Indica el municipio, la dirección del edificio, su antigüedad aproximada, número de plantas y viviendas o locales y, si la conoces, la fecha de la última ITE. Si tienes documentación o un requerimiento municipal, puedes mencionarlo en tu consulta.
+CTA: Solicitar presupuesto personalizado
+SECCIÓN 4 — DUDAS
+H2: ¿El precio incluye las obras si la ITE es desfavorable?
+Texto: La inspección y las posibles obras de reparación son actuaciones diferentes. Antes de contratar debe aclararse qué incluye el presupuesto y cómo se valorarían los trabajos adicionales, si fueran necesarios.
+[REQUIERE CONFIRMACIÓN DEL PROFESIONAL: alcance económico real, impuestos, tasas y desplazamientos.]
+
+==================================================
+PÁGINA: CUÁNDO ES OBLIGATORIA LA ITE
+URL PROPUESTA: /ite-leon-obligatoria/
+==================================================
+TITLE SEO: ¿Cuándo es obligatoria la ITE en León? | Plazos y normativa
+META DESCRIPTION: Consulta cuándo hay que pasar la ITE en León capital, cada cuánto se repite y dónde consultar el padrón municipal y la ordenanza vigente.
+SECCIÓN 1 — RESPUESTA DIRECTA
+H1: ¿Cuándo hay que pasar la ITE en León?
+Texto: En León capital, la primera ITE debe realizarse dentro del año natural siguiente al que el edificio cumple 40 años desde su terminación. Las inspecciones sucesivas se realizan dentro del año natural siguiente a aquel en que se cumplen diez años desde la inspección anterior. La rehabilitación integral puede alterar el inicio del cómputo.
+Fuente oficial: Ordenanza municipal reguladora de la ITE, artículo 5 (BOP de León, 1 de diciembre de 2025).
+SECCIÓN 2 — CÓMO COMPROBARLO
+H2: Comprueba si tu edificio está sujeto a inspección
+Texto: Revisa la fecha de terminación del edificio, si existe una inspección anterior y el padrón municipal de edificios sujetos a ITE. Si tienes dudas sobre la fecha o el cómputo, consulta al ayuntamiento o a un técnico competente.
+Enlace externo: Consultar padrones y trámites de ITE del Ayuntamiento de León — https://www.aytoleon.es/es/necesito/Paginas/ite.aspx
+SECCIÓN 3 — RESPONSABLES
+H2: ¿Quién debe encargar la inspección?
+Texto: La obligación corresponde a los propietarios. En edificios en propiedad horizontal, la comunidad puede encargar la inspección del conjunto del edificio, conforme a lo previsto en la ordenanza.
+SECCIÓN 4 — PROVINCIA
+H2: ¿Y si el edificio está en otro municipio de León?
+Texto: La ordenanza municipal de León capital no se aplica automáticamente a toda la provincia. Para inmuebles de otros municipios es necesario revisar la normativa urbanística y las condiciones administrativas que correspondan.
+SECCIÓN 5 — PRESENTACIÓN
+H2: ¿Cómo se presenta la ITE en León capital?
+Texto: La ordenanza vigente contempla presentación electrónica y documentación técnica en formatos específicos. Los propietarios deben presentar el certificado y su informe anexo dentro del mes siguiente a su emisión. Es importante utilizar los formularios y requisitos actuales publicados por el Ayuntamiento.
+Enlace externo: Consultar la ordenanza de ITE de León — https://www.aytoleon.es/es/tu-ayuntamiento/normativas/Paginas/default.aspx
+CTA: Consultar la inspección de mi edificio
+[ANOTACIÓN: revisión normativa obligatoria antes de publicar y cuando se modifique la ordenanza.]
+
+==================================================
+PÁGINA: ITE DESFAVORABLE
+URL PROPUESTA: /ite-desfavorable/
+==================================================
+TITLE SEO: ITE desfavorable en León | Qué ocurre y qué hacer · ITELE
+META DESCRIPTION: ¿Tu edificio tiene una ITE desfavorable? Descubre qué significa, qué pasos pueden ser necesarios y cómo consultar el procedimiento en León.
+SECCIÓN 1 — EXPLICACIÓN
+H1: ¿Qué ocurre si la ITE de un edificio es desfavorable?
+Texto: Una ITE desfavorable significa que durante la inspección se han detectado deficiencias que deben tratarse según su naturaleza y la normativa aplicable. El informe técnico permite identificar los problemas y orientar las actuaciones necesarias. El resultado no implica automáticamente que el edificio sea inhabitable ni que deba demolerse.
+SECCIÓN 2 — PASOS
+H2: Qué hacer después de recibir el informe
+H3: Revisar las deficiencias
+Texto: Comprueba qué elementos presentan problemas, qué medidas se indican y si existe alguna actuación urgente para proteger a las personas.
+H3: Determinar las actuaciones
+Texto: Según el caso, pueden ser necesarias obras, documentación técnica y autorizaciones administrativas. No deben iniciarse trabajos sin comprobar los requisitos correspondientes.
+H3: Acreditar la subsanación
+Texto: Una vez ejecutadas las actuaciones exigibles, puede ser necesario aportar documentación técnica que justifique la corrección de las deficiencias.
+SECCIÓN 3 — LEÓN CAPITAL
+H2: Qué establece el Ayuntamiento de León
+Texto: La ordenanza municipal regula los efectos de una inspección desfavorable y los trámites posteriores, incluidos plazos para determinadas actuaciones. Los plazos concretos dependen del supuesto y de las comunicaciones municipales. Consulta el informe y la notificación recibida antes de actuar.
+Enlace externo: Ordenanza de ITE del Ayuntamiento de León — https://www.aytoleon.es/es/tu-ayuntamiento/normativas/Paginas/default.aspx
+CTA: Consultar mi caso
+[REQUIERE CONFIRMACIÓN DEL PROFESIONAL: servicios ofrecidos después de una ITE desfavorable.]
+
+==================================================
+PÁGINA: CONTACTO
+URL PROPUESTA: /contacto/
+==================================================
+TITLE SEO: Contacto y presupuesto de ITE en León | ITELE
+META DESCRIPTION: Contacta con ITELE para consultar una inspección técnica de edificios o un IEE en León. Cuéntanos las características del inmueble.
+SECCIÓN 1 — FORMULARIO
+H1: Hablemos de tu edificio
+Texto: Indícanos qué necesitas y dónde se encuentra el inmueble. Con algunos datos básicos podremos orientarte sobre el siguiente paso y preparar un presupuesto cuando corresponda.
+Campos visibles: Nombre; Teléfono o correo electrónico; Municipio; Tipo de consulta (ITE / IEE / No estoy seguro); Características del edificio o mensaje.
+Botón: Enviar consulta
+Ayuda de formulario: Los campos marcados como obligatorios deben completarse para enviar la consulta.
+Validación: Introduce un correo electrónico válido. / Revisa el teléfono indicado. / Escribe un mensaje para que podamos ayudarte.
+Confirmación: Tu consulta se ha enviado correctamente. [REQUIERE CONFIRMACIÓN DEL PROFESIONAL: política de respuesta; no prometer plazo.]
+Error: No hemos podido enviar tu consulta. Inténtalo de nuevo o utiliza otro medio de contacto.
+Privacidad breve: Usaremos los datos que nos facilites para atender tu consulta. Consulta la política de privacidad.
+[ANOTACIÓN LEGAL: validar base jurídica, deber de información y necesidad de casilla de consentimiento con asesoramiento especializado; no publicar el texto sin revisión.]
+SECCIÓN 2 — OTRAS FORMAS DE CONTACTO
+H2: ¿Prefieres llamar o escribir?
+Texto: También puedes ponerte en contacto por teléfono o WhatsApp.
+Botones: Llamar / Escribir por WhatsApp
+[REQUIERE CONFIRMACIÓN DEL PROFESIONAL: teléfono, disponibilidad y canales activos.]
+
+==================================================
+ELEMENTOS COMUNES
+==================================================
+NAVEGACIÓN: ITE | IEE | Precio | Cuándo es obligatoria | Contacto
+MARCA: ITELE
+SUBTÍTULO OPCIONAL: Arquitectura técnica · León [PROPUESTA PENDIENTE DE APROBACIÓN]
+FOOTER: ITELE · Inspección y evaluación de edificios en León.
+ENLACES: Contacto | Aviso legal | Privacidad
+[REQUIERE CONFIRMACIÓN DEL PROFESIONAL: nombre profesional y datos de contacto públicos.]
+ALT IMAGEN PROFESIONAL: Retrato de [nombre del profesional], arquitecto técnico de ITELE.
+ALT IMAGEN DECORATIVA: vacío si la imagen no aporta información.
+PÁGINAS LEGALES: /aviso-legal/ y /privacidad/ — [DATO PENDIENTE DE VALIDACIÓN: redactar y revisar con datos reales y asesoramiento jurídico; no se incluyen textos legales ficticios].
+NOTA DE EDICIÓN: enlaces externos y citas normativas se han incluido para validación; revisar vigencia antes de publicar. No publicar anotaciones entre corchetes.

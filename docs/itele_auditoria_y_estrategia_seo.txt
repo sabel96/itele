@@ -1,0 +1,119 @@
+ITELE — AUDITORÍA Y ESTRATEGIA SEO
+Investigación cualitativa | 11 de diciembre de 2026
+IMPORTANTE: auditoría parcial: el prototipo no fue accesible mediante la herramienta de navegación.
+
+1. RESUMEN EJECUTIVO
+--------------------
+Priorizar la intención «contratar ITE en León» en la portada, sin duplicar esa intención en una segunda landing casi idéntica. Crear una página IEE diferenciada, una guía normativa local, una página sobre precio y contacto claro. Mostrar al profesional real y su ámbito de trabajo. Evitar páginas municipales clónicas.
+Hallazgo crítico: la ordenanza municipal de León publicada el 1/12/2025 establece primera ITE en el año natural siguiente al cumplimiento de 40 años y sucesivas en el año natural siguiente a cada décimo aniversario de la inspección anterior. No usar la regla genérica de 50 años encontrada en directorios. La ficha municipal separa trámites anteriores y posteriores al 1/1/2026.
+
+2. METODOLOGÍA Y LIMITACIONES
+-----------------------------
+Investigación cualitativa de resultados web y documentación institucional el 11/12/2026. El prototipo https://sabel96.github.io/itele/ no pudo abrirse con el navegador de investigación (error de acceso). Por ello NO se ha realizado una auditoría DOM ni se han comprobado sus páginas, metadatos, robots, sitemap, navegación o rendimiento. Las observaciones de arquitectura se presentan como hipótesis y recomendaciones, no como defectos constatados. No se dispone de Search Console, Keyword Planner, Ahrefs, Semrush, datos de conversiones ni capturas fiables de posiciones en Google Maps. La muestra competitiva es limitada, no un censo exhaustivo.
+
+3. AUDITORÍA DEL PROTOTIPO
+--------------------------
+CONSERVAR SI SE CONFIRMA: enfoque ITE/IEE, cobertura León, acceso directo a contacto, identificación profesional, explicación de precio personalizado.
+MODIFICAR/REVISAR: comprobar si el H1 expresa servicio y lugar; evitar que portada e ITE compitan por «ITE León»; distinguir normas de León capital de otros municipios; comprobar texto sobre plazos conforme a ordenanza de 2025; confirmar que los botones y el formulario funcionen.
+INCORPORAR: enlace a ordenanza vigente y padrones, información verificable del profesional, detalles concretos de alcance del presupuesto, sección de precio, páginas informativas con actualización.
+ELIMINAR SI EXISTEN: promesas no verificadas, precios inventados, FAQ duplicadas, páginas de localidades sin contenido propio.
+NO VERIFICABLE: títulos, metaetiquetas, H1, canonical, alt, schema, sitemap, robots, indexabilidad, Core Web Vitals, accesibilidad y experiencia móvil. Auditar el HTML de producción antes de lanzar.
+
+4. INVESTIGACIÓN DE PALABRAS CLAVE
+----------------------------------
+Valoraciones cualitativas, NO volúmenes medidos.
+GRUPO A / alta intención comercial / prioridad máxima / portada: «ITE León», «inspección técnica de edificios León», «pasar ITE León», «arquitecto técnico ITE León».
+GRUPO B / investigación comercial / alta / /precio-ite-leon/: «precio ITE León», «cuánto cuesta pasar la ITE», «presupuesto inspección edificios».
+GRUPO C / servicio complementario / media-alta / /iee-leon/: «IEE León», «informe de evaluación de edificios León», «diferencia ITE IEE».
+GRUPO D / información con potencial comercial / alta / /ite-leon-obligatoria/: «cuándo pasar ITE León», «edificios obligados ITE León», «cada cuánto ITE León», «padrón ITE León».
+GRUPO E / información / media / /ite-desfavorable/: «ITE desfavorable qué hacer», «subsanar ITE», «obras tras inspección».
+GRUPO F / long-tail / media / FAQs y guías: «tienen que entrar en mi vivienda para la ITE», «quién paga la ITE comunidad», «documentos para la ITE», «quién presenta la ITE en el ayuntamiento».
+Los términos sin topónimo pueden atraer tráfico nacional poco cualificado; conectar cada respuesta con el marco municipal correcto.
+
+5. COMPETENCIA LOCAL
+--------------------
+MUESTRA OBSERVADA: Certicalia, https://www.certicalia.com/inspeccion-tecnica-de-edificios/leon, directorio/plataforma de captación. Fortalezas: página geográfica, CTA visible, referencias de precio, proceso de solicitud. Debilidades/oportunidades: afirmación de 50 años y diez años no coincide con los 40 años de la ordenanza de León 2025; información generalista, menor identificación de un profesional concreto. Sus cifras publicadas no son tarifas de ITELE ni estimaciones representativas comprobadas.
+Ayuntamiento de León, https://www.aytoleon.es/es/necesito/Paginas/ite.aspx, resultado institucional no comercial: autoridad normativa, formularios y padrones. ITELE debe enlazarlo, no intentar reemplazarlo.
+No se han verificado otros competidores directos de León con suficiente detalle para emitir juicios individualizados. Pendiente: muestreo manual de SERP orgánica y Maps en León, móvil/escritorio y búsquedas despersonalizadas. No se atribuyen posiciones exactas.
+
+6. BENCHMARK NACIONAL
+---------------------
+Ayuntamiento de Valladolid: explicación muy práctica de qué se presenta, obligaciones, qué ocurre ante deficiencias y cómo se determina el precio. Transferible: organización en preguntas y pasos. NO transferible: umbrales, tasas y procedimientos propios de Valladolid.
+Certicalia Valladolid: captura por consulta geográfica y precio; útil para estudiar intención, pero la página muestra afirmaciones de antigüedad que deben contrastarse con normativa municipal. No copiar datos.
+Obres Vialia Valladolid: ejemplo de landing de servicio geolocalizada con contexto y precios publicados; las cifras y afirmaciones no se han auditado independientemente. Transferible: claridad de oferta; no transferible: cifras sin verificación.
+No se ha demostrado una clasificación nacional ni que estas páginas sean líderes SEO.
+
+7. INVESTIGACIÓN NORMATIVA
+--------------------------
+LEÓN CAPITAL: ordenanza municipal aprobada definitivamente y publicada BOP 228 de 1/12/2025. Art. 3: ámbito para toda clase de edificios según normativa urbanística. Art. 4: obligación de propietarios; comunidad puede encargarse de inspección de la totalidad del edificio. Art. 5: primera ITE dentro del año natural siguiente a cumplir 40 años desde terminación; posteriores dentro del año natural siguiente a cumplir 10 años desde la anterior. La rehabilitación integral puede afectar al cómputo. Art. 6: padrón municipal; publicación puede tener efectos de notificación. Art. 7: técnico competente según tipología. Art. 15: presentación electrónica, PDF y archivo .ite; presentación dentro del mes siguiente a la emisión; verificar anexos y representación. Art. 17: ante ITE desfavorable pueden exigirse obras y trámites con plazos concretos. Nunca prometer resultado favorable.
+CASTILLA Y LEÓN: Ley 5/1999 de Urbanismo y Reglamento aprobado por Decreto 22/2004, con modificaciones, en particular Decreto 6/2016; comprobar versiones consolidadas antes de publicar citas literales.
+ESTATAL: RDL 7/2015, art. 29; atención: apartados 2 a 6 anulados por STC 143/2017. Evitar reproducir el texto originario sin comprobar consolidación.
+PROVINCIA: no extrapolar la ordenanza de León capital a otros ayuntamientos. Para cada encargo verificar municipio, régimen aplicable y trámites.
+PENDIENTE: verificación jurídica completa de tasas, régimen sancionador, aplicación exacta del IEE y posibles modificaciones posteriores. La web no debe presentar estos puntos como asesoramiento jurídico cerrado.
+
+8. ESTRATEGIA SEO RECOMENDADA
+-----------------------------
+Arquitectura inicial propuesta:
+/ portada, intención comercial ITE León (evitar /ite-leon/ duplicada).
+/iee-leon/ servicio distinto.
+/precio-ite-leon/ investigación comercial y presupuesto.
+/ite-leon-obligatoria/ normativa municipal, plazos, padrón.
+/ite-desfavorable/ solución de dudas posteriores a inspección.
+/contacto/ contacto y formulario.
+/aviso-legal/ y /privacidad/ únicamente con textos revisados legalmente.
+No lanzar inicialmente decenas de URLs. Enlazar portada→precio, normativa, IEE, contacto; guías→servicio/contacto; IEE→diferencias con ITE. Menú: ITE | IEE | Precio | Cuándo es obligatoria | Contacto. FAQs integradas en páginas pertinentes, no página FAQ independiente por defecto.
+
+9. IDENTIDAD COMERCIAL
+----------------------
+Combinar ITELE como marca reconocible con el nombre y la responsabilidad del arquitecto técnico. Publicar nombre, titulación y colegiación únicamente tras validación; incluir foto real autorizada y trayectoria comprobable. No inventar reseñas, clientes ni número de inspecciones.
+
+10. CONVERSIÓN
+--------------
+Hero: servicio, ciudad, destinatario y CTA «Pedir presupuesto». CTA secundario «¿Mi edificio tiene que pasar la ITE?». Repetir CTA tras explicar servicio y precios. Formulario con nombre, medio de contacto, municipio, dirección o datos básicos del edificio y consulta; no pedir información excesiva. Indicar respuesta y tiempos solo si confirmados. Registrar clics de teléfono/WhatsApp y envíos válidos; mostrar errores accesibles y confirmación de recepción real.
+
+11. SEO LOCAL
+-------------
+Valorar Google Business Profile como negocio de área de servicio: Google permite perfiles de negocios que se desplazan a clientes y no reciben visitas en su domicilio; ocultar dirección si no se atiende allí. Elegibilidad condicionada a actividad real, contacto presencial y cumplimiento de reglas. Una ficha por base operativa real, sin oficinas virtuales. Definir áreas realmente atendidas, no inventar sedes. Obtener reseñas genuinas tras servicios; ficha profesional/colegial, citaciones coherentes, relaciones legítimas con administradores de fincas. Separar visibilidad de Maps y resultados orgánicos.
+
+12. POSICIONAMIENTO EN IA
+-------------------------
+El propio Google indica que las buenas prácticas SEO siguen siendo relevantes para respuestas generativas; no existe schema especial ni garantía de inclusión. Favorecer HTML accesible, definiciones precisas, respuestas cortas seguidas de detalles, fuentes oficiales, autor real, fecha de revisión y coherencia de entidad. No vender GEO como técnica milagrosa. Monitorizar consultas y menciones de forma exploratoria, sin confundirlas con rankings estables.
+
+13. RECOMENDACIONES TÉCNICAS
+----------------------------
+Antes de producción: dominio y HTTPS definitivos; redirección única; canonical absoluto; title/description únicos; HTML generado estáticamente con Astro; sitemap; robots coherente; eliminar noindex en producción cuando corresponda; comprobar respuestas 200/404; enlaces internos y breadcrumbs cuando sean útiles; imágenes optimizadas; accesibilidad; consentimiento y tratamiento de datos; pruebas de formulario extremo a extremo; Search Console y analítica respetuosa con privacidad. Datos estructurados apropiados solo con información real (Organization/Person/Service si encaja); comprobar que reflejen contenido visible. El alojamiento GitHub Pages es provisional y no constituye por sí solo un fallo SEO.
+
+14. CONTENIDOS FUTUROS
+----------------------
+Prioridad posterior: guía sobre acceso a viviendas y zonas comunes, guía de documentación, interpretación de informe desfavorable, páginas de municipios solo si hay diferencias verificadas y demanda real, calculadora de presupuesto con condiciones transparentes y revisión profesional. Actualizar cada año padrón y referencias legales. No publicar artículos por calendario sin utilidad demostrable.
+
+15. CUESTIONARIO PARA EL ARQUITECTO TÉCNICO
+-------------------------------------------
+CRÍTICA: identidad profesional y número de colegiado; autorización para publicarlos; servicios efectivamente prestados; si la presentación municipal está incluida y en qué municipios; posibilidad de desplazamiento real; medios de contacto; tratamiento de datos; proceso de presupuestación; tipos de inmuebles admitidos.
+ALTA: qué datos necesita para presupuestar; plazos de visita y entrega habituales verificables; cómo se gestionan inspecciones desfavorables; qué documentación solicita; qué zonas de edificio inspecciona; posibilidad de visita al interior; ejemplos anonimizados autorizados.
+MEDIA: experiencia demostrable, foto profesional, casos autorizados, reseñas, preguntas recurrentes, disponibilidad, cobertura por municipios.
+BAJA: calculadora, material audiovisual, colaboraciones y artículos futuros.
+
+16. PLAN DE IMPLEMENTACIÓN
+--------------------------
+ANTES DE LANZAMIENTO / CRÍTICA: confirmar datos del profesional (impacto confianza, esfuerzo bajo, dependencia profesional, confianza alta); validar normativa y textos (impacto exactitud, esfuerzo medio, dependencia revisión, alta); verificar formulario/privacidad (impacto captación y cumplimiento, esfuerzo medio, dependencia backend, alta); SEO indexable/canonical/sitemap (impacto descubrimiento, esfuerzo bajo-medio, dependencia dominio, alta).
+ANTES / ALTA: crear portada, IEE, precio, normativa y contacto (impacto cobertura intenciones, esfuerzo medio, dependencia validación, confianza media-alta); identidad profesional (impacto confianza, esfuerzo bajo, dependencia datos, alta).
+DESPUÉS / MEDIA: Google Business elegible y reseñas (impacto local, esfuerzo medio, dependencia verificación, alta); guías adicionales (impacto tráfico cualificado, esfuerzo medio, dependencia consultas reales, media).
+DESPUÉS / BAJA: calculadora (impacto conversión potencial, esfuerzo alto, dependencia fórmula y validación, media); páginas municipales específicas (impacto incierto, esfuerzo medio-alto, dependencia demanda y singularidad, baja).
+
+17. MEDICIÓN
+------------
+Search Console: impresiones y clics no de marca para «ITE León» y consultas comerciales; páginas indexadas, CTR, consultas por URL. Analítica: clics a teléfono, WhatsApp, envío confirmado, tasa de contacto por sesión de página de entrada. CRM simple: consultas cualificadas, presupuestos, contrataciones, municipio, origen declarado. Google Business: interacciones y reseñas auténticas si existe ficha. Revisar mensualmente; comparar por trimestres y estacionalidad; no atribuir causalidad sin datos.
+
+18. FUENTES CONSULTADAS
+-----------------------
+FUENTES CONSULTADAS (11/12/2026)
+- Ayuntamiento de León, Ordenanza ITE 2025: https://www.aytoleon.es/es/tu-ayuntamiento/corporaci%C3%B3n/secretaria/Ordenanzas%20Generales/20251201%20Ordenanza%20de%20la%20Inspecci%C3%B3n%20T%C3%A9cnica%20de%20Edificos.pdf
+- Ayuntamiento de León, trámites y padrones: https://www.aytoleon.es/es/necesito/Paginas/ite.aspx
+- BOE, RDL 7/2015 texto consolidado: https://www.boe.es/buscar/act.php?id=BOE-A-2015-11723
+- Google Business Profile, elegibilidad: https://support.google.com/business/answer/3038177
+- Google, SEO para funciones generativas: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- Certicalia León, competidor/directorio: https://www.certicalia.com/inspeccion-tecnica-de-edificios/leon
+- Ayuntamiento de Valladolid, guía comparativa: https://www.valladolid.es/es/ciudad/urbanismo-vivienda/utilidad/servicios/inspeccion-tecnica-edificaciones-ite
+- Certicalia Valladolid, comparación: https://www.certicalia.com/inspeccion-tecnica-de-edificios/valladolid
+- Obres Vialia Valladolid, página comercial: https://obresvialia.es/ite-inspeccion-tecnica-edificios-valladolid

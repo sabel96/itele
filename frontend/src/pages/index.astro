@@ -65,42 +65,12 @@ import { url } from '@/utils/paths';
     </div>
   </section>
 
-  <!-- <section class="section">
+  <section
+    class="section services-section"
+    id="servicios"
+    aria-labelledby="titulo-servicios"
+  >
     <div class="container">
-      <div class="section-heading">
-        <span class="section-label">Servicios · León capital y provincia</span>
-        <p>¿Qué podemos hacer por ti?</p>
-    </div> 
-      <h2 class="mb-4">Inspección de edificios</h2>
-      <h2>Servicios de inspección de edificios en León</h2>
-      <div class="service-grid">
-        <article class="service-card">
-          <h3>Inspección Técnica de Edificios</h3>
-          <p class="pt-3 pb-3">
-            Revisamos el estado de conservación del inmueble, elaboramos el
-            informe y te explicamos el resultado.
-          </p>
-          <a class="btn btn-primary" href={url('/ite/')} >
-            Conocer el servicio de ITE
-          </a>
-        </article>
-        <article class="service-card">
-          <h3>Informe de Evaluación del Edificio</h3>
-          <p class="pt-3 pb-3">
-            Evaluamos conservación, accesibilidad y eficiencia energética según
-            el alcance aplicable al edificio.
-          </p>
-          <a class="btn btn-primary" href={url('/iee/')} >
-            Conocer el servicio de IEE
-          </a>
-        </article>
-      </div>
-    </div>
-  </section>  -->
-
-  <section class="section services-section">
-    <div class="container">
-
       <div class="section-heading">
         <span class="section-label">
           Servicios · León capital y provincia
@@ -110,68 +80,11 @@ import { url } from '@/utils/paths';
           ¿Qué podemos hacer por ti?
         </p>
 
-        <h2 class="section-description">
+        <h2 id="titulo-servicios" class="section-description">
           Servicios de inspección de edificios en León
         </h2>
       </div>
 
-      <div class="service-grid">
-
-        <article class="service-card">
-          <h3>Inspección Técnica de Edificios</h3>
-
-          <p>
-            Revisamos el estado de conservación del inmueble,
-            elaboramos el informe y te explicamos el resultado.
-          </p>
-
-          <a class="btn btn-primary" href={url('/ite/')}>
-            Conocer el servicio de ITE
-          </a>
-        </article>
-
-        <article class="service-card">
-          <h3>Informe de Evaluación del Edificio</h3>
-
-          <p>
-            Evaluamos conservación, accesibilidad y eficiencia
-            energética según el alcance aplicable al edificio.
-          </p>
-
-          <a class="btn btn-primary" href={url('/iee/')}>
-            Conocer el servicio de IEE
-          </a>
-        </article>
-
-      </div>
-      <div class="service-grid">
-        <a class="service-card" href={url('/ite/')}>
-          <h3>Inspección Técnica de Edificios</h3>
-
-          <p>
-            Revisamos el estado de conservación del inmueble,
-            elaboramos el informe y te explicamos el resultado.
-          </p>
-
-          <div class="service-card-link">
-            <span>Conoce nuestro servicio de ITE</span>
-          </div>
-        </a>
-
-        <a class="service-card" href={url('/iee/')}>
-          <h3>Informe de Evaluación del Edificio</h3>
-
-          <p>
-            Evaluamos conservación, accesibilidad y eficiencia
-            energética según el alcance aplicable al edificio.
-          </p>
-
-          <div class="service-card-link">
-            <span>Conoce nuestro servicio de IEE</span>            
-          </div>
-        </a>
-
-      </div>
       <div class="itele-services-grid">
 
         <a class="itele-service-card" href={url('/ite/')}>
@@ -185,13 +98,9 @@ import { url } from '@/utils/paths';
             elaboramos el informe y te explicamos el resultado.
           </p>
 
-          <div class="itele-service-navigation">
-            <span>Conocer el servicio de ITE</span>
-
-            <span class="itele-service-arrow" aria-hidden="true">
-              <i class="bi bi-arrow-right"></i>
-            </span>
-          </div>
+          <span class="itele-service-navigation">
+            Conocer más sobre la ITE
+          </span>
 
         </a>
 
@@ -206,20 +115,16 @@ import { url } from '@/utils/paths';
             energética según el alcance aplicable al edificio.
           </p>
 
-          <div class="itele-service-navigation">
-            <span>Conocer el servicio de IEE</span>
-
-            <span class="itele-service-arrow" aria-hidden="true">
-              <i class="bi bi-arrow-right"></i>
-            </span>
-          </div>
+          <span class="itele-service-navigation">
+            Conocer más sobre el IEE
+          </span>
 
         </a>
 
-      </div>      
+      </div>
+
     </div>
   </section>
-
 
   
   <Professional />

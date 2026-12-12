@@ -1,0 +1,9 @@
+---
+import {guides} from '../data/navigation';
+import {url} from '../utils/paths';
+---
+<div class="row g-3">
+  {guides.map(([path,title,text])=><div class="col-lg-4"><article class="service-card">
+    <h3><a class="text-reset" href={url(path)}>{title} →</a></h3><p>{text}</p>
+  </article></div>)}
+</div>

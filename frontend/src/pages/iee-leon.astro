@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import CTA from '../components/CTA.astro';
+import FAQ from '../components/FAQ.astro';
+import RelatedContent from '../components/RelatedContent.astro';
+import OfficialSources from '../components/OfficialSources.astro';
+import {url} from '../utils/paths';
+---
+<Base label="IEE" service="Informe de Evaluación de Edificios en León" title="IEE en León | Informe de Evaluación de Edificios · ITELE" description="Solicita un IEE en León con evaluación de conservación y accesibilidad, certificación energética, registro y presentación administrativa.">
+ <section class="section"><div class="container">
+  <span class="section-label">Servicios · León capital y provincia</span>
+  <h1>Informe de Evaluación de Edificios (IEE) en León</h1>
+  <div class="reading">
+   <p class="lead">Si te han pedido un IEE, indícanos el motivo del trámite y dónde se encuentra el edificio. Revisaremos qué documentación necesitas antes de preparar el presupuesto.</p>
+   <a class="btn btn-primary" href={url('/contacto/?servicio=iee')}>Solicitar presupuesto de IEE</a>
+   <h2>¿Qué es el Informe de Evaluación de Edificios?</h2>
+   <p>El IEE documenta el estado de conservación del inmueble, sus condiciones de accesibilidad y su eficiencia energética. El procedimiento para el que se solicita determina qué documentación hay que aportar.</p>
+   <h2>¿Qué incluye nuestro servicio de IEE?</h2>
+   <ul>
+    <li>Evaluación del estado de conservación y de las condiciones de accesibilidad.</li>
+    <li>Certificación energética y registro del certificado.</li>
+    <li>Elaboración del informe y presentación administrativa.</li>
+    <li>Informe de actuaciones para subsanar las deficiencias detectadas.</li>
+   </ul>
+   <h2>¿Cuándo necesitas un IEE?</h2>
+   <p>Puede solicitarlo una administración o una convocatoria de ayudas a la rehabilitación. Si tienes un requerimiento, comprueba el nombre del documento y su fecha límite. Preparamos el IEE. La tramitación de subvenciones queda fuera del servicio.</p>
+   <h2>Diferencias entre la ITE y el IEE</h2>
+   <p>La <a href={url('/')}>ITE</a> responde a una obligación de inspección periódica. El IEE acredita las condiciones del edificio para el procedimiento en que se solicita.</p>
+   <p>En León capital, el artículo 17 de la ordenanza reconoce efectos de IEE a la ITE realizada conforme a su título II. Si ya tienes una inspección, conviene revisar el informe junto con los requisitos del trámite antes de encargar otro.</p>
+   <h2>¿Cómo realizamos el informe?</h2>
+   <p>Revisamos la documentación y acordamos los accesos con la propiedad. Tras la visita elaboramos la evaluación, te explicamos las actuaciones propuestas y nos ocupamos de la presentación y del registro energético.</p>
+   <OfficialSources/>
+  </div>
+ </div></section>
+ <FAQ variant="iee"/>
+ <RelatedContent current="iee-leon"/>
+ <CTA heading="Solicita un presupuesto de IEE en León" service="iee"/>
+</Base>

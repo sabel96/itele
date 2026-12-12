@@ -1264,3 +1264,11 @@ footer a:focus-visible {
     animation: none !important;
   }
 }
+
+/* Lectura de guías y servicios */
+.reading { max-width: 76ch; font-size: var(--texto-lectura); line-height: 1.65; }
+.reading h2 { margin: 2em 0 .6em; font-size: clamp(1.5rem, 3vw, 2rem); }
+.reading h3 { margin-top: 1.5em; font-size: 1.25rem; }
+.reading li { margin-bottom: .5em; }
+#proceso, .accordion-item { scroll-margin-top: calc(var(--altura-navbar) + 1rem); }
+#preguntas .accordion-item[hidden] { display: none; }

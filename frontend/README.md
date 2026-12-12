@@ -1,6 +1,6 @@
 # ITELE — frontend Astro
 
-Sustituye la carpeta frontend completa (puedes renombrar la anterior como copia). No superpongas únicamente archivos: se han eliminado `src/middleware.js` y `public/robots.txt`, sustituidos por el proxy de desarrollo y un robots generado. Conserva tus archivos .env personales si los utilizabas.
+Sustituye la carpeta frontend completa. Guarda previamente tu configuración local y conserva el flujo de Pages que ya funciona. No mezcles las páginas antiguas ite.astro e iee.astro con esta versión.
 
 ## Instalar y arrancar
 
@@ -38,7 +38,7 @@ Se incluye `deploy/github-pages.yml` como plantilla. Cópiala a `.github/workflo
 
 El archivo incluido es una plantilla: no se ha publicado ni modificado el repositorio remoto. La documentación oficial de referencia: https://docs.astro.build/en/guides/deploy/github/
 
-La copia de Pages está marcada como `noindex, follow`, no genera sitemap y no bloquea el rastreo para que los buscadores puedan leer noindex. Se considera una copia de pruebas. Producción sí genera sitemap; excluye legales, 404 y la página provisional de Guías. Al desarrollar las guías definitivas, retira su noindex y actualiza el filtro del sitemap.
+La copia de Pages está marcada como `noindex, follow`, no genera sitemap y no bloquea el rastreo para que los buscadores puedan leer noindex. Se considera una copia de pruebas. Producción genera sitemap para las siete páginas públicas, incluidas las guías. Se excluyen legales y 404.
 
 ## Formulario y API
 
@@ -66,7 +66,7 @@ En un archivo Astro:
 ---
 import { url } from '@/utils/paths';
 ---
-<a href={url('/ite/')}>Servicio de ITE</a>
+<a href={url('/')}>Servicio de ITE</a>
 <a href={url('/contacto/?servicio=ite')}>Pedir presupuesto</a>
 <a href={url('/#profesional')}>El profesional</a>
 <img src={url('/img/profesional.webp')} alt="Abel Saña Reñones" />
@@ -76,13 +76,28 @@ import { url } from '@/utils/paths';
 
 El fondo está definido mediante una variable CSS en Base.astro para que su URL también pase por `url()`. Las fuentes, Bootstrap y los recursos de compilación los gestiona Astro.
 
-## Preguntas frecuentes
+## Editar la web
 
-- Texto en `src/data/faq.json`: las diez preguntas de la versión anterior más documentación y ámbito provincial.
-- Presentación en `src/components/FAQ.astro`: acordeón Bootstrap, navegación por teclado nativa de botones, IDs únicos y respuestas visibles si JavaScript está deshabilitado.
-- `/ite/`: 12 preguntas; `/iee/`: 9, priorizando la relación ITE/IEE.
-- Fuente municipal enlazada en la sección; requisitos locales diferenciados de otros municipios.
-- El campo `html` es contenido editorial local revisado; no debe contener entradas de visitantes ni HTML externo no fiable.
+- Portada en src/pages/index.astro. La ITE se integra en la portada y el IEE en /iee-leon/.
+- Edita los Markdown de src/content/guias. El nombre sin extensión determina la URL de primer nivel. Respeta las claves de cabecera de los ejemplos y evita nombres que coincidan con páginas existentes. El esquema está en src/content.config.ts y la plantilla en src/pages/[slug].astro.
+- Añade las tarjetas de guía en src/data/navigation.ts. Asigna preguntas al nombre del archivo en pages de src/data/faq.json. Mantén identificadores únicos, sin espacios. Las claves inicio e iee corresponden a los servicios. El buscador incluye todas las entradas y reconoce sinónimos mediante tags.
+- Los datos estructurados de la empresa están en src/data/business.ts. Si cambian los contactos, revisa también los enlaces visibles y páginas legales.
+- Para cambiar los estilos de las tarjetas de servicio limita las reglas a .services-section. Los estilos de artículos están en .reading.
+
+## Contrato de contacto
+
+POST JSON con servicio (ite, iee u orientacion), nombre, municipio, email, telefono, mensaje, website (campo trampa vacío) y consent (booleano). Los opcionales vacíos llegan como cadena vacía. Exigir al menos email o telefono válido, también en el servidor. El navegador admite de 7 a 15 dígitos en teléfonos. Validar límites, consentimiento y protección antispam en el backend. Si no hay email, omitir Reply-To. Sin JS el envío es de formulario convencional y requiere soporte del servidor.
+
+La confirmación requiere HTTP satisfactorio y {"ok":true}. La respuesta {"preview":true} debe distinguirse del envío real. En caso de error devolver un mensaje público en error. El frontend conserva los campos ante fallos.
+
+## Antes de publicar
+
+- [ ] Validación del técnico de los textos, supuestos, condiciones comerciales, validez de seis meses e IVA aplicable (21 % indicado por ITELE al preparar esta versión).
+- [ ] Revisar vigencia de la ordenanza y enlaces oficiales, padrón, plazos, efectos IEE y criterios de acceso. La revisión de León capital no cubre automáticamente otros municipios.
+- [ ] Revisar con asesoría el aviso legal, privacidad, base jurídica, casilla de consentimiento, proveedores y cookies. Confirmar que se desea publicar los datos identificativos actuales del aviso legal también en la copia pública de Pages. Noindex no restringe acceso.
+- [ ] Integrar el backend y verificar entrega real por correo, fallos y protección antispam.
+- [ ] Configurar servidor para servir /404.html con estado 404 y comprobar dominio, HTTPS, canonical, robots y sitemap. Validar datos estructurados y navegación con dispositivos reales.
+- [ ] Ejecutar las comprobaciones y revisar GitHub Pages tras subir los cambios. Los tests usan los dominios predeterminados y Pages sin endpoint.
 
 ## Comprobaciones
 

@@ -11,10 +11,10 @@ const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT;
   <div class="container">
     <div class="contact-layout">
       <div class="contact-intro">
-        <span class="eyebrow">Cuéntanos tu caso</span>
+        <span class="eyebrow">Hablemos de tu edificio</span>
 
         <h1 id="titulo-contacto" class="mb-4">
-          Hablemos de tu edificio
+          Solicita presupuesto para tu ITE o IEE en León
         </h1>
 
         <p class="mb-0">Indícanos dónde está el inmueble y qué necesitas</p>
@@ -59,7 +59,7 @@ const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT;
 
               <div class="service-options">
                 <label class="service-option">
-                  <input type="radio" name="servicio" value="ite" />
+                  <input type="radio" name="servicio" value="ite" required />
                   <span>
                     <strong>ITE</strong>
                     <span>Inspección técnica</span>
@@ -93,7 +93,7 @@ const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT;
               <legend>Tus datos de contacto</legend>
 
               <p id="camposObligatorios" class="contact-help">
-                Los campos marcados con * son obligatorios
+                Los campos marcados con * son obligatorios. Indica al menos un teléfono o un correo electrónico.
               </p>
 
               <div class="contact-fields">
@@ -114,7 +114,7 @@ const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT;
 
                 <div>
                   <label class="form-label" for="email">
-                    Correo electrónico *
+                    Correo electrónico
                   </label>
                   <input
                     class="form-control"
@@ -123,14 +123,12 @@ const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT;
                     type="email"
                     autocomplete="email"
                     maxlength="254"
-                    required
                   />
                 </div>
 
                 <div>
                   <label class="form-label" for="telefono">
                     Teléfono
-                    <span class="optional-label">(opcional)</span>
                   </label>
                   <input
                     class="form-control"
@@ -208,7 +206,7 @@ const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT;
                   required
                 />
                 <label class="form-check-label" for="consent">
-                  He leído y acepto la <a href={url("/privacidad/")}>política de privacidad</a>
+                  Autorizo el tratamiento de mis datos para atender esta consulta. He leído la <a href={url("/privacidad/")}>política de privacidad</a>
                 </label>
               </div>
 

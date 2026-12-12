@@ -1,19 +1,20 @@
 ---
 import { url } from '@/utils/paths';
+const { heading='Solicita un presupuesto para la ITE de tu edificio', action='Solicitar presupuesto', service='ite' } = Astro.props;
 ---
 <section class="section">
   <div class="container">
     <div class="service-card">
       <span class="eyebrow">Presupuesto personalizado</span>
-      <h2 class="p-2">Cuéntanos qué necesita tu edificio</h2>
+      <h2 class="p-2">{heading}</h2>
       <p class="p-2">
         Atendemos a propietarios, comunidades y administradores de fincas en
         León capital y provincia. Concretamos el alcance antes de realizar la
         visita.
       </p>
       <div class="d-flex flex-wrap gap-3 mt-3 contact-links">
-        <a class="btn btn-primary" href={url('/contacto/')} >
-          Solicita tu informe
+        <a class="btn btn-primary" href={url('/contacto/' + (service ? '?servicio='+service : ''))} >
+          {action}
         </a>
         <a class="contact-link" href="tel:+34639207671">
           <i class="bi bi-telephone" aria-hidden="true"></i>Llamar

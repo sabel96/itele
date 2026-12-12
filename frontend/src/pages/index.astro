@@ -1,12 +1,15 @@
 ---
+import ServiceCards from "../components/ServiceCards.astro";
+import Process from "../components/Process.astro";
+import FAQ from "../components/FAQ.astro";
 import Base from "../layouts/Base.astro";
 import Professional from "../components/Professional.astro";
 import CTA from "../components/CTA.astro";
 import { url } from '@/utils/paths';
 ---
 
-<Base
-  title="ITE e IEE en León | ITELE"
+<Base service="Inspección Técnica de Edificios en León"
+  title="ITE en León | Inspección Técnica de Edificios · ITELE"
   description="Inspección y evaluación de edificios en León capital y provincia. Arquitecto técnico con 35 años de experiencia. Solicita presupuesto personalizado."
 >
   <section class="section hero" id="inicio" aria-labelledby="titulo-principal">
@@ -14,7 +17,7 @@ import { url } from '@/utils/paths';
       <span class="eyebrow">Arquitectura técnica · León</span>
 
       <h1 id="titulo-principal" class="mb-4">
-        Inspección Técnica de Edificios en León
+        Inspección Técnica de Edificios (ITE) en León
       </h1>
 
       <p class="hero-description text-secondary mb-4">
@@ -29,13 +32,13 @@ import { url } from '@/utils/paths';
         proceso
       </p>
       
-      <div class="containter d-flex flex-wrap gap-2">
-        <a class="btn btn-primary mb-4 text-nowrap" href={url('/contacto/')} >
+      <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary mb-4 text-nowrap" href={url('/contacto/?servicio=ite')} >
           Solicitar presupuesto
         </a>
-        <!-- <a class="btn btn-primary mb-4 text-nowrap" href={url('/guias/')} >
+        <a class="btn btn-outline-dark mb-4 text-nowrap" href={url('/guias/')} >
           Necesito ayuda
-        </a> -->
+        </a>
       </div>
 
       <div class="contact-alternatives">
@@ -57,78 +60,12 @@ import { url } from '@/utils/paths';
         </div>        
       </div>
 
-      <!-- <div class="hero-details">
-        <span>Atención directa con el técnico</span>
-        <span>Informe y presentación incluidos</span>
-        <span>León capital y provincia</span>
-      </div> -->
-    </div>
+      </div>
   </section>
 
-  <section
-    class="section services-section"
-    id="servicios"
-    aria-labelledby="titulo-servicios"
-  >
-    <div class="container">
-      <div class="section-heading">
-        <span class="section-label">
-          Servicios · León capital y provincia
-        </span>
-
-        <p class="section-title">
-          ¿Qué podemos hacer por ti?
-        </p>
-
-        <h2 id="titulo-servicios" class="section-description">
-          Servicios de inspección de edificios en León
-        </h2>
-      </div>
-
-      <div class="itele-services-grid">
-
-        <a class="itele-service-card" href={url('/ite/')}>
-
-          <span class="itele-service-acronym">ITE</span>
-
-          <h3>Inspección Técnica de Edificios</h3>
-
-          <p>
-            Revisamos el estado de conservación del inmueble,
-            elaboramos el informe y te explicamos el resultado.
-          </p>
-
-          <span class="itele-service-navigation">
-            Conocer más sobre la ITE
-          </span>
-
-        </a>
-
-        <a class="itele-service-card" href={url('/iee/')}>
-
-          <span class="itele-service-acronym">IEE</span>
-
-          <h3>Informe de Evaluación del Edificio</h3>
-
-          <p>
-            Evaluamos conservación, accesibilidad y eficiencia
-            energética según el alcance aplicable al edificio.
-          </p>
-
-          <span class="itele-service-navigation">
-            Conocer más sobre el IEE
-          </span>
-
-        </a>
-
-      </div>
-
-    </div>
-  </section>
-
-  
+  <ServiceCards />
+  <Process />
   <Professional />
-
+  <FAQ variant="inicio" />
   <CTA />
-  
 </Base>

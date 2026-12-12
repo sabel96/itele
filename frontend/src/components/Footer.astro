@@ -1,5 +1,6 @@
 ---
 import { url } from '@/utils/paths';
+import { links } from "../data/navigation";
 ---
 
 <footer class="site-footer py-5">
@@ -8,6 +9,7 @@ import { url } from '@/utils/paths';
       <span class="brand-name">ITELE<span aria-hidden="true">.</span></span>
     </a>
     <p class="mt-2 mb-3">Inspección y evaluación de edificios · ITE e IEE · León</p>
+    <nav class="mb-3" aria-label="Servicios y guías">{[...links, ["/ite-leon-obligatoria/", "Cuándo es obligatoria la ITE"], ["/contacto/", "Contacto"]].map(([path,label]) => <a href={url(path)}>{label}</a>)}</nav>
     <nav aria-label="Información legal">
       <a href={url('/aviso-legal/')} >Aviso legal y condiciones de uso</a>
       <a href={url('/privacidad/')} >Privacidad</a>

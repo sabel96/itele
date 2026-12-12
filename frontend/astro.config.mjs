@@ -16,7 +16,7 @@ export default defineConfig({
     site, base, output: 'static', trailingSlash: 'ignore',
     build: { format: 'directory' },
     integrations: github ? [] : [sitemap({
-      filter: (page) => !/^\/(aviso-legal|privacidad|cookies|guias|404)(\/|\.|$)/.test(new URL(page).pathname),
+      filter: (page) => !/^\/(aviso-legal|privacidad|cookies|404)(\/|\.|$)/.test(new URL(page).pathname),
     })],
     server: { host: 'localhost', port: 4321 },
     vite: {

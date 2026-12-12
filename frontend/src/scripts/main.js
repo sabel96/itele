@@ -24,6 +24,8 @@
   function errorFor(input) {
     const value = input.value.trim();
     if (input.name === 'consent') return input.checked ? '' : 'Debes aceptar la política de privacidad para enviar tu consulta.';
+    if (input.name === 'email' && !value && !form.elements.telefono.value.trim()) return 'Escribe tu correo o tu teléfono.';
+    if (input.name === 'telefono' && value && !/^[0-9]{7,15}$/.test(value.replace(/\D/g,''))) return 'Revisa el teléfono indicado.';
     if (input.required && !value) {
       return { nombre: 'Indica tu nombre y apellidos.', email: 'Indica un correo electrónico para poder responderte.', municipio: 'Indica el municipio donde está el edificio.' }[input.name];
     }
@@ -31,7 +33,7 @@
     if (input.maxLength > 0 && value.length > input.maxLength) return `Utiliza como máximo ${input.maxLength} caracteres.`;
     if (['nombre', 'municipio'].includes(input.name) && /[\r\n\0]/.test(value)) return 'Escribe este dato en una sola línea.';
     if (input.name === 'email') {
-      // Mismo formato de correo admitido por el esquema Zod del backend.
+
       const emailPattern = /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/;
       if (!emailPattern.test(value)) return 'Introduce un correo válido, por ejemplo: nombre@dominio.es.';
     }
@@ -54,6 +56,7 @@
       validate(input);
     });
     const update = () => {
+      if (input.name === 'telefono' && (attempted || touched.has(form.elements.email))) validate(form.elements.email);
       if (attempted || touched.has(input)) validate(input);
       if (status.dataset.validation === 'true') {
         status.textContent = '';
@@ -106,7 +109,7 @@
         body: JSON.stringify(payload), signal: controller.signal, credentials: 'same-origin',
       });
       const data = await response.json().catch(() => null);
-      if (response.ok && data?.ok === true) {
+      if (response.ok && data?.ok === true && !data.preview) {
         form.reset();
         resetValidation();
         status.textContent = 'Tu consulta se ha enviado correctamente. Te responderemos lo antes posible.';

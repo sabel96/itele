@@ -3,6 +3,7 @@ import { marca } from '../data/business';
 import originales from '../data/faq.json';
 import StructuredData from './StructuredData.astro';
 import { url } from '../utils/paths';
+import type { string } from 'astro:schema';
 const { variant } = Astro.props;
 const all = variant === 'guias';
 const questions = originales.map((q) => ({
@@ -24,15 +25,19 @@ const orden = [
   'Resultados y reparaciones',
   'Informe de Evaluación de Edificios',
 ];
+const groupTitles: Record<string, string> = {
+  iee: 'Preguntas frecuentes sobre el IEE en León',
+  'precio-ite-leon': 'Preguntas frecuentes sobre el precio de la ITE',
+  'ite-desfavorable': 'Preguntas frecuentes sobre la ITE desfavorable',
+  'ite-leon-obligatoria': 'Preguntas frecuentes sobre los plazos y obligaciones de la ITE',
+};
+
 const groups = all
-  ? [...new Set(items.map((q) => q.group))].sort((a, b) => orden.indexOf(a) - orden.indexOf(b))
+  ? [...new Set(items.map((q) => q.group))].sort(
+      (a, b) => orden.indexOf(a) - orden.indexOf(b)
+    )
   : [
-      {
-        iee: 'Preguntas frecuentes sobre el IEE en León',
-        'precio-ite-leon': 'Preguntas frecuentes sobre el precio de la ITE',
-        'ite-desfavorable': 'Preguntas frecuentes sobre la ITE desfavorable',
-        'ite-leon-obligatoria': 'Preguntas frecuentes sobre los plazos y obligaciones de la ITE',
-      }[variant] || 'Preguntas frecuentes sobre la ITE en León',
+      groupTitles[variant] ?? 'Preguntas frecuentes sobre la ITE en León',
     ];
 ---
 

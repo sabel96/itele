@@ -32,6 +32,13 @@ html {
   scroll-padding-top: var(--altura-navbar);
 }
 
+:root {
+  --architecture-image: url("./edificios-referencia-tenue-escritorio.svg");
+  --architecture-size: min(1600px, 100%, 180vh) auto;
+  --architecture-size: min(1600px, 100%, 180svh) auto;
+  --architecture-opacity: 0.05;
+}
+
 body {
   min-height: 100vh;
   min-height: 100svh;
@@ -53,8 +60,35 @@ body::before {
   background-image: var(--architecture-image);
   background-repeat: no-repeat;
   background-position: center bottom;
-  background-size: min(1600px, 100%) auto;
-  opacity: 0.3;
+  background-size: var(--architecture-size);
+  opacity: var(--architecture-opacity);
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+  :root {
+    --architecture-image: url("./edificios-referencia-tenue-tablet.svg");
+    --architecture-size: min(820px, 100%, 145svh) auto;
+    --architecture-opacity: 0.05;
+  }
+}
+
+/* Móvil */
+@media (max-width: 599px) {
+  :root {
+    --architecture-image: url("./edificios-referencia-tenue-movil.svg");
+    --architecture-size: min(480px, 100%, 100svh) auto;
+    --architecture-opacity: 0.05;
+  }
+}
+
+/* Pantallas horizontales de poca altura */
+@media (orientation: landscape) and (max-height: 600px) {
+  :root {
+    --architecture-image: url("./edificios-referencia-tenue-escritorio.svg");
+    --architecture-size: min(1600px, 100%, 145svh) auto;
+    --architecture-opacity: 0.05;
+  }
 }
 
 body > main {

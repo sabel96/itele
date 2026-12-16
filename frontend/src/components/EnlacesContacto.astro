@@ -1,0 +1,29 @@
+---
+import { contacto, enlaces } from '../data/business';
+const canales = [
+  { icono: 'telephone', texto: 'Llamar', destino: enlaces.telefono, externo: false },
+  { icono: 'whatsapp', texto: 'WhatsApp', destino: enlaces.whatsapp, externo: true },
+  { icono: 'envelope', texto: 'Enviar correo', destino: enlaces.correo, externo: false },
+  { icono: 'linkedin', texto: 'LinkedIn', destino: contacto.linkedin, externo: true },
+];
+---
+
+<div class="navbar-contact-links">
+  {
+    canales.map(({ icono, texto, destino, externo }) => (
+      <a
+        class="navbar-contact-link"
+        href={destino}
+        target={externo ? '_blank' : undefined}
+        rel={externo ? 'noopener noreferrer' : undefined}
+        title={texto}
+      >
+        <i aria-hidden="true" class={'bi bi-' + icono} />
+        <span class="visually-hidden">
+          {texto}
+          {externo ? ' (se abre en otra pestaña)' : ''}
+        </span>
+      </a>
+    ))
+  }
+</div>

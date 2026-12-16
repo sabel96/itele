@@ -1,7 +1,251 @@
 ---
-import Base from '../layouts/Base.astro';
+import { titular, contacto, enlaces, marca } from '../data/business';
+import { privacidad as datos } from '../data/itele.json';
+import Legal from '../layouts/Legal.astro';
 import { url } from '@/utils/paths';
+const formulario = Boolean(import.meta.env.PUBLIC_CONTACT_ENDPOINT);
+const github = import.meta.env.PUBLIC_GITHUB_PAGES;
+const fines = [
+  ['Responder consultas generales', 'Tu consentimiento para atender la consulta'],
+  [
+    'Preparar un presupuesto a petición de quien contratará el servicio',
+    'Medidas previas a la contratación solicitadas por esa persona',
+  ],
+  [
+    'Realizar visitas, inspecciones, informes y gestiones administrativas por encargo del cliente',
+    'Ejecución del contrato con el cliente y cumplimiento de las obligaciones legales aplicables',
+  ],
+  ['Gestionar facturas e impuestos', 'Cumplimiento de obligaciones legales'],
+  [
+    'Organizar visitas con administradores, representantes y residentes',
+    'Cuando proceda, interés legítimo en coordinar el acceso necesario para realizar el encargo, tras valorar los derechos de las personas afectadas',
+  ],
+  ['Proteger la web y prevenir usos indebidos', 'Interés legítimo en mantener la seguridad del servicio'],
+];
+const plazos = [
+  ['Consultas generales', `Hasta ${datos.mesesConsultas} meses desde la última comunicación`],
+  ['Presupuestos no aceptados', `Hasta ${datos.mesesPresupuestos} meses desde su emisión`],
+  ['Datos de clientes', 'Durante la relación profesional y los plazos legales aplicables'],
+  [
+    'Informes y documentación técnica',
+    'Durante los plazos de conservación y responsabilidad profesional aplicables a cada encargo',
+  ],
+  [
+    'Fotografías de inspecciones',
+    'Mientras sean necesarias para documentar y justificar las actuaciones profesionales',
+  ],
+  [
+    'Facturas y documentación contable',
+    'Durante los plazos establecidos por la normativa fiscal y contable',
+  ],
+  [
+    'Datos de vecinos para coordinar visitas',
+    'Hasta terminar las gestiones que motivaron su recogida, salvo que exista otra causa justificada para conservarlos',
+  ],
+  [
+    'Registros de seguridad',
+    'Durante el tiempo necesario para detectar y resolver incidencias de seguridad',
+  ],
+];
+const derechos = [
+  ['Acceso', 'Conocer qué datos personales tenemos sobre ti y cómo los utilizamos'],
+  ['Rectificación', 'Corregir datos incorrectos o incompletos'],
+  ['Supresión', 'Solicitar la eliminación de tus datos cuando corresponda'],
+  ['Oposición', 'Oponerte al tratamiento de tus datos en determinadas circunstancias'],
+  ['Limitación', 'Solicitar que restrinjamos el uso de tus datos'],
+  [
+    'Portabilidad',
+    'Recibir tus datos en un formato que permita trasladarlos a otro responsable, cuando proceda',
+  ],
+];
 ---
-<Base title="Privacidad | ITELE" description="Información sobre el tratamiento de los datos enviados a ITELE." noindex>
-<div class="legal-wrap"><h1>Política de privacidad</h1><h2>Responsable</h2><p>Abel Saña Reñones, titular de ITELE. Datos identificativos completos en el <a href={url('/aviso-legal/')} >aviso legal</a>. Contacto: <a href="mailto:contacta.itele@gmail.com">contacta.itele@gmail.com</a></p><h2>Finalidad y base del tratamiento</h2><p>Tratamos los datos de identificación, contacto y del inmueble que nos facilitas para atender tu consulta y preparar el presupuesto solicitado. El formulario solicita tu consentimiento para responder. Si solicitas la contratación, podremos tratar la información necesaria para las actuaciones precontractuales y la prestación del servicio</p><h2>Datos solicitados y conservación</h2><p>Solicitamos nombre, municipio, tipo de consulta y al menos un medio de contacto (teléfono o correo electrónico). Los demás son opcionales. Conservamos los datos durante la gestión de la consulta y, cuando corresponda, durante los plazos necesarios para cumplir obligaciones legales o atender responsabilidades derivadas de la relación profesional</p><h2>Destinatarios y proveedores</h2><p>Las consultas se reciben por correo electrónico. Utilizamos proveedores de alojamiento y correo para prestar este servicio. No vendemos tus datos. Podrán comunicarse cuando exista una obligación legal. Si decides contactar por WhatsApp, se aplican además las condiciones y la política de privacidad de ese proveedor</p><p>El correo se gestiona mediante Gmail, de Google. Puedes consultar cómo trata los datos y sus mecanismos para transferencias internacionales en la <a href="https://policies.google.com/privacy?hl=es">política de privacidad de Google</a>. No utilizamos los datos del formulario para decisiones automatizadas ni elaboración de perfiles</p><h2>Tus derechos</h2><p>Puedes solicitar acceso, rectificación, supresión, limitación, oposición o portabilidad cuando corresponda, y retirar tu consentimiento, escribiendo al correo de contacto. La retirada no afecta a la licitud del tratamiento anterior. Puedes presentar una reclamación ante la <a href="https://www.aepd.es/">Agencia Española de Protección de Datos</a></p></div>
-</Base>
+
+<Legal
+  pagina="privacidad"
+  title={`Política de privacidad | ${marca}`}
+  description={`Conoce cómo trata ${marca} tus datos personales, con quién los comparte y cómo ejercer tus derechos.`}
+>
+  <p class="eyebrow">Información sobre tus datos personales</p>
+  <h1>Política de privacidad</h1>
+  <h2>Responsable del tratamiento</h2>
+  <p>
+    {titular.nombre}, titular de {marca}, es el responsable del tratamiento de los datos personales que
+    facilites a través de este sitio web y de los distintos canales de contacto.
+  </p>
+  <p>
+    Si tienes alguna consulta relacionada con la protección de tus datos personales, puedes escribirnos a <a
+      href={enlaces.correo}>{contacto.correo}</a
+    >.
+  </p>
+  <p>
+    Puedes consultar los datos identificativos completos del responsable en el <a
+      href={url('/aviso-legal/')}>aviso legal</a
+    >.
+  </p>
+  <h2>¿Qué datos personales recogemos?</h2>
+  <p>Cuando contactas con {marca} o contratas un servicio, podemos recoger los siguientes datos.</p>
+  <ul>
+    <li><strong>Identificación y contacto.</strong> Nombre, teléfono y correo electrónico.</li>
+    <li><strong>Inmueble.</strong> Municipio, dirección y características del edificio.</li>
+    <li>
+      <strong>Consulta.</strong> Servicio solicitado e información adicional que decidas facilitarnos.
+    </li>
+    <li>
+      <strong>Facturación.</strong> Nombre o razón social, NIF, domicilio fiscal y demás datos necesarios para
+      facturar.
+    </li>
+    <li>
+      <strong>Documentación técnica y administrativa.</strong> Informes anteriores, certificados, planos, comunicaciones
+      municipales y documentación necesaria para prestar el servicio.
+    </li>
+  </ul>
+  {
+    formulario && (
+      <p>
+        Para enviar el formulario necesitamos tu nombre, el municipio, el motivo de la consulta y al menos
+        un medio de contacto. Si faltan estos datos, no podrás completar el envío. La dirección del inmueble
+        y el mensaje son opcionales.
+      </p>
+    )
+  }
+  <p>
+    Si contactas por teléfono, correo electrónico o WhatsApp, trataremos los datos que nos facilites por
+    esos canales. Para preparar el presupuesto o prestar el servicio podremos pedirte documentación
+    adicional por correo electrónico, WhatsApp u otros medios acordados.
+  </p>
+  <h3>Datos facilitados por terceros</h3>
+  <p>
+    Cuando la comunidad de propietarios nos encarga la inspección, sus representantes o el administrador de
+    fincas pueden facilitarnos el nombre y los datos de contacto de propietarios y residentes para coordinar
+    la visita y el acceso al inmueble.
+  </p>
+  <h3>Fotografías durante las inspecciones</h3>
+  <p>
+    Podemos fotografiar los elementos constructivos, las instalaciones y las deficiencias de las zonas
+    comunes y del interior de las viviendas para documentar su estado y elaborar los informes técnicos.
+    Procuramos evitar la captación de personas, documentos y objetos personales innecesarios.
+  </p>
+  <p>
+    Las fotografías se utilizarán exclusivamente para fines profesionales relacionados con el servicio
+    contratado. No se utilizarán con fines publicitarios ni se publicarán en este sitio web.
+  </p>
+  <h3>Datos de navegación</h3>
+  <p>
+    El servidor puede registrar la dirección IP, la fecha, la hora y la página solicitada para mantener la
+    seguridad del servicio.
+  </p>
+  <h2>¿Para qué utilizamos tus datos?</h2>
+  <table>
+    <thead><tr><th scope="col">Finalidad</th><th scope="col">Base jurídica</th></tr></thead>
+    <tbody
+      >{
+        fines.map(([a, b]) => (
+          <tr>
+            <>
+              <th scope="row">{a}</th>
+              <td>{b}</td>
+            </>
+          </tr>
+        ))
+      }</tbody>
+  </table>
+  <p>
+    No utilizaremos tus datos para enviarte comunicaciones comerciales sin tu autorización. Tampoco
+    elaboramos perfiles comerciales ni tomamos decisiones automatizadas sobre ti.
+  </p>
+  <h2>¿Durante cuánto tiempo conservamos tus datos?</h2>
+  <table>
+    <thead><tr><th scope="col">Información</th><th scope="col">Conservación</th></tr></thead>
+    <tbody
+      >{
+        plazos.map(([a, b]) => (
+          <tr>
+            <>
+              <th scope="row">{a}</th>
+              <td>{b}</td>
+            </>
+          </tr>
+        ))
+      }</tbody>
+  </table>
+  <p>
+    Cuando proceda suprimir los datos, los mantendremos bloqueados para atender las posibles
+    responsabilidades legales durante el plazo que corresponda. Una vez transcurrido, los destruiremos.
+  </p>
+  <h2>¿Con quién compartimos tus datos?</h2>
+  <p>En {marca} no vendemos ni comercializamos tus datos personales.</p>
+  <p>
+    Cuando sea necesario para prestar el servicio o cumplir nuestras obligaciones legales, podremos
+    comunicar los datos imprescindibles a administraciones públicas, colegios profesionales, comunidades de
+    propietarios, administradores de fincas, profesionales y empresas que intervengan en el encargo y
+    asesorías fiscales o contables.
+  </p>
+  <p>
+    Utilizamos proveedores tecnológicos para el alojamiento, las comunicaciones y el almacenamiento de
+    documentación.
+  </p>
+  <table>
+    <thead><tr><th scope="col">Servicio</th><th scope="col">Proveedor</th></tr></thead><tbody>
+      <tr
+        ><th scope="row">Alojamiento web</th><td
+          >{github ? 'GitHub Pages (versión de pruebas)' : datos.alojamiento}</td
+        ></tr
+      >
+      <tr><th scope="row">Correo electrónico</th><td><a href={datos.google}>Gmail · Google</a></td></tr>
+      <tr><th scope="row">Mensajería</th><td><a href={datos.whatsapp}>WhatsApp</a></td></tr>
+    </tbody>
+  </table>
+  <p>
+    Puedes consultar el tratamiento de datos que realizan los servicios de correo y mensajería en sus
+    respectivas políticas de privacidad.
+  </p>
+  <h2 id="derechos">¿Qué derechos tienes sobre tus datos?</h2>
+  <p>Puedes ejercer los siguientes derechos en los términos previstos por la legislación vigente.</p>
+  <table>
+    <thead><tr><th scope="col">Derecho</th><th scope="col">¿Qué puedes solicitar?</th></tr></thead>
+    <tbody
+      >{
+        derechos.map(([a, b]) => (
+          <tr>
+            <>
+              <th scope="row">{a}</th>
+              <td>{b}</td>
+            </>
+          </tr>
+        ))
+      }</tbody>
+  </table>
+  <p>
+    También puedes retirar tu consentimiento en cualquier momento. La retirada no afecta a la licitud del
+    tratamiento realizado previamente.
+  </p>
+  <h3>¿Cómo puedes ejercer tus derechos?</h3>
+  <p>
+    Puedes escribirnos a <a href={enlaces.correo}>{contacto.correo}</a> indicando qué derecho deseas ejercer.
+  </p>
+  <p>
+    El ejercicio de estos derechos es, con carácter general, gratuito. Atenderemos tu solicitud en el plazo
+    de un mes. Si por la complejidad o el número de solicitudes necesitamos hasta dos meses adicionales, te
+    informaremos dentro del primer mes y te explicaremos el motivo.
+  </p>
+  <p>
+    Si consideras que tus derechos no han sido atendidos adecuadamente, puedes presentar una reclamación
+    ante la <a href={datos.autoridad}>Agencia Española de Protección de Datos</a>.
+  </p>
+  <h2>¿Cómo protegemos tus datos?</h2>
+  <p>
+    En {marca} aplicamos medidas de seguridad para proteger tus datos personales frente a pérdidas, alteraciones,
+    accesos no autorizados y usos indebidos.
+  </p>
+  <p>
+    Solo pueden acceder a la documentación técnica y a las fotografías de los inmuebles las personas
+    autorizadas que las necesiten para realizar su trabajo. Todas ellas están sujetas al deber de
+    confidencialidad.
+  </p>
+  <h2>Actualizaciones de esta política</h2>
+  <p>
+    Si cambia la forma en que tratamos tus datos o la normativa aplicable, actualizaremos esta política.
+    Cuando corresponda, te informaremos de los cambios antes de aplicarlos.
+  </p>
+  <p>Puedes consultar la fecha de la última actualización al final de esta página.</p>
+</Legal>

@@ -1,0 +1,80 @@
+{
+  "marca": "ITELE",
+  "dominio": "https://www.itele.es",
+  "zona": "León capital y provincia",
+  "titular": {
+    "nombre": "Abel Saña Reñones",
+    "nif": "10194962M",
+    "domicilio": "Avda El Romeral 185 – 2ºE, Villabalter León – España"
+  },
+  "contacto": {
+    "correo": "contacta.itele@gmail.com",
+    "telefono": "+34639207671",
+    "whatsapp": null,
+    "linkedin": "https://www.linkedin.com/in/abel-saña-reñones-8b9b535b"
+  },
+  "profesional": {
+    "titulo": "Arquitecto Técnico",
+    "paisExpedicion": "España",
+    "colegio": "Colegio Oficial de Aparejadores y Arquitectos Técnicos de León",
+    "numeroColegiado": "748",
+    "webColegio": "https://www.coaatleon.es/",
+    "inicioActividad": 1990
+  },
+  "normativaProfesional": [
+    {
+      "texto": "Ley 12/1986 sobre atribuciones profesionales",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1986-8176"
+    },
+    {
+      "texto": "Ley 38/1999 de Ordenación de la Edificación",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-21567"
+    },
+    {
+      "texto": "Estatutos generales de los colegios oficiales de la Arquitectura Técnica",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2025-9151"
+    },
+    {
+      "texto": "Código deontológico y estatutos del Colegio de León",
+      "url": "https://www.coaatleon.es/colegio/"
+    }
+  ],
+  "fuentesITE": {
+    "ultimaRevision": "16 de diciembre de 2026",
+    "enlaces": [
+      {
+        "texto": "Ordenanza municipal de ITE (PDF) · BOP del 1 de diciembre de 2025",
+        "url": "https://aytoleon.es/es/tu-ayuntamiento/corporaci%C3%B3n/secretaria/Ordenanzas%20Generales/20251201%20Ordenanza%20de%20la%20Inspecci%C3%B3n%20T%C3%A9cnica%20de%20Edificos.pdf"
+      },
+      {
+        "texto": "Padrones, documentación y trámites de la ITE",
+        "url": "https://www.aytoleon.es/es/necesito/Paginas/ite.aspx"
+      },
+      {
+        "texto": "Reglamento de Urbanismo de Castilla y León · Artículo 315 bis (PDF)",
+        "url": "https://www.boe.es/biblioteca_juridica/codigos/pdf/075_Codigo_de_Urbanismo_de_Castilla_y_Leon.pdf#page=262"
+      },
+      {
+        "texto": "Ley de Urbanismo de Castilla y León · Artículo 110",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-12599#a110"
+      },
+      {
+        "texto": "Ley de Suelo y Rehabilitación Urbana · Artículo 29",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11723#a29"
+      }
+    ]
+  },
+  "actualizacionLegal": {
+    "avisoLegal": "2026-12",
+    "privacidad": "2026-12",
+    "cookies": "2026-12"
+  },
+  "privacidad": {
+    "alojamiento": "OVHcloud",
+    "autoridad": "https://www.aepd.es/",
+    "mesesConsultas": 12,
+    "mesesPresupuestos": 12,
+    "google": "https://policies.google.com/privacy?hl=es",
+    "whatsapp": "https://www.whatsapp.com/legal/privacy-policy-eea"
+  }
+}

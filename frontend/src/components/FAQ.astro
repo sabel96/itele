@@ -1,28 +1,122 @@
 ---
-import questions from '../data/faq.json';
+import { marca } from '../data/business';
+import originales from '../data/faq.json';
 import StructuredData from './StructuredData.astro';
-import {url} from '../utils/paths';
-const {variant}=Astro.props;
-const all=variant==='guias';
-const items=questions.filter(q=>all || q.pages.includes(variant));
-const groups=all?[...new Set(items.map(q=>q.group))]:[({'iee':'Preguntas frecuentes sobre el IEE','precio-ite-leon':'Preguntas frecuentes sobre el precio de la ITE','ite-desfavorable':'Dudas tras una ITE desfavorable','ite-leon-obligatoria':'Preguntas sobre plazos y obligaciones'})[variant] || 'Preguntas frecuentes sobre la ITE en León'];
+import { url } from '../utils/paths';
+const { variant } = Astro.props;
+const all = variant === 'guias';
+const questions = originales.map((q) => ({
+  ...q,
+  question: q.question.replaceAll('{{marca}}', marca),
+  answer: q.answer.replaceAll('{{marca}}', marca),
+}));
+const items = questions.filter((q) => all || q.pages.includes(variant));
+const currentPath = variant === 'iee' ? '/iee-leon/' : '/' + variant + '/';
+function searchTags(q: (typeof questions)[number]) {
+  const subject = q.group === 'Informe de Evaluación de Edificios' ? 'iee' : 'ite';
+  return [q.tags, subject, q.pages.includes('ite-desfavorable') ? 'desfavorable' : ''].join(' ');
+}
+const orden = [
+  'Obligaciones y plazos',
+  'La inspección y el informe',
+  'Preparación de la visita',
+  'Precios y contratación',
+  'Resultados y reparaciones',
+  'Informe de Evaluación de Edificios',
+];
+const groups = all
+  ? [...new Set(items.map((q) => q.group))].sort((a, b) => orden.indexOf(a) - orden.indexOf(b))
+  : [
+      {
+        iee: 'Preguntas frecuentes sobre el IEE en León',
+        'precio-ite-leon': 'Preguntas frecuentes sobre el precio de la ITE',
+        'ite-desfavorable': 'Preguntas frecuentes sobre la ITE desfavorable',
+        'ite-leon-obligatoria': 'Preguntas frecuentes sobre los plazos y obligaciones de la ITE',
+      }[variant] || 'Preguntas frecuentes sobre la ITE en León',
+    ];
 ---
+
 <section class="section" id="preguntas">
- <div class="container">
-  {groups.map((group,i)=><div class="mb-4" data-group>
-    <h2 class="mb-3">{group}</h2>
-    <div class="accordion accordion-flush" id={'grupo-'+i}>
-      {items.filter(q=>!all || q.group===group).map(q=>
-        <div class="accordion-item" data-tags={q.tags} id={q.id}>
-          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target={'#r-'+q.id} aria-expanded="false" aria-controls={'r-'+q.id}>{q.question}</button></h3>
-          <div class="accordion-collapse collapse" id={'r-'+q.id} data-bs-parent={'#grupo-'+i}>
-            <div class="accordion-body"><p>{q.answer}</p>{q.path && q.path!=='/'+variant+'/' && <a class="text-reset" href={url(q.path)}>{q.link}</a>}</div>
+  <div class="container">
+    {
+      all && (
+        <nav aria-label="Categorías de preguntas" id="categorias">
+          <h2>Preguntas por tema</h2>
+          <ul class="temas">
+            {groups.map((group, i) => (
+              <li>
+                <a href={'#tema-' + i}>{group}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+    {
+      groups.map((group, i) => (
+        <div class="mb-4" data-group id={'tema-' + i}>
+          {variant === 'ite-desfavorable' && <span class="section-label">Resolvemos tus dudas</span>}
+          <h2 class="mb-3">{group}</h2>
+          <div class="accordion accordion-flush" id={'grupo-' + i}>
+            {items
+              .filter((q) => !all || q.group === group)
+              .map((q) => (
+                <div class="accordion-item" data-tags={searchTags(q)} id={q.id}>
+                  <h3 class="accordion-header">
+                    <button
+                      class="accordion-button collapsed"
+                      type="button"
+                      data-bs-toggle="collapse"
+                      data-bs-target={'#r-' + q.id}
+                      aria-expanded="false"
+                      aria-controls={'r-' + q.id}
+                    >
+                      {q.question}
+                    </button>
+                  </h3>
+                  <div class="accordion-collapse collapse" id={'r-' + q.id} data-bs-parent={'#grupo-' + i}>
+                    <div class="accordion-body">
+                      <p>{q.answer}</p>
+                      {q.path && q.path !== currentPath && (
+                        <a class="text-reset" href={url(q.path)}>
+                          {q.link}
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
           </div>
-        </div>)}
-    </div>
-  </div>)}
-  {!all && <a class="btn btn-primary" href={url('/guias/')}>Consultar todas las preguntas frecuentes</a>}
-  <noscript><style is:inline>.accordion-collapse.collapse { display:block }</style></noscript>
- </div>
+        </div>
+      ))
+    }
+    {
+      !all && (
+        <a class="btn btn-primary" href={url('/guias/')}>
+          Consultar todas las preguntas frecuentes
+        </a>
+      )
+    }
+    <noscript
+      ><style is:inline>
+        .accordion-collapse.collapse {
+          display: block;
+        }
+      </style></noscript
+    >
+  </div>
 </section>
-{all && <StructuredData data={{'@type':'FAQPage',mainEntity:items.map(q=>({'@type':'Question',name:q.question,acceptedAnswer:{'@type':'Answer',text:q.answer}}))}}/>}
+{
+  all && (
+    <StructuredData
+      data={{
+        '@type': 'FAQPage',
+        mainEntity: items.map((q) => ({
+          '@type': 'Question',
+          name: q.question,
+          acceptedAnswer: { '@type': 'Answer', text: q.answer },
+        })),
+      }}
+    />
+  )
+}

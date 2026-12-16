@@ -1,0 +1,37 @@
+---
+import Base from './Base.astro';
+import { actualizacionLegal } from '../data/itele.json';
+
+interface Props {
+  pagina: keyof typeof actualizacionLegal;
+  title: string;
+  description: string;
+}
+const { pagina, title, description } = Astro.props;
+const fecha = actualizacionLegal[pagina];
+if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(fecha)) {
+  throw new Error(`Revisa actualizacionLegal.${pagina} en itele.json. Se espera AAAA-MM.`);
+}
+const mes = new Intl.DateTimeFormat('es-ES', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+}).format(new Date(fecha + '-01T00:00:00Z'));
+---
+
+<Base {title} {description} noindex mostrarPresupuesto={false}>
+  <div class="legal-wrap">
+    <slot />
+    <p class="legal-date">Última actualización: <time datetime={fecha}>{mes}</time></p>
+  </div>
+</Base>
+
+<style>
+  .legal-date {
+    margin: 2rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--borde);
+    color: var(--pizarra);
+    font-size: 0.9375rem;
+  }
+</style>

@@ -1,32 +1,68 @@
 ---
-import {getCollection,render} from 'astro:content';
+import { marca } from '../data/business';
+import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import CTA from '../components/CTA.astro';
 import FAQ from '../components/FAQ.astro';
 import RelatedContent from '../components/RelatedContent.astro';
 import OfficialSources from '../components/OfficialSources.astro';
+import Desfavorable from '../components/Desfavorable.astro';
 import StructuredData from '../components/StructuredData.astro';
-import {url} from '../utils/paths';
-export async function getStaticPaths(){
-  return (await getCollection('guias')).map(entry=>({params:{slug:entry.id},props:{entry}}));
+import { url } from '../utils/paths';
+import ejemplos from '../data/deficiencias.json';
+export async function getStaticPaths() {
+  return (await getCollection('guias')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
-const {entry}=Astro.props;
-const {Content}=await render(entry);
-const {title,description,label,heading,intro,action,sources}=entry.data;
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { description, label, heading, action, sources } = entry.data;
+const title = entry.data.title.replaceAll('{{marca}}', marca);
+const intro = entry.data.intro.replaceAll('{{marca}}', marca);
+const negativa = entry.id === 'ite-desfavorable';
+const service = negativa ? 'orientacion' : 'ite';
+const origin = negativa ? 'ite-desfavorable' : '';
+const query = new URLSearchParams({ servicio: service });
+if (origin) query.set('origen', origin);
+const socialImage = negativa ? '/img/deficiencias/' + ejemplos[0].imagen : '/img/itele-social.jpg';
 ---
-<Base {title} {description} {label} guide>
- <StructuredData data={{'@type':'Article',headline:heading,description,url:new URL(url('/'+entry.id+'/'),Astro.site).href,publisher:{'@type':'Organization',name:'ITELE'}}}/>
- <article class="section"><div class="container">
-  <span class="section-label">Guías ITELE · León</span>
-  <h1>{heading}</h1>
-  <div class="reading">
-   <p class="lead">{intro}</p>
-   <a class="btn btn-primary" href={url('/contacto/?servicio=ite')}>{action}</a>
-   <Content/>
-   {sources && <OfficialSources/>}
-  </div>
- </div></article>
- <FAQ variant={entry.id}/>
- <RelatedContent current={entry.id}/>
- <CTA heading="Hablemos de tu edificio" {action}/>
+
+<Base {title} {description} {label} {socialImage} guide>
+  <StructuredData
+    data={{
+      '@type': 'Article',
+      headline: heading,
+      description,
+      url: new URL(url('/' + entry.id + '/'), Astro.site).href,
+      image: new URL(url(socialImage), Astro.site).href,
+      publisher: { '@type': 'Organization', name: marca },
+    }}
+  />
+  <article class="section guia">
+    <div class="container">
+      <span class="section-label">Guías {marca} · León</span>
+      <h1>{heading}</h1>
+      <div class="reading">
+        <p class="lead">{intro}</p>
+        <a class="btn btn-primary" href={url('/contacto/?' + query)}>{action}</a>
+        <Content />
+      </div>
+      {negativa && <Desfavorable />}
+      {sources && <OfficialSources />}
+    </div>
+  </article>
+  <FAQ variant={entry.id} />
+  <RelatedContent current={entry.id} />
+  {
+    negativa ? (
+      <CTA
+        label="¿Necesitas ayuda?"
+        text="Si has recibido una ITE desfavorable y tienes dudas sobre cómo proceder, podemos revisar tu informe y orientarte sobre los siguientes pasos"
+        {service}
+        {origin}
+        action="Consultar mi caso"
+      />
+    ) : (
+      <CTA {action} />
+    )
+  }
 </Base>

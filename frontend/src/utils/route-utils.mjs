@@ -5,6 +5,11 @@ export function withBase(path = '/', base = '/') {
   if (prefix === '/') return normalized;
   // También admite una ruta que ya contiene la base, sin duplicarla.
   if (normalized === prefix) return prefix + '/';
-  if (normalized.startsWith(prefix + '/') || normalized.startsWith(prefix + '?') || normalized.startsWith(prefix + '#')) return normalized;
+  if (
+    normalized.startsWith(prefix + '/') ||
+    normalized.startsWith(prefix + '?') ||
+    normalized.startsWith(prefix + '#')
+  )
+    return normalized;
   return prefix + normalized;
 }

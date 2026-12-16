@@ -1,68 +1,41 @@
 ---
-import ServiceCards from "../components/ServiceCards.astro";
-import Process from "../components/Process.astro";
-import FAQ from "../components/FAQ.astro";
-import Base from "../layouts/Base.astro";
-import Professional from "../components/Professional.astro";
-import CTA from "../components/CTA.astro";
+import { titular, marca } from '../data/business';
+import ServiceCards from '../components/ServiceCards.astro';
+import Process from '../components/Process.astro';
+import FAQ from '../components/FAQ.astro';
+import Base from '../layouts/Base.astro';
+import Professional from '../components/Professional.astro';
+import CTA from '../components/CTA.astro';
+import Canales from '../components/Canales.astro';
 import { url } from '@/utils/paths';
 ---
 
-<Base service="Inspección Técnica de Edificios en León"
-  title="ITE en León | Inspección Técnica de Edificios · ITELE"
-  description="Inspección y evaluación de edificios en León capital y provincia. Arquitecto técnico con 35 años de experiencia. Solicita presupuesto personalizado."
+<Base
+  service="Inspección Técnica de Edificios en León"
+  title={`ITE en León | Inspección Técnica de Edificios · ${marca}`}
+  description="Realizamos la ITE en León capital y provincia. Visitamos el edificio, te explicamos el informe y lo presentamos en el Ayuntamiento. Solicita presupuesto."
 >
-  <section class="section hero" id="inicio" aria-labelledby="titulo-principal">
+  <section class="section hero" id="inicio">
     <div class="container">
       <span class="eyebrow">Arquitectura técnica · León</span>
-
-      <h1 id="titulo-principal" class="mb-4">
-        Inspección Técnica de Edificios en León
-      </h1>
-
-      <p class="hero-description text-secondary mb-4">
-        Realizamos inspecciones técnicas (ITE) e informes de evaluación de
-        edificios (IEE) para propietarios, comunidades de vecinos y
-        administradores de fincas en León capital y provincia
+      <h1 class="mb-4">Inspección Técnica de Edificios en León</h1>
+      <p class="hero-description mb-4">
+        Realizamos la ITE de tu edificio en León capital y provincia. Nos encargamos de la visita, la
+        elaboración del informe y su presentación ante el Ayuntamiento
       </p>
-
-      <p class="hero-description text-secondary mb-4">
-        Nos encargamos de la visita, la elaboración del informe y su
-        presentación ante el ayuntamiento, con atención directa durante todo el
-        proceso
+      <p class="hero-description mb-4">
+        Trabajamos con propietarios, comunidades de vecinos y administradores de fincas
       </p>
-      
       <div class="d-flex flex-wrap gap-2">
-        <a class="btn btn-primary mb-4 text-nowrap" href={url('/contacto/?servicio=ite')} >
-          Solicitar presupuesto
-        </a>
-        <a class="btn btn-outline-dark mb-4 text-nowrap" href={url('/guias/')} >
-          Necesito ayuda
-        </a>
+        <a class="btn btn-primary" href={url('/contacto/?servicio=ite')}>Solicitar presupuesto</a>
+        <a class="btn btn-outline-dark" href={url('/ite-leon-obligatoria/')}>¿Tengo que pasar la ITE?</a>
       </div>
-
-      <div class="contact-alternatives">
-        <p class="contact-alternatives-label">También puedes contactar directamente con el técnico</p>
-        <div class="contact-links">
-          <a class="contact-link" href="tel:+34639207671">
-            <i class="bi bi-telephone" aria-hidden="true"></i>
-            <span>Llamar</span>
-          </a>
-          <a class="contact-link" href="mailto:contacta.itele@gmail.com">
-            <i class="bi bi-envelope" aria-hidden="true"></i>
-            <span>Enviar correo</span>
-          </a>
-          <a class="contact-link" href="https://wa.me/34639207671" target="_blank" rel="noopener noreferrer">
-            <i class="bi bi-whatsapp" aria-hidden="true"></i>
-            <span>WhatsApp</span>
-            <span class="visually-hidden">(se abre en una pestaña nueva)</span>
-          </a>        
-        </div>        
+      <div class="contact-alternatives mt-4">
+        <p class="contact-alternatives-label">Contacto directo con {titular.nombre.split(' ')[0]}</p>
+        <div class="contact-links"><Canales /></div>
       </div>
-
-      </div>
+    </div>
   </section>
-
   <ServiceCards />
   <Process />
   <Professional />

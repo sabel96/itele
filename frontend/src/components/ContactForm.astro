@@ -1,245 +1,174 @@
 ---
-import { url } from "@/utils/paths";
-const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT;
+import { titular } from '../data/business';
+import { url } from '@/utils/paths';
+import Canales from './Canales.astro';
+const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT;
+const opciones = [
+  ['ite', 'ITE', 'Inspección Técnica de Edificios'],
+  ['iee', 'IEE', 'Informe de Evaluación de Edificios'],
+  ['orientacion', 'Necesito ayuda', 'Tengo dudas sobre mi edificio o el servicio que necesito'],
+];
+const campos = [
+  ['nombre', 'Nombre', 'text', 'name', '¿Cómo te llamas?', 120],
+  ['municipio', 'Municipio', 'text', 'address-level2', '¿En qué municipio se encuentra el edificio?', 120],
+  ['direccion', 'Dirección del edificio', 'text', 'address-line1', 'Calle, número y portal', 180],
+  ['telefono', 'Teléfono', 'tel', 'tel', 'Tu número de teléfono', 30],
+  ['email', 'Correo electrónico', 'email', 'email', 'Tu dirección de correo electrónico', 254],
+] as const;
 ---
 
-<section
-  class="section contact-section"
-  id="contacto"
-  aria-labelledby="titulo-contacto"
->
+<section class="section contact-section" id="contacto">
   <div class="container">
     <div class="contact-layout">
       <div class="contact-intro">
         <span class="eyebrow">Hablemos de tu edificio</span>
-
-        <h1 id="titulo-contacto" class="mb-4">
-          Solicita presupuesto para tu ITE o IEE en León
-        </h1>
-
-        <p class="mb-0">Indícanos dónde está el inmueble y qué necesitas</p>
-      </div>
-
-      <div class="contact-alternatives">
-        <p class="contact-alternatives-label">
-          También puedes contactar directamente
+        <h1 class="mb-4">Solicita información o presupuesto para tu ITE o IEE en León</h1>
+        <p>
+          Cuéntanos qué necesitas y te ayudaremos a resolver tus dudas o a preparar un presupuesto
+          personalizado
         </p>
-        <div class="contact-links">
-          <a class="contact-link" href="tel:+34639207671">
-            <i class="bi bi-telephone" aria-hidden="true"></i>
-            <span>Llamar</span>
-          </a>
-          <a class="contact-link" href="mailto:contacta.itele@gmail.com">
-            <i class="bi bi-envelope" aria-hidden="true"></i>
-            <span>Enviar correo</span>
-          </a>
-          <a
-            class="contact-link"
-            href="https://wa.me/34639207671"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <i class="bi bi-whatsapp" aria-hidden="true"></i>
-            <span>WhatsApp</span>
-            <span class="visually-hidden">(se abre en una pestaña nueva)</span>
-          </a>
-        </div>
       </div>
-
-      <div class="contact-card contact-card-final">
-        {contactEndpoint ? (
-          <form
-            id="formularioContacto"
-            method="post"
-            action={contactEndpoint}
-            aria-describedby="camposObligatorios"
-          >
-            <fieldset class="contact-fieldset">
-              <legend>¿En qué podemos ayudarte?</legend>
-
-              <div class="service-options">
-                <label class="service-option">
-                  <input type="radio" name="servicio" value="ite" required />
-                  <span>
-                    <strong>ITE</strong>
-                    <span>Inspección técnica</span>
-                  </span>
-                </label>
-
-                <label class="service-option">
-                  <input type="radio" name="servicio" value="iee" />
-                  <span>
-                    <strong>IEE</strong>
-                    <span>Evaluación del edificio</span>
-                  </span>
-                </label>
-
-                <label class="service-option">
-                  <input
-                    type="radio"
-                    name="servicio"
-                    value="orientacion"
-                    checked
-                  />
-                  <span>
-                    <strong>Necesito orientación</strong>
-                    <span>Te ayudamos a concretarlo</span>
-                  </span>
-                </label>
-              </div>
-            </fieldset>
-
-            <fieldset class="contact-fieldset">
-              <legend>Tus datos de contacto</legend>
-
-              <p id="camposObligatorios" class="contact-help">
-                Los campos marcados con * son obligatorios. Indica al menos un teléfono o un correo electrónico
-              </p>
-
-              <div class="contact-fields">
-                <div>
-                  <label class="form-label" for="nombre">
-                    Nombre y apellidos *
-                  </label>
-                  <input
-                    class="form-control"
-                    id="nombre"
-                    name="nombre"
-                    type="text"
-                    autocomplete="name"
-                    maxlength="120"
-                    required
-                  />
+      <div class="contact-alternatives mb-4">
+        <p class="contact-alternatives-label">¿Prefieres hablar directamente con nosotros?</p>
+        <div class="contact-links"><Canales /></div>
+      </div>
+      {
+        endpoint ? (
+          <div class="service-card contact-card-final">
+            <form
+              id="formularioContacto"
+              method="post"
+              action={endpoint}
+              aria-describedby="camposObligatorios"
+            >
+              <fieldset class="contact-fieldset">
+                <legend>¿En qué podemos ayudarte?</legend>
+                <div class="service-options">
+                  {opciones.map(([value, name, text]) => (
+                    <label class="service-option">
+                      <input
+                        type="radio"
+                        name="servicio"
+                        value={value}
+                        required
+                        aria-describedby="error-servicio"
+                      />
+                      <span>
+                        <strong>{name}</strong>
+                        <span>{text}</span>
+                      </span>
+                    </label>
+                  ))}
                 </div>
-
-                <div>
-                  <label class="form-label" for="email">
-                    Correo electrónico
-                  </label>
-                  <input
-                    class="form-control"
-                    id="email"
-                    name="email"
-                    type="email"
-                    autocomplete="email"
-                    maxlength="254"
-                  />
-                </div>
-
-                <div>
-                  <label class="form-label" for="telefono">
-                    Teléfono
-                  </label>
-                  <input
-                    class="form-control"
-                    id="telefono"
-                    name="telefono"
-                    type="tel"
-                    autocomplete="tel"
-                    maxlength="30"
-                  />
-                </div>
-              </div>
-            </fieldset>
-
-            <fieldset class="contact-fieldset">
-              <legend>Sobre el edificio</legend>
-
-              <div class="contact-fields">
-                <div>
-                  <label class="form-label" for="municipio">
-                    Municipio del edificio *
-                  </label>
-                  <input
-                    class="form-control"
-                    id="municipio"
-                    name="municipio"
-                    type="text"
-                    maxlength="120"
-                    placeholder="Por ejemplo, León"
-                    required
-                  />
-                </div>
-
+                <p id="error-servicio" class="field-error" hidden />
+                <p id="camposObligatorios" class="contact-help mt-3">
+                  Selecciona una opción y completa los campos marcados con *. Para poder responderte
+                  necesitamos un teléfono o un correo electrónico
+                </p>
+              </fieldset>
+              <div class="contact-fields mt-3">
+                {campos.map(([name, label, type, auto, placeholder, max]) => {
+                  const required = ['nombre', 'municipio'].includes(name);
+                  const medio = ['telefono', 'email'].includes(name);
+                  return (
+                    <div>
+                      <label for={name} class="form-label">
+                        {label}
+                        {required ? ' *' : name === 'direccion' ? ' (opcional)' : ''}
+                      </label>
+                      <input
+                        class="form-control"
+                        {type}
+                        id={name}
+                        {name}
+                        maxlength={max}
+                        {placeholder}
+                        autocomplete={auto}
+                        required={required}
+                        aria-describedby={
+                          medio ? 'camposObligatorios error-medio error-' + name : 'error-' + name
+                        }
+                      />
+                      <p class="field-error" id={'error-' + name} hidden />
+                      {name === 'email' && <p id="error-medio" class="field-error" hidden />}
+                    </div>
+                  );
+                })}
                 <div>
                   <label class="form-label" for="mensaje">
-                    ¿Qué necesitas?
-                    <span class="optional-label">(opcional)</span>
+                    Cuéntanos tu caso <span class="optional-label">(opcional)</span>
                   </label>
+                  <p id="pista" class="contact-help mb-2">
+                    Cuéntanos qué necesitas o qué dudas tienes sobre tu edificio
+                  </p>
                   <textarea
                     class="form-control"
                     id="mensaje"
                     name="mensaje"
-                    rows="5"
                     maxlength="3000"
-                    aria-describedby="ayudaMensaje"
-                  ></textarea>
-
-                  <div class="form-text" id="ayudaMensaje">
-                    Puedes indicar la antigüedad aproximada, la superficie
-                    aproximada, el número de viviendas o cualquier duda que
-                    tengas. Si has recibido una notificación del ayuntamiento,
-                    indica el trámite y la fecha límite
+                    rows="5"
+                    aria-describedby="pista error-mensaje"
+                  />
+                  <p id="error-mensaje" class="field-error" hidden />
+                </div>
+                <div hidden aria-hidden="true">
+                  <label for="website">Deja este campo vacío</label>
+                  <input
+                    type="text"
+                    name="website"
+                    id="website"
+                    tabindex="-1"
+                    maxlength="200"
+                    autocomplete="off"
+                  />
+                </div>
+                <div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      id="consent"
+                      name="consent"
+                      type="checkbox"
+                      required
+                      aria-describedby="nota-privacidad error-consent"
+                    />
+                    <label class="form-check-label" for="consent">
+                      Autorizo el tratamiento de mis datos para atender mi consulta *
+                    </label>
                   </div>
+                  <p id="nota-privacidad" class="nota-privacidad">
+                    Responsable: {titular.nombre} · Consulta tus derechos en la{' '}
+                    <a href={url('/privacidad/')} target="_blank" rel="noopener noreferrer">
+                      política de privacidad<span class="visually-hidden"> (se abre en otra pestaña)</span>
+                    </a>
+                  </p>
+                  <p id="error-consent" class="field-error" hidden />
                 </div>
               </div>
-            </fieldset>
-
-            <div class="contact-submit">
-              <div class="visually-hidden" aria-hidden="true">
-                <label for="website">Deja este campo vacío</label>
-                <input
-                  id="website"
-                  name="website"
-                  type="text"
-                  maxlength="200"
-                  tabindex="-1"
-                  autocomplete="off"
-                />
+              <div class="contact-submit">
+                <button type="submit" class="btn btn-primary contact-submit-button">
+                  Enviar consulta
+                </button>
               </div>
-              <div class="form-check">
-                <input
-                  class="form-check-input"
-                  type="checkbox"
-                  id="consent"
-                  name="consent"
-                  required
-                />
-                <label class="form-check-label" for="consent">
-                  Autorizo el tratamiento de mis datos para atender esta consulta. He leído la <a href={url("/privacidad/")}>política de privacidad</a>
-                </label>
+              <p id="estadoFormulario" role="status" aria-live="polite" class="contact-status" />
+              <div id="alternativas" hidden>
+                <div class="contact-links mt-3">
+                  <Canales />
+                </div>
               </div>
-
-              <button
-                class="btn btn-primary contact-submit-button"
-                id="enviarFormulario"
-                type="submit"
-              >
-                Enviar
-              </button>
-
-              <p
-                id="estadoFormulario"
-                class="contact-status mb-0"
-                role="status"
-                aria-live="polite"
-              ></p>
+            </form>
+            <div id="recibido" tabindex="-1" hidden>
+              <h2>Gracias por contactar con nosotros</h2>
+              <p>Hemos recibido tu consulta y nos pondremos en contacto contigo lo antes posible</p>
             </div>
-          </form>
+          </div>
         ) : (
-          <p class="mb-0">
-            Puedes solicitar información o presupuesto por teléfono, correo o
-            WhatsApp mediante los enlaces anteriores
+          <p class="reading">
+            Para pedir presupuesto, indícanos el municipio y el número aproximado de plantas, viviendas y
+            locales. Si has recibido una notificación, cuéntanos qué te piden y cuándo vence el plazo
           </p>
-        )}
-
-        <noscript>
-          <p class="contact-help mt-3">
-            Activa JavaScript para enviar el formulario o utiliza los enlaces de
-            teléfono y correo
-          </p>
-        </noscript>
-      </div>
+        )
+      }
     </div>
   </div>
 </section>

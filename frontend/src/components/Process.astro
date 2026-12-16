@@ -1,17 +1,49 @@
 ---
-import {url} from '../utils/paths';
+import { url } from '../utils/paths';
+const pasos = [
+  [
+    'Nos cuentas',
+    'Nos cuentas dónde se encuentra tu edificio y cuáles son sus características. Preparamos un presupuesto personalizado en el que detallamos los trabajos y las visitas previstas',
+  ],
+  [
+    'Visitamos el inmueble',
+    'Acordamos la fecha de la visita y coordinamos los accesos. Revisamos el estado de la estructura, las fachadas, la cubierta y las instalaciones, entre otros elementos',
+  ],
+  [
+    'Te explicamos el resultado',
+    'Elaboramos el informe, te explicamos el resultado y resolvemos tus dudas. Si detectamos deficiencias, te indicamos cómo corregirlas. Presentamos la documentación en el Ayuntamiento',
+  ],
+];
 ---
-<section class="section" id="proceso"><div class="container">
-  <span class="section-label">Cómo trabajamos</span>
-  <h2 class="section-title mb-4" id="section-process-h2">¿Cómo se realiza la Inspección Técnica de Edificios?</h2>
-  <div class="row g-3">
-    {[
-      ['Consulta y presupuesto','Indícanos el municipio, la antigüedad y el número de plantas y viviendas. Definimos el alcance, las visitas y los honorarios antes de empezar'],
-      ['Inspección del edificio','Acordamos los accesos y revisamos elementos como la estructura, las fachadas, la cubierta y las instalaciones. En León capital también se evalúan accesibilidad y eficiencia energética'],
-      ['Informe y presentación','Te explicamos el resultado y las actuaciones necesarias si hay deficiencias. Preparamos la documentación y la presentamos en el Ayuntamiento']
-    ].map(([title,text],i) => <div class="col-lg-4"><div class="service-card"><span class="section-label">Paso 0{i+1}</span><h3>{title}</h3><p>{text}</p></div></div>)}
+
+<section class="section" id="proceso">
+  <div class="container">
+    <span class="section-label">¿Cómo trabajamos?</span>
+    <h2 class="section-title mb-4">¿Cómo se realiza la Inspección Técnica de Edificios?</h2>
+    <ol class="tiles lista-pasos">
+      {
+        pasos.map(([titulo, texto], i) => (
+          <li class="tile">
+            <>
+              <h3>
+                <span aria-hidden="true">{i + 1}. </span>
+                {titulo}
+              </h3>
+              <p>{texto}</p>
+            </>
+          </li>
+        ))
+      }
+    </ol>
+    <h2 class="mt-5 h3">¿Cuánto cuesta pasar la ITE en León?</h2>
+    <p class="reading">
+      El precio depende del tamaño y la distribución del edificio. Preparamos un presupuesto gratuito y sin
+      compromiso, con las visitas previstas, los honorarios y el IVA desglosado
+    </p>
+    <div class="d-flex flex-wrap gap-3">
+      <a class="btn btn-primary" href={url('/contacto/?servicio=ite')}>Solicitar presupuesto</a><a
+        class="contact-link"
+        href={url('/precio-ite-leon/')}>Qué incluye el presupuesto</a>
+    </div>
   </div>
-  <h3 class="mt-5">¿Cuánto cuesta pasar la ITE?</h3>
-  <p>La superficie, la distribución y los accesos condicionan el trabajo. Te damos un presupuesto personalizado con las visitas previstas y el coste de las adicionales</p>
-  <div class="d-flex flex-wrap gap-3"><a class="btn btn-primary" href={url('/contacto/?servicio=ite')}>Solicitar presupuesto</a><a class="contact-link" href={url('/precio-ite-leon/')}>Consultar el precio de la ITE</a></div>
-</div></section>
+</section>

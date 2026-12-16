@@ -1,112 +1,91 @@
-# ITELE — frontend Astro
+# ITELE · Proyecto Astro
 
-Sustituye la carpeta frontend completa. Guarda previamente tu configuración local y conserva el flujo de Pages que ya funciona. No mezcles las páginas antiguas ite.astro e iee.astro con esta versión.
+La portada reúne la información principal sobre la ITE. La página del IEE, las tres guías, el buscador y el formulario tienen rutas propias. El proyecto genera 11 páginas estáticas, incluidas las tres páginas legales y el error 404.
 
-## Instalar y arrancar
+## Abrir el proyecto
 
-Requiere Node 24.14 o superior (rama 24 LTS). Desde esta carpeta:
+Descomprime el ZIP. Entra en la carpeta `frontend`, donde está `package.json`. Usa Node.js 24.14 o posterior de la rama 24 y npm.
 
-```powershell
+```sh
 npm ci
 npm run dev
 ```
 
-Abre http://localhost:4321/ . No necesitas cambiar enlaces ni editar la configuración para cambiar de destino.
+Abre [la web local](http://localhost:4321/). El servidor de desarrollo también permite revisar la versión de pruebas con `npm run dev:github` en [la ruta de GitHub Pages](http://localhost:4321/itele/).
 
-| Destino | Comando | Base |
-| --- | --- | --- |
-| Desarrollo local | `npm run dev` | `/` |
-| Desarrollo simulando Pages | `npm run dev:github` | `/itele/` |
-| Construcción para producción | `npm run build` | `/` |
-| Construcción para GitHub Pages | `npm run build:github` | `/itele/` |
-| Revisar la construcción de producción | `npm run preview` | `/` |
-| Revisar la construcción de Pages | `npm run preview:github` | `/itele/` |
+Los textos de inicio, IEE, las guías, las preguntas, el contacto, el aviso legal, la privacidad, las cookies y el error 404 se han integrado en el código. Las propuestas y las consultas para el arquitecto técnico están en [Revisión y pendientes](docs/REVISION-Y-PENDIENTES.md). La carpeta `docs` queda fuera de la web compilada.
 
-Cada build reemplaza `dist`. Compila para el destino correcto antes de usar preview o publicar. En modo GitHub abre http://localhost:4321/itele/ . Estos comandos también funcionan en PowerShell sin configurar variables manualmente.
+## Editar contenidos
 
-## Producción
+| Cambio | Archivo dentro de frontend |
+| --- | --- |
+| Nombre, dominio, titular, colegio, año de inicio, teléfono, correo, WhatsApp y LinkedIn | `src/data/itele.json` |
+| Normativa, fuentes, fechas legales por página y plazos de conservación | `src/data/itele.json` |
+| Menú y tarjetas de guías | `src/data/navigation.ts` |
+| Preguntas, respuestas, temas y páginas donde aparecen | `src/data/faq.json` |
+| Textos de las guías | `src/content/guias/` |
+| Imágenes de deficiencias, títulos, descripciones y textos alternativos | `public/img/deficiencias/` y `src/data/deficiencias.json` |
+| Bloques visuales de la guía de resultado desfavorable | `src/components/Desfavorable.astro` |
+| Páginas individuales y secciones compartidas | `src/pages/` y `src/components/` |
+| Estilos generales, contenidos, formulario y tablas legales | `src/styles/` |
+| Búsqueda y formulario | `src/utils/buscador.mjs`, `src/scripts/faq-search.js` y `src/scripts/main.js` |
 
-`npm run build` genera `dist` para https://www.itele.es/. Publica el contenido de `dist` en la raíz web de Nginx. Mantén el proxy del servidor `/api/` hacia Express y la búsqueda de archivos `index.html` para las rutas de directorio. No se necesita un servidor Astro en producción.
+Los datos de contacto se editan una vez y se reutilizan en toda la web. Indica los teléfonos con prefijo internacional. Con `whatsapp` a `null` se reutiliza el teléfono. Mantén las fechas legales en formato AAAA-MM. Cambia la fecha de cada página solo al revisar su contenido. Reinicia Astro si modificas el dominio y recompila después de actualizar el contenido.
 
-Para cambiar el dominio, copia `.env.example` a `.env` y ajusta `SITE_URL`. Los metadatos y el sitemap se regeneran en el siguiente build. El enlace identificativo al dominio en el aviso legal es contenido editorial: actualízalo también si cambia el dominio real del negocio.
+Cada pregunta tiene un identificador estable, un grupo, etiquetas para la búsqueda y una lista de páginas. Una lista vacía reserva la pregunta al buscador general. Puedes usar `{{marca}}` en preguntas y respuestas y en los campos `title` e `intro` de las guías.
 
-## GitHub Pages
+La ficha contiene datos personales que se publican en el aviso legal. Comprueba quién puede acceder al repositorio y a la versión de pruebas. Guarda las claves del correo fuera del proyecto Astro.
 
-`npm run build:github` genera la web para https://sabel96.github.io/itele/ . Publica **el contenido de dist**, no la carpeta fuente ni una subcarpeta dist/itele: la ruta /itele/ la aporta GitHub Pages.
+## Generar la web
 
-Se incluye `deploy/github-pages.yml` como plantilla. Cópiala a `.github/workflows/github-pages.yml` en la raíz del repositorio (al mismo nivel que frontend y backend). Si ya tienes un workflow de Pages, actualízalo en lugar de mantener dos despliegues simultáneos. Selecciona Settings → Pages → Source → GitHub Actions. La plantilla construye la rama `version-astro` y utiliza `npm run build:github`. Si tu repositorio contiene el frontend directamente en la raíz, cambia `path: ./frontend` a `path: .`.
+| Destino | Compilar | Previsualizar | Comportamiento predeterminado |
+| --- | --- | --- | --- |
+| Dominio propio | `npm run build` | `npm run preview` | Raíz del dominio, 7 URL en el sitemap y formulario en contacto |
+| GitHub Pages | `npm run build:github` | `npm run preview:github` | Base `/itele/`, noindex, sin sitemap y con contacto directo |
 
-El archivo incluido es una plantilla: no se ha publicado ni modificado el repositorio remoto. La documentación oficial de referencia: https://docs.astro.build/en/guides/deploy/github/
+Cada compilación sustituye el contenido de `dist`. Elige el comando del destino que quieras previsualizar. La copia de pruebas está preparada para [GitHub Pages](https://sabel96.github.io/itele/). La directiva noindex permite que cualquiera que conozca el enlace abra la web.
 
-La copia de Pages está marcada como `noindex, follow`, no genera sitemap y no bloquea el rastreo para que los buscadores puedan leer noindex. Se considera una copia de pruebas. Producción genera sitemap para las siete páginas públicas, incluidas las guías. Se excluyen legales y 404.
+La plantilla `deploy/github-pages.yml` usa la rama `version-astro` y la carpeta `frontend`. Se incluye como referencia para el repositorio. La entrega del proyecto no activa ningún despliegue.
 
-## Formulario y API
+En producción, sirve el contenido de `dist` desde la raíz del dominio. Configura la búsqueda del archivo `index.html` de cada ruta, el error `404.html` con estado HTTP 404 y la API bajo `/api/`. La variable opcional `SITE_URL` permite sustituir el dominio configurado en la ficha.
 
-La base de las páginas NO es la ruta de la API:
+## Formulario y correo
 
-- Local: `/api/contact` se reenvía desde Vite a `http://127.0.0.1:3001/api/contact`. Arranca tu backend por separado. Se ha sustituido el middleware anterior por este proxy.
-- Producción: `/api/contact` lo atiende el proxy Nginx y tu backend Express.
-- GitHub Pages: solo aloja archivos estáticos. Por defecto muestra teléfono, correo y WhatsApp en lugar de un formulario que no puede enviar.
+La web incluye el formulario del navegador. La recepción, las validaciones del servidor y el envío de correo requieren un backend independiente.
 
-Para activar el formulario en Pages, crea `.env.github.local` con una API real:
+- En desarrollo, Vite reenvía `/api/contact` a `http://127.0.0.1:3001/api/contact`.
+- En el dominio propio, el servidor web debe dirigir esa ruta a la API. Se puede desactivar el formulario definiendo `PUBLIC_CONTACT_ENDPOINT=` antes de compilar.
+- En Pages, solo se muestran los canales directos salvo que configures `PUBLIC_CONTACT_ENDPOINT` con una URL HTTPS absoluta en `.env.github.local`. La API debe admitir las solicitudes desde el origen de la web.
+- La variable del endpoint es pública. Nunca incluyas en ella una clave de acceso. Consulta `.env.example`.
 
-```dotenv
-PUBLIC_CONTACT_ENDPOINT=https://www.itele.es/api/contact
-```
+El navegador envía un POST en JSON. El servidor debe validar los siguientes campos antes de aceptar la solicitud.
 
-Si construyes en GitHub Actions, añade esa variable al entorno del paso de construcción. El backend debe aceptar el origen `https://sabel96.github.io`, el preflight CORS y POST con JSON; revisa además sus controles de Origin. Esto NO se puede resolver solo desde frontend. No se ha modificado el backend ni enviado correos en las pruebas.
+| Campo | Condición |
+| --- | --- |
+| servicio | Obligatorio, con valor `ite`, `iee` u `orientacion` |
+| nombre y municipio | Ambos obligatorios, hasta 120 caracteres por campo |
+| email y telefono | Al menos uno válido. Correo de hasta 254 caracteres y teléfono de 7 a 15 dígitos, hasta 30 caracteres con separadores |
+| direccion | Opcional, hasta 180 caracteres |
+| mensaje | Opcional, hasta 3000 caracteres |
+| consent | Booleano verdadero |
+| website | Campo antispam, debe llegar vacío |
 
-`PUBLIC_CONTACT_ENDPOINT` es pública y se incorpora al HTML; nunca pongas credenciales en variables PUBLIC_. No uses `url()` para la API: `/itele/api/contact` no existe en Pages.
+Los campos opcionales sin completar se envían como cadenas vacías. Si el usuario solo indica teléfono, la API debe omitir el encabezado Reply-To. Verifica que el cuerpo del correo incluya la dirección del edificio si se ha facilitado. Si el navegador no ejecuta JavaScript, el envío usa la codificación convencional de formularios y requiere soporte del servidor.
 
-## Cómo añadir rutas sin romper los destinos
+El formulario muestra la confirmación únicamente si la API devuelve un estado HTTP satisfactorio y `{"ok":true}` sin modo de prueba. `{"preview":true}` identifica una simulación. Una respuesta negativa explícita indica un fallo. La ausencia de confirmación, por ejemplo tras 45 segundos, conserva lo escrito y muestra alternativas de contacto. El botón queda bloqueado mientras se envía la consulta.
 
-En un archivo Astro:
+## Comprobar la entrega
 
-```astro
----
-import { url } from '@/utils/paths';
----
-<a href={url('/')}>Servicio de ITE</a>
-<a href={url('/contacto/?servicio=ite')}>Pedir presupuesto</a>
-<a href={url('/#profesional')}>El profesional</a>
-<img src={url('/img/profesional.webp')} alt="Abel Saña Reñones" />
-```
+Las pruebas de Node se ejecutan con npm. Las comprobaciones adicionales de la salida estática usan Python 3 con su biblioteca estándar. Ejecuta las órdenes desde `frontend` con las variables de entorno predeterminadas.
 
-`url()` añade la base automáticamente, conserva parámetros/anclas y evita duplicar /itele/. Los enlaces externos, `mailto:`, `tel:` y las anclas de la página (`#contenido`) no necesitan esa función. `site` representa el dominio público para metadatos; `base` representa el prefijo de navegación. La configuración de destino vive en `astro.config.mjs`, y `scripts/astro.mjs` permite elegirlo de forma compatible con Windows y Linux.
-
-El fondo está definido mediante una variable CSS en Base.astro para que su URL también pase por `url()`. Las fuentes, Bootstrap y los recursos de compilación los gestiona Astro.
-
-## Editar la web
-
-- Portada en src/pages/index.astro. La ITE se integra en la portada y el IEE en /iee-leon/.
-- Edita los Markdown de src/content/guias. El nombre sin extensión determina la URL de primer nivel. Respeta las claves de cabecera de los ejemplos y evita nombres que coincidan con páginas existentes. El esquema está en src/content.config.ts y la plantilla en src/pages/[slug].astro.
-- Añade las tarjetas de guía en src/data/navigation.ts. Asigna preguntas al nombre del archivo en pages de src/data/faq.json. Mantén identificadores únicos, sin espacios. Las claves inicio e iee corresponden a los servicios. El buscador incluye todas las entradas y reconoce sinónimos mediante tags.
-- Los datos estructurados de la empresa están en src/data/business.ts. Si cambian los contactos, revisa también los enlaces visibles y páginas legales.
-- Para cambiar los estilos de las tarjetas de servicio limita las reglas a .services-section. Los estilos de artículos están en .reading.
-
-## Contrato de contacto
-
-POST JSON con servicio (ite, iee u orientacion), nombre, municipio, email, telefono, mensaje, website (campo trampa vacío) y consent (booleano). Los opcionales vacíos llegan como cadena vacía. Exigir al menos email o telefono válido, también en el servidor. El navegador admite de 7 a 15 dígitos en teléfonos. Validar límites, consentimiento y protección antispam en el backend. Si no hay email, omitir Reply-To. Sin JS el envío es de formulario convencional y requiere soporte del servidor.
-
-La confirmación requiere HTTP satisfactorio y {"ok":true}. La respuesta {"preview":true} debe distinguirse del envío real. En caso de error devolver un mensaje público en error. El frontend conserva los campos ante fallos.
-
-## Antes de publicar
-
-- [ ] Validación del técnico de los textos, supuestos, condiciones comerciales, validez de seis meses e IVA aplicable (21 % indicado por ITELE al preparar esta versión).
-- [ ] Revisar vigencia de la ordenanza y enlaces oficiales, padrón, plazos, efectos IEE y criterios de acceso. La revisión de León capital no cubre automáticamente otros municipios.
-- [ ] Revisar con asesoría el aviso legal, privacidad, base jurídica, casilla de consentimiento, proveedores y cookies. Confirmar que se desea publicar los datos identificativos actuales del aviso legal también en la copia pública de Pages. Noindex no restringe acceso.
-- [ ] Integrar el backend y verificar entrega real por correo, fallos y protección antispam.
-- [ ] Configurar servidor para servir /404.html con estado 404 y comprobar dominio, HTTPS, canonical, robots y sitemap. Validar datos estructurados y navegación con dispositivos reales.
-- [ ] Ejecutar las comprobaciones y revisar GitHub Pages tras subir los cambios. Los tests usan los dominios predeterminados y Pages sin endpoint.
-
-## Comprobaciones
-
-```powershell
+```sh
 npm test
-npm run build
-python scripts/check-build.py production
 npm run build:github
 python scripts/check-build.py github
+python scripts/check-datos.py
+npm run build
+python scripts/check-build.py production
+python scripts/check-datos.py
 ```
 
-El comprobador de los builds utiliza Python 3 (solo para verificación, no para ejecutar ni desplegar la web). Verifica los enlaces locales, anclas, imágenes, canonical, Open Graph, noindex, preguntas y disponibilidad del formulario. No se incluyen node_modules, dist ni .astro: se regeneran con los comandos anteriores.
+Se comprueban las rutas, los enlaces internos, las imágenes, las anclas, las referencias de accesibilidad, las preguntas, el formulario, las URL canónicas, los metadatos, los datos estructurados y la separación de los datos fiscales. Los puntos que requieren revisión en el servidor real están recogidos en el informe interno.

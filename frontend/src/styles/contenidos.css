@@ -1,0 +1,419 @@
+/* Rejillas de información. En cada fila se comparten las alturas de los títulos y textos. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+  margin: 1.75rem 0;
+  padding: 0;
+  list-style: none;
+}
+.tile {
+  min-width: 0;
+  padding: clamp(1.3rem, 2.2vw, 2rem);
+  border: 1px solid #2226311f;
+  border-radius: 0.75rem;
+  background: #ffffffa6;
+}
+.tile :is(h3, h4) {
+  margin: 0 0 0.8rem;
+  color: var(--grafito);
+  font-weight: 700;
+}
+.tile p {
+  margin: 0;
+  line-height: 1.6;
+}
+.tile > strong {
+  display: block;
+  margin-bottom: 0.75rem;
+  color: var(--acento);
+  font-size: 1.55rem;
+}
+.lista-pasos h3 span,
+.audience i {
+  color: var(--acento);
+}
+.audience .tile {
+  background: none;
+  padding: 1.4rem 0 0;
+  border: 0;
+  border-radius: 0;
+  border-top: 2px solid #bec5cf;
+}
+@supports (grid-template-rows: subgrid) {
+  .tile,
+  .services-section a.itele-service-card {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+    row-gap: 0;
+    align-items: start;
+  }
+  .services-section a.itele-service-card {
+    grid-row: span 4;
+    justify-items: start;
+  }
+  .plazos .tile {
+    grid-row: span 3;
+  }
+}
+.section-label {
+  color: #565d6b;
+}
+#proceso h2,
+#preguntas h2 {
+  max-width: 35ch;
+}
+#proceso .section-title {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+}
+h1 {
+  overflow-wrap: break-word;
+}
+main section[id],
+main h2[id],
+[data-group] {
+  scroll-margin-top: 1.25rem;
+}
+#proceso,
+.accordion-item,
+#formularioContacto :is(input, textarea) {
+  scroll-margin-top: 1rem;
+}
+.guia h1,
+.indice h1,
+#contacto h1 {
+  font-size: clamp(2.2rem, 1.7rem + 2.6vw, 4rem);
+  margin: 0 0 1.5rem;
+  max-width: 28ch;
+}
+.guia .lead {
+  font-weight: 400;
+}
+.guia .reading h2 {
+  letter-spacing: -0.032em;
+}
+.guia :is(.reading, .fuentes) a:not(.btn),
+.related a,
+.temas a {
+  color: var(--acento-texto);
+}
+.bloque-guia {
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid #bec5cf;
+}
+.bloque-guia > h2,
+.apoyo h2 {
+  margin: 0 0 1.15rem;
+  max-width: 34ch;
+}
+.secuencia li::marker {
+  color: var(--acento);
+  font-weight: 700;
+}
+.apoyo {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.apoyo > div + div > div + div {
+  border-top: 1px solid var(--borde);
+  padding-top: 1.35rem;
+}
+.apoyo h3 {
+  font-size: 1.25rem;
+}
+.apoyo p {
+  margin-bottom: 1.35rem;
+}
+.reading.fuentes h2 {
+  margin: 0 0 0.65rem;
+}
+.fuentes small {
+  color: var(--pizarra);
+}
+.related a {
+  font-size: 1.05rem;
+}
+.related h2,
+.cierre h2 {
+  margin-bottom: 1.2rem;
+}
+.cierre .service-card {
+  padding: clamp(1.3rem, 4vw, 3.5rem);
+  background: #ffffffb8;
+}
+.guia + #preguntas,
+.indice + #preguntas {
+  padding-top: 1rem;
+}
+#preguntas [data-group] + [data-group] {
+  margin-top: 3.5rem;
+}
+#preguntas .accordion-item {
+  border-color: #bfc6ce;
+}
+#preguntas .accordion-button {
+  padding-inline: 0.5rem;
+}
+#preguntas .accordion-body p:last-child {
+  margin-bottom: 0;
+}
+#buscador {
+  max-width: 48rem;
+  margin-top: 2rem;
+}
+#buscador .btn {
+  min-height: 0;
+}
+#resultados {
+  font-size: 0.97rem;
+}
+.temas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  list-style: none;
+  padding: 0;
+  gap: 0 2.5rem;
+  margin: 1.5rem 0 3.5rem;
+}
+.temas a {
+  display: block;
+  border-top: 1px solid #bfc6ce;
+  padding: 0.75rem 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+.temas a:hover,
+.related a:hover,
+.guia .reading a:not(.btn):hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+#contacto .nota-privacidad {
+  margin: 0.45rem 0 0 1.5rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+#contacto .service-option {
+  align-items: flex-start;
+}
+#contacto .service-option input {
+  flex: 0 0 auto;
+}
+#contacto .service-option strong {
+  display: block;
+}
+#contacto .contact-status {
+  line-height: 1.55;
+}
+main:has(.error-page) {
+  display: flex;
+  flex-direction: column;
+}
+.error-page {
+  text-align: center;
+  flex: 1;
+}
+.error-page h1 {
+  margin: 0 0 1.25rem;
+}
+.error-page p {
+  margin-bottom: 2rem;
+}
+@media (max-width: 991.98px) {
+  .tiles,
+  .apoyo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tiles {
+    gap: 1.15rem;
+  }
+  .audience .tile {
+    padding-top: 1.15rem;
+  }
+}
+@media (max-width: 767.98px) {
+  #contacto .service-options,
+  .temas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #contacto .service-option {
+    flex-direction: row;
+    padding: 1rem;
+  }
+  .temas li:last-child {
+    border-bottom: 1px solid #bfc6ce;
+  }
+}
+@media (max-width: 575.98px) {
+  .section > .container,
+  .site-footer .container {
+    padding-inline: 1.25rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.12rem, 9.5vw, 2.8rem);
+  }
+  .hero .btn,
+  #proceso .btn,
+  .error-page :is(.btn, .contact-link),
+  .cierre .btn,
+  .guia .d-flex .btn {
+    width: 100%;
+  }
+  .professional-actions {
+    flex-wrap: wrap;
+  }
+  #buscador .btn {
+    padding-inline: 0.8rem;
+    font-size: 1rem;
+  }
+  .section .service-card {
+    padding: 1.35rem;
+  }
+  .service-card.guide-card {
+    padding: 1.35rem;
+  }
+}
+
+/* Ejemplos y secuencia de la guía de ITE desfavorable. */
+.guia .introduccion {
+  margin-bottom: clamp(1.5rem, 2.8vw, 2.25rem);
+}
+.deficiencias {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.deficiencia {
+  --inset: clamp(1.1rem, 1.8vw, 1.45rem);
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  min-width: 0;
+  background: #ffffffa6;
+  border: 1px solid #2226311f;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  row-gap: 0;
+}
+@supports (grid-template-rows: subgrid) {
+  .deficiencia {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+  }
+}
+.deficiencia img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3/2;
+  object-fit: cover;
+}
+.deficiencia h3 {
+  margin: 0;
+  padding: var(--inset) var(--inset) 0.65rem;
+}
+.deficiencia p {
+  padding: 0 var(--inset) var(--inset);
+  margin: 0;
+  line-height: 1.55;
+}
+.guia .credito {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 1rem 0 2rem;
+}
+.pasos .urgencia {
+  border-left: 3px solid var(--acento);
+  padding-left: 1.25rem;
+  margin-block: 1.75rem 2rem;
+}
+.pasos ol {
+  padding-left: 1.6em;
+  margin: 0 0 1.75rem;
+}
+.guia .pasos li {
+  padding-left: 0.35rem;
+  margin-bottom: 1.5rem;
+}
+.pasos li::marker {
+  color: var(--acento);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.pasos h3 {
+  margin: 0 0 0.4rem;
+  color: var(--grafito);
+}
+.pasos li p {
+  margin: 0;
+}
+@media (max-width: 991.98px) {
+  .deficiencias {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+@media (max-width: 679.98px) {
+  .deficiencias {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .guia .container,
+  main > nav.container {
+    padding-inline: 1.25rem;
+  }
+  .guia h1,
+  .pasos h2 {
+    text-wrap: pretty;
+  }
+}
+.busquedas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.15rem;
+  margin-top: 0.75rem;
+}
+.busquedas button {
+  background: none;
+  padding: 0.35rem 0;
+  border: none;
+  color: var(--acento-texto);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.busquedas button:hover {
+  color: var(--grafito);
+}
+#guias-destacadas [hidden],
+#preguntas[hidden],
+#preguntas [hidden] {
+  display: none !important;
+}
+.site-footer .navbar-contact-links {
+  justify-content: center;
+  margin: 0 0 1.25rem;
+}
+.site-footer .navbar-contact-link {
+  color: inherit;
+}
+.site-footer .navbar-contact-link:hover {
+  color: var(--grafito);
+}
+#buscador .input-group .btn {
+  width: auto;
+}
+@media (max-width: 380px) {
+  #buscador .form-control {
+    padding-inline: 0.55rem;
+    font-size: 1rem;
+  }
+  .hero .btn,
+  .guia .btn,
+  #proceso .btn,
+  .cierre .btn {
+    padding-inline: 0.65rem;
+    font-size: 1rem;
+  }
+}

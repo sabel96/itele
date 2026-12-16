@@ -1,0 +1,216 @@
+---
+import { marca } from '../data/business';
+import ejemplos from '../data/deficiencias.json';
+import { url } from '../utils/paths';
+const plazos = [
+  [
+    '3 meses',
+    'Para tramitar los permisos',
+    'Desde que se registran el informe y el certificado de la ITE en el Ayuntamiento de León, tienes un máximo de tres meses para solicitar la licencia de obras o presentar la declaración responsable que corresponda',
+  ],
+  [
+    'Según el informe',
+    'Para realizar las reparaciones',
+    'Consulta el plazo que indica el técnico para cada actuación. Depende de la naturaleza y la gravedad de las deficiencias',
+  ],
+  [
+    '1 mes',
+    'Para acreditar las reparaciones',
+    'Una vez emitido el certificado que acredita la correcta ejecución de las reparaciones, dispones de un mes para presentarlo en el Ayuntamiento',
+  ],
+];
+const servicios = [
+  [
+    'Revisión del informe',
+    'Revisamos las deficiencias detectadas y te explicamos qué actuaciones son necesarias para corregirlas',
+  ],
+  [
+    'Proyecto de reparación',
+    'Redactamos el proyecto técnico cuando la intervención lo requiere y está dentro de nuestras competencias',
+  ],
+  [
+    'Dirección de obra',
+    'En las obras que dirigimos, supervisamos que los trabajos se ajusten a lo previsto',
+  ],
+  [
+    'Certificado de subsanación',
+    'Comprobamos las reparaciones realizadas y emitimos el certificado cuando corresponde',
+  ],
+  [
+    'Gestiones administrativas',
+    'Te ayudamos con la documentación y los trámites necesarios ante el Ayuntamiento',
+  ],
+  [
+    'Asesoramiento técnico',
+    'Resolvemos tus dudas y te orientamos sobre las posibles soluciones para tu edificio',
+  ],
+];
+---
+
+<section class="bloque-guia" aria-labelledby="deficiencias">
+  <h2 id="deficiencias">¿Qué deficiencias pueden detectarse durante una ITE?</h2>
+  <p class="reading introduccion">
+    Durante la inspección pueden identificarse diferentes problemas relacionados con el estado de
+    conservación del edificio y sus instalaciones
+  </p>
+  <div class="deficiencias">
+    {
+      ejemplos.map(({ titulo, imagen, alt, texto }) => (
+        <article class="deficiencia">
+          <img
+            src={url('/img/deficiencias/' + imagen)}
+            alt={alt}
+            width="960"
+            height="640"
+            loading="lazy"
+            decoding="async"
+          />
+          <h3>{titulo}</h3>
+          <p>{texto}</p>
+        </article>
+      ))
+    }
+  </div>
+  <p class="credito">
+    Imágenes generadas con IA con fines ilustrativos. No corresponden a inspecciones realizadas por {marca}
+  </p>
+  <aside class="professional-commitment reading">
+    <p class="mb-0">
+      <strong
+        >La presencia de alguno de estos desperfectos no implica automáticamente que la inspección vaya a
+        ser desfavorable.</strong
+      > El técnico debe valorar su alcance, gravedad y repercusión en el conjunto del edificio
+    </p>
+  </aside>
+</section>
+<section class="bloque-guia pasos" aria-labelledby="pasos">
+  <h2 id="pasos">¿Qué pasos debes seguir después de una ITE desfavorable?</h2>
+  <div class="reading">
+    <aside class="urgencia">
+      <p>
+        <strong
+          >Si el técnico detecta un peligro inminente, sigue de inmediato sus indicaciones de seguridad.</strong
+        > En León capital, las obras urgentes para eliminar el riesgo requieren dirección técnica y una declaración
+        responsable antes de empezar. Al terminar, hay que presentar un certificado técnico
+      </p>
+    </aside>
+    <ol>
+      <li>
+        <h3>Revisa el informe</h3><p>
+          Localiza los daños que ha detectado el técnico y pregúntale qué hay que reparar y por dónde
+          conviene empezar
+        </p>
+      </li>
+      <li>
+        <h3>Comprueba los plazos</h3><p>
+          Anota cuándo se presentaron el informe y el certificado en el Ayuntamiento. Revisa también el
+          calendario de obras del informe y las notificaciones que hayas recibido
+        </p>
+      </li>
+      <li>
+        <h3>Planifica las reparaciones</h3><p>
+          Pide presupuestos para los trabajos que indica el informe. Consulta con el técnico si necesitas un
+          proyecto o dirección de obra
+        </p>
+      </li>
+      <li>
+        <h3>Tramita los permisos</h3><p>
+          Antes de empezar, comprueba si debes presentar una declaración responsable o solicitar una
+          licencia. Si necesitas licencia, espera a que el Ayuntamiento la conceda
+        </p>
+      </li>
+      <li>
+        <h3>Realiza las reparaciones</h3><p>
+          Acuerda con la empresa un calendario que permita terminar los trabajos dentro del plazo indicado
+          en el informe
+        </p>
+      </li>
+      <li>
+        <h3>Acredita las reparaciones</h3><p>
+          Cuando terminen las obras, pide a un técnico competente que compruebe los trabajos y emita el
+          certificado. Después, preséntalo en el Ayuntamiento
+        </p>
+      </li>
+    </ol>
+  </div>
+</section>
+<section class="bloque-guia">
+  <span class="section-label">¿Cuánto tiempo tienes?</span>
+  <h2>Plazos para subsanar una ITE desfavorable en León</h2>
+  <p class="reading">
+    El tiempo del que dispones para realizar las reparaciones depende de las deficiencias detectadas y de su
+    gravedad. En León capital hay tres plazos que debes tener en cuenta
+  </p>
+  <div class="tiles plazos">
+    {
+      plazos.map(([plazo, titulo, texto]) => (
+        <div class="tile">
+          <>
+            <strong>{plazo}</strong>
+            <h3>{titulo}</h3>
+            <p>{texto}</p>
+          </>
+        </div>
+      ))
+    }
+  </div>
+  <p class="professional-commitment reading">
+    <strong
+      >Tienes tres meses para tramitar los permisos. Para saber cuándo deben terminar las obras, consulta el
+      plazo de ejecución que figura en el informe</strong>
+  </p>
+  <p class="reading">Si el edificio está en otro municipio, consulta los plazos con tu ayuntamiento</p>
+</section>
+<section class="bloque-guia">
+  <span class="section-label">Una vez terminadas las obras</span>
+  <h2>¿Cómo acreditar la subsanación de una ITE desfavorable?</h2>
+  <div class="reading">
+    <p>
+      Una vez realizadas las reparaciones, un técnico competente deberá comprobar que se han corregido las
+      deficiencias recogidas en el informe de inspección y emitir el certificado correspondiente
+    </p>
+    <p>
+      Este documento permite acreditar ante el Ayuntamiento que se han realizado los trabajos necesarios
+      para subsanar las deficiencias detectadas durante la ITE
+    </p>
+    <p>
+      En León capital, los propietarios disponen de un mes desde la emisión del certificado para presentarlo
+      en el Ayuntamiento
+    </p>
+    <h3>¿Es necesario volver a pasar la ITE después de las reparaciones?</h3>
+    <p>
+      En León capital, la ordenanza prevé que presentes un certificado de los trabajos realizados. Revisa el
+      requerimiento de tu expediente con el técnico para saber si el Ayuntamiento pide alguna comprobación
+      adicional
+    </p>
+  </div>
+</section>
+<section class="bloque-guia apoyo">
+  <div>
+    <span class="section-label">Asesoramiento técnico</span>
+    <h2>¿Cómo podemos ayudarte con una ITE desfavorable?</h2>
+    <p>
+      Tanto si hemos realizado nosotros la inspección como si dispones del informe de otro profesional,
+      podemos ayudarte a entender el resultado y valorar los siguientes pasos
+    </p>
+    <p>
+      Cada edificio tiene sus particularidades. Estudiamos tu caso y preparamos un presupuesto adaptado a
+      los servicios que necesites
+    </p>
+    <a class="btn btn-primary" href={url('/contacto/?servicio=orientacion&origen=ite-desfavorable')}
+      >Consultar mi caso</a
+    >
+  </div>
+  <div>
+    {
+      servicios.map(([titulo, texto]) => (
+        <div>
+          <>
+            <h3>{titulo}</h3>
+            <p>{texto}</p>
+          </>
+        </div>
+      ))
+    }
+  </div>
+</section>

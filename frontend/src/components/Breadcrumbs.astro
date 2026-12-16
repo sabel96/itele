@@ -1,8 +1,39 @@
 ---
-import {url} from '../utils/paths';
+import { marca } from '../data/business';
+import { url } from '../utils/paths';
 import StructuredData from './StructuredData.astro';
-const {label,guide}=Astro.props;
-const parts=[['ITELE',url('/')], ...(guide ? [['Guías',url('/guias/')]] : []), [label,Astro.url.pathname]];
+const { label, guide } = Astro.props;
+const parts = [
+  [marca, url('/')],
+  ...(guide ? [['Guías', url('/guias/')]] : []),
+  [label, Astro.url.pathname],
+];
 ---
-<nav class="container pt-4 small" aria-label="Migas de pan">{parts.map(([name,path],i)=>i===parts.length-1?<span aria-current="page">{name}</span>:<><a class="text-reset" href={path}>{name}</a> <span aria-hidden="true"> › </span></>)}</nav>
-<StructuredData data={{'@type':'BreadcrumbList',itemListElement:parts.map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:new URL(path,Astro.site).href}))}}/>
+
+<nav class="container pt-4 small" aria-label="Migas de pan">
+  {
+    parts.map(([name, path], i) =>
+      i === parts.length - 1 ? (
+        <span aria-current="page">{name}</span>
+      ) : (
+        <>
+          <a class="text-reset" href={path}>
+            {name}
+          </a>{' '}
+          <span aria-hidden="true"> › </span>
+        </>
+      ),
+    )
+  }
+</nav>
+<StructuredData
+  data={{
+    '@type': 'BreadcrumbList',
+    itemListElement: parts.map(([name, path], i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name,
+      item: new URL(path, Astro.site).href,
+    })),
+  }}
+/>

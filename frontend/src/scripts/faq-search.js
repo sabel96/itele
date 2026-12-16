@@ -1,22 +1,62 @@
+import { indexWords, queryWords, matches } from '../utils/buscador.mjs';
+
 const search = document.querySelector('#buscar');
 if (search) {
-  const clean = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-  const items = [...document.querySelectorAll('#preguntas .accordion-item')].map(node =>
-    [node, clean(node.textContent+' '+node.dataset.tags)]);
+  const index = (selector) =>
+    [...document.querySelectorAll(selector)].map((node) => ({
+      node,
+      words: indexWords(
+        [...node.querySelectorAll('h3,p')].map((e) => e.textContent).join(' ') +
+          ' ' +
+          (node.dataset.tags || ''),
+      ),
+    }));
+  const items = index('#preguntas .accordion-item');
+  const guides = index('#guias-destacadas .guide-card');
   const groups = document.querySelectorAll('#preguntas [data-group]');
+  const container = document.getElementById('guias-destacadas');
+  const heading = container.querySelector('h2');
+  const original = heading.textContent;
+  const clear = document.getElementById('limpiar');
+  const counter = document.getElementById('resultados');
   function filter() {
-    const words = clean(search.value).split(' ').filter(w=>w.length>1 && !['de','en','la','el','un','que','mi','los','las','una','es','se','por','para','del','al'].includes(w));
-    let count=0;
-    for (const [node,text] of items) {
-      node.hidden = !words.every(w=>text.includes(w));
-      if (!node.hidden) count++;
+    const terms = queryWords(search.value);
+    const active = terms.length > 0;
+    function showResults(list) {
+      let count = 0;
+      for (const { node, words } of list) {
+        node.hidden = !matches(terms, words);
+        if (!node.hidden) count++;
+      }
+      return count;
     }
-    for (const group of groups) group.hidden=!group.querySelector('.accordion-item:not([hidden])');
-    document.querySelector('#resultados').textContent = count ? count+' de '+items.length+' preguntas' : 'Sin resultados. Prueba otras palabras o consulta tu caso con el técnico';
-    document.querySelector('#guias-destacadas').hidden=words.length>0;
+    const nGuides = showResults(guides);
+    const nFaq = showResults(items);
+    for (const group of groups) group.hidden = !group.querySelector('.accordion-item:not([hidden])');
+    document.getElementById('preguntas').hidden = !nFaq;
+    document.getElementById('categorias').hidden = active;
+    container.hidden = !nGuides;
+    heading.textContent = active ? 'Guías relacionadas' : original;
+    counter.textContent = !active
+      ? ''
+      : nFaq + nGuides === 0
+        ? 'No encontramos resultados. Prueba con otras palabras o cuéntanos tu caso'
+        : nGuides +
+          (nGuides === 1 ? ' guía y ' : ' guías y ') +
+          nFaq +
+          (nFaq === 1 ? ' pregunta' : ' preguntas');
+    clear.disabled = !search.value;
+  }
+  function setQuery(value) {
+    search.value = value;
+    filter();
+    search.focus();
   }
   search.addEventListener('input', filter);
-  document.querySelector('#limpiar').addEventListener('click',()=>{search.value='';filter();search.focus()});
-  document.querySelector('#buscador').hidden=false;
+  clear.addEventListener('click', () => setQuery(''));
+  for (const btn of document.querySelectorAll('#buscador [data-buscar]')) {
+    btn.addEventListener('click', () => setQuery(btn.textContent));
+  }
+  document.getElementById('buscador').hidden = false;
   filter();
 }

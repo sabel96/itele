@@ -1,44 +1,53 @@
 ---
-title: Precio de la ITE en León | Presupuesto personalizado · ITELE
-description: Consulta qué determina el precio de la ITE en León, qué visitas y gestiones incluye el presupuesto y cómo solicitar una valoración.
+title: Precio de la ITE en León | Presupuesto personalizado · {{marca}}
+description: Consulta qué influye en el precio de una ITE en León, qué visitas y trámites incluye el presupuesto, cómo se paga y qué datos necesitas para solicitarlo.
 label: Precio de la ITE
 heading: ¿Cuánto cuesta pasar la ITE en León?
-intro: Cada edificio requiere un trabajo distinto. En ITELE calculamos el precio de la inspección a partir de las características del inmueble y detallamos por escrito qué incluye el encargo
-action: Pedir presupuesto de ITE
+intro: El precio se calcula para el conjunto del edificio. En {{marca}} te entregamos un presupuesto gratuito y sin compromiso. Verás los trabajos y las visitas previstas, los honorarios, el IVA y el importe total
+action: Solicitar presupuesto
 ---
 
-## ¿Existe un precio fijo para la ITE?
+## ¿De qué depende el precio de una ITE?
 
-Preparamos presupuestos personalizados. Dos edificios con el mismo número de viviendas pueden requerir tiempos distintos si uno cuenta con varios portales, locales o cubiertas de difícil acceso
+Dos edificios con el mismo número de viviendas pueden necesitar tiempos de inspección distintos. Para preparar el presupuesto tenemos en cuenta las características del inmueble y cómo se organizará la visita
 
-## ¿Qué influye en el precio de una inspección?
+### Superficie y distribución
 
-### Tamaño y distribución
+Nos ayuda conocer la superficie construida, el número de plantas, los portales, las viviendas y los locales del edificio
 
-La superficie, el número de plantas, los usos y la distribución de viviendas y locales condicionan la organización de la visita
+### Características del edificio
 
-### Construcción y estado del inmueble
+La distribución de los sótanos, las cubiertas y las zonas comunes puede requerir comprobaciones diferentes en cada inmueble
 
-Las características de la estructura, las fachadas y la cubierta pueden exigir comprobaciones específicas. Si hay daños conocidos, coméntalos al pedir presupuesto
+### Ubicación y accesos
 
-### Accesos y ubicación
+Revisamos dónde se encuentra el edificio y cómo acceder a las zonas que hay que inspeccionar. Coordinar las llaves y los horarios con los vecinos ayuda a evitar desplazamientos adicionales
 
-Valoramos el desplazamiento y la posibilidad de acceder a los elementos que hay que revisar. Coordinar con antelación la disponibilidad de los vecinos ayuda a evitar visitas adicionales
+## ¿Qué incluye el presupuesto de la ITE?
 
-## ¿Qué incluye el presupuesto de ITELE?
+- El desplazamiento y las visitas previstas para tu edificio
+- La inspección, el certificado y la elaboración del informe
+- La explicación del resultado y la presentación de la documentación en el Ayuntamiento
+- La certificación energética del edificio, su registro y las tasas correspondientes
+- Las tasas municipales del trámite de la ITE, cuando procedan
 
-- El desplazamiento y las visitas previstas
-- La inspección y la elaboración de la documentación técnica
-- La explicación del resultado y la presentación en el Ayuntamiento
+Si ya tienes un certificado energético vigente, revisamos si cubre todo el edificio y sirve para el trámite. Si podemos utilizarlo, descontamos el coste de elaborarlo
 
-El presupuesto tiene una **validez de seis meses**. En él figuran los honorarios, el IVA y el importe total. Si cambia el tipo de IVA aplicable, el total se ajustará en consecuencia
+El presupuesto tiene una **validez de seis meses**. Verás los honorarios, el IVA del 21 % desglosado y el importe total antes de decidir
 
-## ¿Qué gastos pueden surgir adicionalmente?
+## ¿Cuándo puede haber gastos adicionales?
 
-Las tasas administrativas, los informes complementarios y las reparaciones quedan fuera del precio de la inspección. El presupuesto indica de antemano el coste de cada visita adicional
+Si por causas ajenas al técnico hace falta volver al edificio fuera de las visitas acordadas, se aplicará el importe indicado en el presupuesto. Por ejemplo, puede ocurrir si no se ha podido acceder a una zona que era necesario revisar
 
-Por ejemplo, si se han previsto dos visitas y no se puede acceder a una vivienda necesaria, una tercera visita se facturará según ese importe. Antes de cerrar las fechas, confirma con la comunidad quién facilitará cada acceso
+Los proyectos de reparación, la dirección de obra y otros trabajos posteriores se valoran por separado si decides contratarlos
+
+## ¿Cómo se paga la inspección?
+
+- **50 % tras la visita** al edificio
+- **50 % al entregar el informe**
 
 ## ¿Qué datos necesitamos para calcular el presupuesto?
 
-Indícanos el municipio, la dirección, la antigüedad aproximada, la superficie si la conoces y el número de plantas, viviendas y locales. Si ya hubo una ITE o has recibido una notificación, menciona la fecha y el motivo de la consulta
+Indícanos la dirección y el municipio, la antigüedad aproximada y el número de plantas, viviendas y locales. Si conoces la superficie construida, inclúyela también
+
+Si te falta algún dato, puedes empezar con lo que tengas. Te ayudamos a reunir el resto antes de cerrar el presupuesto

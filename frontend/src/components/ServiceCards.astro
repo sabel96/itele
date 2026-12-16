@@ -1,63 +1,37 @@
 ---
 import Audience from './Audience.astro';
-import {url} from '../utils/paths';
+import { url } from '../utils/paths';
 ---
-  <section
-    class="section services-section"
-    id="servicios"
-    aria-labelledby="titulo-servicios"
-  >
-    <div class="container">
-      <div class="section-heading">
-        <span class="section-label">
-          Servicios · León capital y provincia
-        </span>
 
-        <h2 id="titulo-servicios" class="section-title">
-          Servicios de inspección de edificios en León
-        </h2>
-
-        <p class="section-description">¿Qué podemos hacer por ti?</p>
-      </div>
-
-      <div class="itele-services-grid">
-
-        <a class="itele-service-card" href={'#proceso'}>
-
-          <span class="itele-service-acronym">ITE</span>
-
-          <h3>Inspección Técnica de Edificios</h3>
-
-          <p>
-            La ITE es una revisión periódica del edificio. Comprobamos su conservación,
-            elaboramos el informe y te explicamos el resultado
-          </p>
-
-          <span class="itele-service-navigation">
-            Conocer más sobre la ITE
-          </span>
-
-        </a>
-
-        <a class="itele-service-card" href={url('/iee-leon/')}>
-
-          <span class="itele-service-acronym">IEE</span>
-
-          <h3>Informe de Evaluación del Edificio</h3>
-
-          <p>
-            Evaluamos conservación, accesibilidad y eficiencia
-            energética según el alcance aplicable al edificio
-          </p>
-
-          <span class="itele-service-navigation">
-            Conocer más sobre el IEE
-          </span>
-
-        </a>
-
-      </div>
-
-    <Audience />
+<section class="section services-section" id="servicios" aria-labelledby="titulo-servicios">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-label">Servicios · León capital y provincia</span>
+      <p class="section-title">¿Qué podemos hacer por ti?</p>
+      <h2 id="titulo-servicios" class="section-description">
+        Servicios de inspección de edificios en León
+      </h2>
     </div>
-  </section>
+    <div class="itele-services-grid">
+      <a class="itele-service-card" href="#proceso">
+        <span class="itele-service-acronym">ITE</span>
+        <h3>Inspección Técnica de Edificios</h3>
+        <p>
+          Revisamos el estado de tu edificio y te explicamos qué necesita. Nos encargamos de la visita, el
+          informe y su presentación en el Ayuntamiento
+        </p>
+        <span class="itele-service-navigation">Cómo realizamos la ITE</span>
+      </a>
+      <a class="itele-service-card" href={url('/iee-leon/')}>
+        <span class="itele-service-acronym">IEE</span>
+        <h3>Informe de Evaluación de Edificios</h3>
+        <p>
+          Si te han pedido un IEE, evaluamos la conservación, la accesibilidad y la eficiencia energética
+          del edificio y preparamos la documentación para el trámite
+        </p>
+        <span class="itele-service-navigation">Qué incluye el IEE</span>
+      </a>
+    </div>
+    <Audience />
+  </div>
+</section>

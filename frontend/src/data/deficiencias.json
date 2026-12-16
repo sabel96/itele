@@ -1,0 +1,38 @@
+[
+  {
+    "titulo": "Fachadas y balcones",
+    "texto": "Grietas, desprendimientos de revestimientos, deterioro de cornisas o problemas en las barandillas de los balcones",
+    "alt": "Revestimiento agrietado y desprendido en el frente de un balcón",
+    "imagen": "fachadas-balcones.webp"
+  },
+  {
+    "titulo": "Tejados y cubiertas",
+    "texto": "Tejas deterioradas, filtraciones de agua, problemas de impermeabilización o canalones en mal estado",
+    "alt": "Teja de cerámica con una parte del borde rota",
+    "imagen": "tejados-cubiertas.webp"
+  },
+  {
+    "titulo": "Estructura y cimentación",
+    "texto": "Fisuras, deformaciones o deterioro de elementos estructurales como pilares, vigas y forjados",
+    "alt": "Armadura expuesta en la esquina de un pilar de hormigón de un garaje",
+    "imagen": "estructura-cimentacion.webp"
+  },
+  {
+    "titulo": "Humedades y filtraciones",
+    "texto": "Manchas de humedad en paredes y techos, entradas de agua en sótanos o problemas de condensación",
+    "alt": "Mancha de humedad y pintura levantada junto al techo de una habitación",
+    "imagen": "humedades-filtraciones.webp"
+  },
+  {
+    "titulo": "Instalaciones y saneamiento",
+    "texto": "Fugas de agua, bajantes deterioradas o problemas en las redes de evacuación de aguas",
+    "alt": "Depósitos y marcas de goteo en la unión de una bajante",
+    "imagen": "instalaciones-saneamiento.webp"
+  },
+  {
+    "titulo": "Elementos comunes",
+    "texto": "Escaleras deterioradas, pavimentos en mal estado, deficiencias en las barandillas o dificultades de acceso al edificio",
+    "alt": "Borde roto de un peldaño de terrazo en una escalera comunitaria",
+    "imagen": "elementos-comunes.webp"
+  }
+]

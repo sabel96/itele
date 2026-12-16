@@ -1,22 +1,29 @@
 ---
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "bootstrap-icons/font/bootstrap-icons.css";
-import "../styles/global.css";
-import "../styles/formulario.css";
-import "../styles/legal.css";
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap-icons/font/bootstrap-icons.css';
+import '../styles/global.css';
+import '../styles/formulario.css';
+import '../styles/legal.css';
+import '../styles/contenidos.css';
 import { url } from '@/utils/paths';
-const { title, description, noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  noindex = false,
+  socialImage = '/img/itele-social.jpg',
+  mostrarPresupuesto = true,
+} = Astro.props;
 const preventIndexing = noindex || import.meta.env.DEV || import.meta.env.PUBLIC_GITHUB_PAGES;
 const pathname = Astro.url.pathname.replace(/\/404\/?$/, '/404.html');
 const canonicalPath = /\.[^/]+$/.test(pathname) ? pathname : pathname.replace(/\/?$/, '/');
 const canonical = new URL(canonicalPath, Astro.site).href;
 import StructuredData from '../components/StructuredData.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import {business} from '../data/business';
-const {label,guide,service}=Astro.props;
-const schema={'@type':'Organization', ...business, url:new URL(url('/'),Astro.site).href};
+import { business } from '../data/business';
+const { label, guide, service } = Astro.props;
+const schema = { '@type': 'Organization', ...business, url: new URL(url('/'), Astro.site).href };
 ---
 
 <!doctype html>
@@ -27,39 +34,50 @@ const schema={'@type':'Organization', ...business, url:new URL(url('/'),Astro.si
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta
-      name="robots"
-      content={preventIndexing ? "noindex, follow" : "index, follow"}
-    />
+    <meta name="robots" content={preventIndexing ? 'noindex, follow' : 'index, follow'} />
     <link rel="icon" href={url('/img/favicon.ico')} />
     <meta name="theme-color" content="#222631" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={guide ? 'article' : 'website'} />
     <meta property="og:locale" content="es_ES" />
-    <meta property="og:site_name" content="ITELE" />
+    <meta property="og:site_name" content={business.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta
-      property="og:image"
-      content={new URL(url("/img/itele-social.jpg"), Astro.site).href}
-    />
+    <meta property="og:image" content={new URL(url(socialImage), Astro.site).href} />
     <meta name="twitter:card" content="summary_large_image" />
-    <StructuredData data={schema}/>
-    {service && <StructuredData data={{'@type':'Service',name:service,provider:schema,url:canonical,areaServed:business.areaServed}}/>}
+    <StructuredData data={schema} />
+    {
+      label === 'Contacto' && (
+        <StructuredData
+          data={{ '@type': 'ContactPage', name: title, url: canonical, description, about: schema }}
+        />
+      )
+    }
+    {
+      service && (
+        <StructuredData
+          data={{
+            '@type': 'Service',
+            name: service,
+            provider: schema,
+            url: canonical,
+            areaServed: business.areaServed,
+          }}
+        />
+      )
+    }
   </head>
   <body style={`--architecture-image: url("${url('/img/edificios-referencia-tenue.svg')}")`}>
-    <a class="skip-link" href="#contenido">
-      Saltar al contenido
-    </a>
-    <Header />
+    <a class="skip-link" href="#contenido"> Saltar al contenido </a>
+    <Header {mostrarPresupuesto} />
     <main id="contenido">
-      {label && <Breadcrumbs label={label} guide={guide}/>}
+      {label && <Breadcrumbs label={label} guide={guide} />}
       <slot />
     </main>
     <Footer />
     <script>
-      import "bootstrap/dist/js/bootstrap.bundle.min.js";
-      import "../scripts/main.js";
+      import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+      import '../scripts/main.js';
     </script>
   </body>
 </html>

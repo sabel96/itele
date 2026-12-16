@@ -1,14 +1,25 @@
 ---
 import { guides } from '../data/navigation';
 import { url } from '../utils/paths';
+const tags: Record<string, string> = {
+  '/ite-leon-obligatoria/':
+    'ITE obligatoria plazos padrón notificación vivienda antigüedad años documentación ayuntamiento normativa municipios cuándo pasar',
+  '/precio-ite-leon/':
+    'ITE precio IVA pago presupuesto tasas visitas certificado energético documentación datos validez honorarios gratuito',
+  '/ite-desfavorable/':
+    'ITE desfavorable plazos informe deficiencias normativa daños reparaciones certificado subsanación obras permiso licencia proyecto',
+};
 ---
+
 <div class="guide-grid">
-  {guides.map(([path, title, text]) => (
-    <a class="service-card guide-card" href={url(path)}>
-      <h3>{title}</h3>
-      <p>{text}</p>
-    </a>
-  ))}
+  {
+    guides.map(([path, title, text]) => (
+      <a class="service-card guide-card" href={url(path)} data-tags={tags[path]}>
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </a>
+    ))
+  }
 </div>
 
 <style>
@@ -23,7 +34,7 @@ import { url } from '../utils/paths';
     grid-row: span 2;
     color: inherit;
     text-decoration: none;
-    row-gap: .75rem;
+    row-gap: 0.75rem;
   }
 
   .guide-card:hover,

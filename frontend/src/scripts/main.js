@@ -1,125 +1,165 @@
-// Envío del formulario a la API de ITELE.
-(() => {
-  const form = document.getElementById('formularioContacto');
-  if (!form) return;
-  const button = form.querySelector('[type="submit"]');
-  const status = document.getElementById('estadoFormulario');
-  // Activar mensajes propios solo cuando JavaScript está disponible.
-  form.noValidate = true;
-  const names = ['nombre', 'email', 'telefono', 'municipio', 'mensaje', 'consent'];
-  const touched = new Set();
-  let attempted = false;
-  const inputs = names.map(name => form.elements.namedItem(name));
-  const feedback = new Map();
-  for (const input of inputs) {
-    const message = document.createElement('p');
-    message.id = `${input.id}-error`;
-    message.className = 'field-error';
-    message.hidden = true;
-    const container = input.type === 'checkbox' ? input.closest('.form-check') : input.parentElement;
-    container.append(message);
-    input.setAttribute('aria-describedby', [input.getAttribute('aria-describedby'), message.id].filter(Boolean).join(' '));
-    feedback.set(input, message);
-  }
-  function errorFor(input) {
-    const value = input.value.trim();
-    if (input.name === 'consent') return input.checked ? '' : 'Debes aceptar la política de privacidad para enviar tu consulta';
-    if (input.name === 'email' && !value && !form.elements.telefono.value.trim()) return 'Escribe tu correo o tu teléfono';
-    if (input.name === 'telefono' && value && !/^[0-9]{7,15}$/.test(value.replace(/\D/g,''))) return 'Revisa el teléfono indicado';
-    if (input.required && !value) {
-      return { nombre: 'Indica tu nombre y apellidos', email: 'Indica un correo electrónico para poder responderte', municipio: 'Indica el municipio donde está el edificio' }[input.name];
-    }
-    if (!value) return '';
-    if (input.maxLength > 0 && value.length > input.maxLength) return `Utiliza como máximo ${input.maxLength} caracteres`;
-    if (['nombre', 'municipio'].includes(input.name) && /[\r\n\0]/.test(value)) return 'Escribe este dato en una sola línea';
-    if (input.name === 'email') {
+const header = document.getElementById('cabecera');
+if (header) {
+  const measure = () =>
+    document.documentElement.style.setProperty(
+      '--altura-navbar',
+      header.getBoundingClientRect().height + 'px',
+    );
+  measure();
+  new ResizeObserver(measure).observe(header);
+}
 
-      const emailPattern = /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/;
-      if (!emailPattern.test(value)) return 'Introduce un correo válido, por ejemplo: nombre@dominio.es';
+const form = document.getElementById('formularioContacto');
+if (form) configurarConsulta(form);
+
+function configurarConsulta(form) {
+  const button = form.querySelector('[type=submit]');
+  const fields = form.elements;
+  const status = document.getElementById('estadoFormulario');
+  const contact = document.getElementById('alternativas');
+  const confirmation = document.getElementById('recibido');
+  const hint = document.getElementById('pista');
+  const normal = hint.textContent;
+  const params = new URLSearchParams(location.search);
+  const origen = params.get('origen') === 'ite-desfavorable';
+  const servicio = params.get('servicio');
+  const radios = Array.from(form.querySelectorAll('[name=servicio]'));
+  const keys = [
+    'servicio',
+    'nombre',
+    'municipio',
+    'direccion',
+    'telefono',
+    'email',
+    'medio',
+    'mensaje',
+    'consent',
+  ];
+  const controls = (key) =>
+    key === 'medio' ? [fields.telefono, fields.email] : key === 'servicio' ? radios : [fields[key]];
+  const errors = (key) => document.getElementById('error-' + key);
+  const val = (key) => fields[key].value.trim();
+  if (radios.some((r) => r.value === servicio)) fields.servicio.value = servicio;
+  function contextualizar() {
+    if (['ite', 'iee'].includes(val('servicio'))) {
+      hint.textContent =
+        'Puedes indicarnos el número de plantas, viviendas y locales del edificio o cualquier otra información que consideres relevante';
+    } else {
+      hint.textContent = origen
+        ? 'Cuéntanos qué deficiencias se han detectado o qué dudas tienes sobre el informe'
+        : normal;
     }
-    if (input.name === 'telefono' && !/^[0-9+().\s-]*$/.test(value)) return 'Utiliza números y, si lo necesitas, +, espacios, guiones o paréntesis';
-    return '';
   }
-  function validate(input) {
-    const error = errorFor(input);
-    const message = feedback.get(input);
-    message.textContent = error;
-    message.hidden = !error;
-    input.classList.toggle('is-invalid', Boolean(error));
-    if (error) input.setAttribute('aria-invalid', 'true');
-    else input.removeAttribute('aria-invalid');
+  contextualizar();
+  function message(key) {
+    if (key === 'medio')
+      return val('email') || val('telefono')
+        ? ''
+        : 'Necesitamos un teléfono o un correo electrónico para poder responderte';
+    if (key === 'consent')
+      return fields.consent.checked ? '' : 'Necesitamos tu autorización para atender la consulta';
+    const value = val(key);
+    if (!value)
+      return (
+        {
+          servicio: 'Selecciona una opción',
+          nombre: 'Indícanos tu nombre',
+          municipio: 'Indícanos el municipio donde se encuentra el edificio',
+        }[key] || ''
+      );
+    if (
+      key === 'email' &&
+      (fields.email.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(value))
+    )
+      return 'Revisa la dirección de correo electrónico';
+    if (
+      key === 'telefono' &&
+      (!/^\+?[0-9() .-]+$/.test(value) || !/^\d{7,15}$/.test(value.replace(/\D/g, '')))
+    )
+      return 'Revisa el número de teléfono';
+    const max = fields[key].maxLength;
+    return max > 0 && value.length > max ? 'Utiliza como máximo ' + max + ' caracteres' : '';
+  }
+  function validate(key) {
+    const error = message(key);
+    const block = errors(key);
+    block.hidden = !error;
+    block.textContent = error;
+    for (const control of controls(key)) {
+      const bad =
+        Boolean(error) ||
+        (['telefono', 'email'].includes(control.name) &&
+          (!errors(control.name).hidden || !errors('medio').hidden));
+      control.classList.toggle('is-invalid', bad);
+      if (bad) control.setAttribute('aria-invalid', 'true');
+      else control.removeAttribute('aria-invalid');
+    }
     return !error;
   }
-  for (const input of inputs) {
-    input.addEventListener('blur', () => {
-      touched.add(input);
-      validate(input);
-    });
-    const update = () => {
-      if (input.name === 'telefono' && (attempted || touched.has(form.elements.email))) validate(form.elements.email);
-      if (attempted || touched.has(input)) validate(input);
-      if (status.dataset.validation === 'true') {
-        status.textContent = '';
-        delete status.dataset.validation;
-      }
-    };
-    input.addEventListener('input', update);
-    input.addEventListener('change', update);
-  }
-  function validateForm() {
-    attempted = true;
-    const invalid = inputs.filter(input => !validate(input));
-    if (!invalid.length) return true;
-    status.textContent = invalid.length === 1 ? 'Revisa el campo señalado antes de enviar' : `Revisa los ${invalid.length} campos señalados antes de enviar`;
-    status.dataset.validation = 'true';
-    invalid[0].focus();
-    invalid[0].scrollIntoView({ block: 'center', behavior: 'auto' });
-    return false;
-  }
-  function resetValidation() {
-    attempted = false;
-    touched.clear();
-    delete status.dataset.validation;
-    for (const input of inputs) {
-      input.classList.remove('is-invalid');
-      input.removeAttribute('aria-invalid');
-      feedback.get(input).textContent = '';
-      feedback.get(input).hidden = true;
-    }
-  }
-
+  let attempted = false;
+  form.addEventListener('input', ({ target }) => {
+    const key = target.name;
+    if (key === 'servicio') contextualizar();
+    if (keys.includes(key) && (attempted || !errors(key).hidden)) validate(key);
+    if (['telefono', 'email'].includes(key) && attempted) validate('medio');
+  });
+  form.addEventListener('focusout', ({ target }) => {
+    if (['email', 'telefono'].includes(target.name) && val(target.name)) validate(target.name);
+  });
   let busy = false;
-  form.addEventListener('submit', async event => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (busy || !validateForm()) return;
-    delete status.dataset.validation;
-    const fields = new FormData(form);
-    const payload = Object.fromEntries(['servicio', 'nombre', 'email', 'telefono', 'municipio', 'mensaje', 'website'].map(k => [k, String(fields.get(k) ?? '')]));
-    payload.consent = fields.get('consent') === 'on';
+    if (busy) return;
+    attempted = true;
+    contact.hidden = true;
+    status.textContent = '';
+    const invalid = keys.filter((k) => !validate(k));
+    if (invalid.length) {
+      controls(invalid[0])[0].focus();
+      return;
+    }
+    const payload = Object.fromEntries(
+      ['servicio', 'nombre', 'municipio', 'telefono', 'email', 'direccion', 'mensaje', 'website'].map(
+        (k) => [k, val(k)],
+      ),
+    );
+    payload.consent = fields.consent.checked;
     busy = true;
     button.disabled = true;
+    button.textContent = 'Enviando consulta…';
     form.setAttribute('aria-busy', 'true');
-    button.textContent = 'Enviando…';
-    status.textContent = 'Enviando tu consulta…';
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 45000);
     try {
       const response = await fetch(form.action, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload), signal: controller.signal, credentials: 'same-origin',
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+        credentials: 'same-origin',
       });
       const data = await response.json().catch(() => null);
       if (response.ok && data?.ok === true && !data.preview) {
         form.reset();
-        resetValidation();
-        status.textContent = 'Tu consulta se ha enviado correctamente. Te responderemos lo antes posible';
-      } else if (response.ok && data?.preview) {
-        status.textContent = 'Modo de prueba: datos válidos. No se ha enviado ningún correo';
+        form.hidden = true;
+        confirmation.hidden = false;
+        confirmation.focus();
+      } else if (data?.preview) {
+        status.textContent = 'Modo de prueba. No se ha enviado ningún correo';
+      } else if (
+        data?.ok === false ||
+        (response.status >= 400 && response.status < 500 && response.status !== 408)
+      ) {
+        status.textContent =
+          'No hemos podido enviar tu consulta. Inténtalo de nuevo más tarde o contacta directamente con nosotros';
+        contact.hidden = false;
       } else {
-        status.textContent = data?.error || 'No hemos podido confirmar el envío. Contacta por teléfono o correo';
+        throw new Error('Sin confirmación');
       }
     } catch {
-      status.textContent = 'No hemos podido confirmar el envío. Puede haberse procesado; evita repetirlo inmediatamente y contacta por teléfono o correo';
+      status.textContent =
+        'No hemos podido confirmar el envío. Es posible que hayamos recibido tu consulta. Si tienes dudas, puedes contactar directamente con nosotros';
+      contact.hidden = false;
     } finally {
       clearTimeout(timeout);
       busy = false;
@@ -128,10 +168,5 @@
       form.removeAttribute('aria-busy');
     }
   });
-})();
-
-
-const header = document.getElementById('cabecera');
-if (header) { const measure = () => document.documentElement.style.setProperty('--altura-navbar', `${header.getBoundingClientRect().height}px`); measure(); new ResizeObserver(measure).observe(header); }
-const service = new URLSearchParams(location.search).get('servicio');
-if (['ite','iee'].includes(service)) { const option = document.querySelector(`input[name="servicio"][value="${service}"]`); if (option) option.checked = true; }
+  form.noValidate = true;
+}

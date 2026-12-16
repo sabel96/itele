@@ -1,7 +1,16 @@
 ---
+import { marca } from '../data/business';
 import Base from '../layouts/Base.astro';
 import ContactForm from '../components/ContactForm.astro';
+const canales = import.meta.env.PUBLIC_CONTACT_ENDPOINT
+  ? 'teléfono, WhatsApp, correo electrónico o formulario'
+  : 'teléfono, WhatsApp o correo electrónico';
 ---
-<Base label="Contacto" title="Solicitar presupuesto de ITE o IEE en León | ITELE" description="Pide presupuesto personalizado para tu ITE o IEE en León. Contacta mediante formulario, teléfono o WhatsApp." >
-<ContactForm/>
+
+<Base
+  label="Contacto"
+  title={`Contacto y presupuesto de ITE e IEE en León | ${marca}`}
+  description={`Solicita información o presupuesto para tu ITE o IEE en León capital y provincia. Contacta con nosotros por ${canales}.`}
+>
+  <ContactForm />
 </Base>

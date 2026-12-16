@@ -1,36 +1,27 @@
 ---
-import { url } from '@/utils/paths';
-const { heading='Solicita un presupuesto para la ITE de tu edificio', action='Solicitar presupuesto', service='ite' } = Astro.props;
+import Canales from './Canales.astro';
+import { url } from '../utils/paths';
+const {
+  label = 'Contacto directo',
+  heading = 'Hablemos de tu edificio',
+  action = 'Solicitar presupuesto',
+  service = 'ite',
+  origin = '',
+  text = 'Cuéntanos dónde se encuentra tu edificio y qué necesitas. Si tienes dudas sobre la inspección o has recibido una notificación del Ayuntamiento, te ayudamos a entender qué pasos debes seguir',
+} = Astro.props;
+const query = new URLSearchParams({ servicio: service });
+if (origin) query.set('origen', origin);
 ---
-<section class="section">
+
+<section class="section cierre">
   <div class="container">
     <div class="service-card">
-      <span class="eyebrow">Presupuesto personalizado</span>
-      <h2 class="p-2">{heading}</h2>
-      <p class="p-2">
-        Atendemos a propietarios, comunidades y administradores de fincas en
-        León capital y provincia. Concretamos el alcance antes de realizar la
-        visita
-      </p>
-      <div class="d-flex flex-wrap gap-3 mt-3 contact-links">
-        <a class="btn btn-primary" href={url('/contacto/' + (service ? '?servicio='+service : ''))} >
-          {action}
-        </a>
-        <a class="contact-link" href="tel:+34639207671">
-          <i class="bi bi-telephone" aria-hidden="true"></i>Llamar
-        </a>
-        <a class="contact-link" href="mailto:contacta.itele@gmail.com">
-          <i class="bi bi-envelope" aria-hidden="true"></i>
-          <span>Enviar correo</span>
-        </a>
-        <a
-          class="contact-link"
-          href="https://wa.me/34639207671"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <i class="bi bi-whatsapp" aria-hidden="true"></i>WhatsApp
-        </a>
+      <span class="eyebrow">{label}</span>
+      <h2>{heading}</h2>
+      <p class="reading">{text}</p>
+      <div class="contact-links mt-4">
+        <a class="btn btn-primary" href={url('/contacto/?' + query)}>{action}</a>
+        <Canales />
       </div>
     </div>
   </div>

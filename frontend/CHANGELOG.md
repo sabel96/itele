@@ -1,3 +1,17 @@
+# ITELE · 16 de diciembre de 2026
+
+## Integración editorial
+
+- Inicio centrado en la ITE, página de IEE, tres guías y 41 preguntas frecuentes en una fuente común.
+- Seis ilustraciones WebP en la guía de ITE desfavorable, con textos alternativos y aviso sobre su origen. Tarjetas alineadas con CSS Grid.
+- Ficha central para contacto, datos del profesional, referencias y fechas. Integración de los canales de contacto en la cabecera y el pie.
+- Búsqueda local de guías y preguntas con filtros por texto, ejemplos, sinónimos y tolerancia a erratas.
+- Formulario con preselección, dirección opcional y validación del teléfono o correo. Conservación de la consulta si falla el envío.
+- Aviso legal, privacidad, cookies y página 404. Pruebas de contenido, navegación y salida estática para ambos destinos.
+- [Revisión y pendientes](docs/REVISION-Y-PENDIENTES.md) incluye prioridades de publicación, cuestiones para el técnico y propuestas futuras.
+
+---
+
 # ITELE · 12 de diciembre de 2026
 
 ## Arquitectura y contenido

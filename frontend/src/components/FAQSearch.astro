@@ -1,9 +1,26 @@
 <div id="buscador" hidden>
   <label for="buscar" class="form-label fw-bold">¿Qué necesitas saber?</label>
   <div class="input-group">
-    <input id="buscar" type="search" class="form-control" placeholder="Busca por precio, plazos, visita…" aria-controls="preguntas"/>
+    <input
+      id="buscar"
+      type="search"
+      class="form-control"
+      placeholder="Escribe tu duda…"
+      aria-controls="guias-destacadas preguntas"
+    />
     <button id="limpiar" type="button" class="btn btn-outline-dark">Limpiar</button>
+  </div>
+  <div class="busquedas">
+    {
+      ['Precio', 'Plazos', 'Documentación', 'ITE desfavorable'].map((term) => (
+        <button type="button" data-buscar>
+          {term}
+        </button>
+      ))
+    }
   </div>
   <p class="mt-2" role="status" id="resultados"></p>
 </div>
-<script>import '../scripts/faq-search.js';</script>
+<script>
+  import '../scripts/faq-search.js';
+</script>

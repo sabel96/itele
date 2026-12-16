@@ -100,11 +100,15 @@ const derechos = [
     </li>
   </ul>
   {
-    formulario && (
+    formulario ? (
       <p>
         Para enviar el formulario necesitamos tu nombre, el municipio, el motivo de la consulta y al menos
         un medio de contacto. Si faltan estos datos, no podrás completar el envío. La dirección del inmueble
         y el mensaje son opcionales.
+      </p>
+    ) : (
+      <p>
+        El formulario de prueba comprueba los datos en tu navegador y no los envía a nuestros servidores.
       </p>
     )
   }
@@ -147,7 +151,8 @@ const derechos = [
             </>
           </tr>
         ))
-      }</tbody>
+      }</tbody
+    >
   </table>
   <p>
     No utilizaremos tus datos para enviarte comunicaciones comerciales sin tu autorización. Tampoco
@@ -166,7 +171,8 @@ const derechos = [
             </>
           </tr>
         ))
-      }</tbody>
+      }</tbody
+    >
   </table>
   <p>
     Cuando proceda suprimir los datos, los mantendremos bloqueados para atender las posibles
@@ -213,7 +219,8 @@ const derechos = [
             </>
           </tr>
         ))
-      }</tbody>
+      }</tbody
+    >
   </table>
   <p>
     También puedes retirar tu consentimiento en cualquier momento. La retirada no afecta a la licitud del

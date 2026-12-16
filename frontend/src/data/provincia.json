@@ -1,0 +1,78 @@
+{
+  "columnas": [
+    "Población del municipio",
+    "Condición adicional",
+    "Edificios comprendidos en la regla autonómica"
+  ],
+  "supuestos": [
+    [
+      "20.000 habitantes o más",
+      "Ninguna por pertenencia a un área funcional",
+      "Todos"
+    ],
+    [
+      "De 5.000 a 19.999",
+      "En un área funcional estable",
+      "Todos"
+    ],
+    [
+      "De 5.000 a 19.999",
+      "Fuera de esas áreas",
+      "Los que albergan uso residencial de tipología no unifamiliar"
+    ],
+    [
+      "De 2.000 a 4.999",
+      "Con Plan General de Ordenación Urbana o dentro de un área funcional estable",
+      "Los que albergan uso residencial de tipología no unifamiliar"
+    ],
+    [
+      "Resto de supuestos",
+      "Comprobar la situación local",
+      "No se deduce una obligación general de ese artículo. Consultar el caso con el ayuntamiento"
+    ]
+  ],
+  "areas": [
+    {
+      "nombre": "Área funcional estable de León",
+      "municipios": [
+        "Chozas de Abajo",
+        "Cuadros",
+        "Garrafe de Torío",
+        "León",
+        "Mansilla Mayor",
+        "Onzonilla",
+        "San Andrés del Rabanedo",
+        "Santovenia de la Valdoncina",
+        "Sariegos",
+        "Valdefresno",
+        "Valverde de la Virgen",
+        "Vega de Infanzones",
+        "Villadangos del Páramo",
+        "Villaquilambre",
+        "Villasabariego",
+        "Villaturiel"
+      ]
+    },
+    {
+      "nombre": "Área funcional estable de Ponferrada",
+      "municipios": [
+        "Arganza",
+        "Benuza",
+        "Borrenes",
+        "Cabañas Raras",
+        "Cacabelos",
+        "Camponaraya",
+        "Carracedelo",
+        "Carucedo",
+        "Castropodame",
+        "Congosto",
+        "Cubillos del Sil",
+        "Molinaseca",
+        "Ponferrada",
+        "Priaranza del Bierzo",
+        "Sancedo",
+        "Toral de los Vados"
+      ]
+    }
+  ]
+}

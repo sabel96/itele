@@ -48,7 +48,8 @@
       },
       {
         "texto": "Padrones, documentación y trámites de la ITE",
-        "url": "https://www.aytoleon.es/es/necesito/Paginas/ite.aspx"
+        "url": "https://www.aytoleon.es/es/necesito/Paginas/ite.aspx",
+        "id": "tramites"
       },
       {
         "texto": "Reglamento de Urbanismo de Castilla y León · Artículo 315 bis (PDF)",
@@ -59,8 +60,22 @@
         "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-12599#a110"
       },
       {
+        "texto": "Ley 9/2014 de Castilla y León · Anexo, áreas funcionales estables de León y Ponferrada",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-13305"
+      },
+      {
         "texto": "Ley de Suelo y Rehabilitación Urbana · Artículo 29",
         "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11723#a29"
+      }
+    ],
+    "padrones": [
+      {
+        "inspeccion": 2026,
+        "url": "https://www.aytoleon.es/es/necesito/Documents/ITE/padron_2025.pdf"
+      },
+      {
+        "inspeccion": 2027,
+        "url": "https://www.aytoleon.es/es/necesito/Documents/ITE/padron_2026.pdf"
       }
     ]
   },

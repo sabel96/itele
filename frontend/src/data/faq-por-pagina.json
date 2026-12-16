@@ -1,0 +1,52 @@
+{
+  "inicio": [
+    "obligatoria",
+    "precio",
+    "acceso",
+    "significado",
+    "resultado",
+    "diferencia",
+    "provincia",
+    "documentos"
+  ],
+  "iee": [
+    "diferencia",
+    "ite-iee",
+    "precio-iee",
+    "tiempo-iee",
+    "certificado",
+    "entrega-iee",
+    "documentos-iee"
+  ],
+  "precio-ite-leon": [
+    "precio",
+    "gratuito",
+    "ausencia",
+    "datos-precio",
+    "visitas-precio",
+    "vigencia",
+    "iva",
+    "pago",
+    "reparar",
+    "certificado",
+    "contratar"
+  ],
+  "ite-leon-obligatoria": [
+    "carta",
+    "unifamiliares",
+    "fecha-desconocida",
+    "fuera-padron",
+    "reforma",
+    "entrega"
+  ],
+  "ite-desfavorable": [
+    "coste-subsanar",
+    "quien-paga",
+    "sin-reparar",
+    "venta",
+    "proyecto",
+    "otro-tecnico",
+    "contratar",
+    "gestiones"
+  ]
+}

@@ -1,10 +1,6 @@
 [
   {
     "id": "obligatoria",
-    "pages": [
-      "inicio",
-      "ite-leon-obligatoria"
-    ],
     "group": "Obligaciones y plazos",
     "question": "¿Cómo sé si mi edificio tiene que pasar la ITE?",
     "answer": "En León capital, si tu edificio cumple 40 años este año, le toca pasar la primera ITE el año que viene. Después, cuando se cumplan diez años desde la última inspección, tendrás el año siguiente para volver a pasarla. Puedes comprobarlo en el padrón del Ayuntamiento",
@@ -14,10 +10,6 @@
   },
   {
     "id": "precio",
-    "pages": [
-      "inicio",
-      "precio-ite-leon"
-    ],
     "group": "Precios y contratación",
     "question": "¿Cuánto cuesta pasar la ITE en León?",
     "answer": "El precio depende principalmente del tamaño y del tipo de edificio. Por ejemplo, inspeccionar una vivienda unifamiliar de pequeñas dimensiones resulta más económico que inspeccionar un bloque de viviendas con varios portales y garajes",
@@ -27,10 +19,6 @@
   },
   {
     "id": "acceso",
-    "pages": [
-      "inicio",
-      "ite-leon-obligatoria"
-    ],
     "group": "Preparación de la visita",
     "question": "¿Es necesario entrar en todas las viviendas?",
     "answer": "No es necesario entrar en todas las viviendas. El técnico determina qué zonas hay que revisar para valorar el estado del edificio. Antes de la visita acordamos los accesos con la comunidad",
@@ -38,9 +26,6 @@
   },
   {
     "id": "significado",
-    "pages": [
-      "inicio"
-    ],
     "group": "Resultados y reparaciones",
     "question": "¿Qué ocurre si la ITE es desfavorable?",
     "answer": "El técnico ha encontrado deficiencias que hay que corregir. En el informe verás dónde están, qué actuaciones recomienda y qué plazo tienes para llevarlas a cabo",
@@ -48,9 +33,6 @@
   },
   {
     "id": "resultado",
-    "pages": [
-      "inicio"
-    ],
     "group": "Resultados y reparaciones",
     "question": "¿Qué tengo que hacer si mi ITE es desfavorable?",
     "answer": "Comprueba si el informe indica alguna medida urgente. Después, revisa las reparaciones necesarias y los plazos. Cuando terminen los trabajos, habrá que acreditar que se han corregido las deficiencias",
@@ -60,10 +42,6 @@
   },
   {
     "id": "diferencia",
-    "pages": [
-      "inicio",
-      "iee"
-    ],
     "group": "Informe de Evaluación de Edificios",
     "question": "¿Qué diferencia hay entre una ITE y un IEE?",
     "answer": "La ITE es una inspección periódica del edificio. El IEE recoge su estado de conservación, la accesibilidad y la eficiencia energética. En León capital, la ITE realizada conforme a la ordenanza municipal también evalúa esos tres aspectos y puede servir como IEE",
@@ -73,9 +51,6 @@
   },
   {
     "id": "provincia",
-    "pages": [
-      "inicio"
-    ],
     "group": "La inspección y el informe",
     "question": "¿Realizáis inspecciones fuera de León capital?",
     "answer": "Sí. Trabajamos en León capital y en toda la provincia. Indícanos el municipio y el tipo de edificio para comprobar qué requisitos se aplican en tu caso",
@@ -83,9 +58,6 @@
   },
   {
     "id": "documentos",
-    "pages": [
-      "inicio"
-    ],
     "group": "Preparación de la visita",
     "question": "¿Qué documentación necesito para solicitar un presupuesto de ITE?",
     "answer": "Para empezar, indícanos la dirección, el municipio y cuántas plantas, viviendas y locales tiene el edificio. Si tienes una notificación del Ayuntamiento o un informe anterior, puede ser útil. Te ayudamos a reunir la información que te falte",
@@ -93,9 +65,6 @@
   },
   {
     "id": "gratuito",
-    "pages": [
-      "precio-ite-leon"
-    ],
     "group": "Precios y contratación",
     "question": "¿Pedir presupuesto tiene algún coste?",
     "answer": "El presupuesto es gratuito y sin compromiso. Antes de decidir, podrás consultar los trabajos incluidos y el importe total",
@@ -103,9 +72,6 @@
   },
   {
     "id": "municipio",
-    "pages": [
-      "ite-leon-obligatoria"
-    ],
     "group": "Obligaciones y plazos",
     "question": "¿Es obligatoria la ITE en todos los municipios de León?",
     "answer": "La ley estatal no fija un número de habitantes que, por sí solo, obligue a pasar la ITE en toda España. En Castilla y León cuentan la población, la pertenencia a un área funcional estable, el planeamiento urbanístico y el uso del inmueble. Comprueba también la ordenanza y los posibles requerimientos de tu ayuntamiento",
@@ -115,41 +81,29 @@
   },
   {
     "id": "carta",
-    "pages": [
-      "ite-leon-obligatoria"
-    ],
     "group": "Obligaciones y plazos",
-    "question": "¿Debo esperar a recibir una carta del Ayuntamiento?",
-    "answer": "En León capital, la publicación del padrón tiene efectos de notificación. Comprueba el año de inspección que indica el padrón aunque no hayas recibido una carta",
+    "question": "¿Tengo que pasar la ITE aunque no haya recibido una carta del Ayuntamiento?",
+    "answer": "Sí, puede corresponderte aunque no hayas recibido una carta. En León capital, la publicación del padrón tiene efectos de notificación. Comprueba en él el año en que debes pasar la inspección",
     "tags": "aviso notificación listado plazo",
     "path": "/ite-leon-obligatoria/",
     "link": "Consultar los plazos"
   },
   {
     "id": "reforma",
-    "pages": [
-      "ite-leon-obligatoria"
-    ],
     "group": "Obligaciones y plazos",
-    "question": "¿Una reforma cambia la fecha de la primera ITE?",
-    "answer": "Una rehabilitación integral o total que cumpla los requisitos puede reiniciar el cómputo desde la fecha en que terminó. Una reforma parcial de una vivienda no cambia por sí sola el calendario del edificio",
+    "question": "¿Tengo que pasar la ITE si he reformado recientemente mi vivienda?",
+    "answer": "Una reforma parcial de tu vivienda no cambia por sí sola el calendario de la ITE del edificio. Si se ha realizado una rehabilitación integral del inmueble, revisamos contigo si la fecha de fin de obra cambia el plazo",
     "tags": "obras antigüedad"
   },
   {
     "id": "responsable",
-    "pages": [
-      "ite-leon-obligatoria"
-    ],
     "group": "Obligaciones y plazos",
     "question": "¿Quién se encarga de contratar la ITE?",
-    "answer": "La obligación corresponde a los propietarios. En un edificio con varias viviendas, la comunidad puede encargar la inspección y coordinar la visita a través de la presidencia o la administración de la finca",
-    "tags": "presidente comunidad vecinos"
+    "answer": "La propiedad o la comunidad de vecinos pueden contratar la inspección. El administrador de fincas puede gestionarla en su nombre con la autorización correspondiente",
+    "tags": "presidente propietario comunidad vecinos administrador fincas encargar contratar autorización"
   },
   {
     "id": "fuera-plazo",
-    "pages": [
-      "ite-leon-obligatoria"
-    ],
     "group": "Obligaciones y plazos",
     "question": "¿Qué hago si ya ha pasado el plazo?",
     "answer": "Consulta el estado del expediente municipal y comprueba si hay algún requerimiento con una fecha límite. Podemos revisar contigo la notificación para organizar la inspección",
@@ -157,7 +111,6 @@
   },
   {
     "id": "visita",
-    "pages": [],
     "group": "La inspección y el informe",
     "question": "¿Cuánto dura la inspección?",
     "answer": "Depende del tamaño y la distribución del edificio y de los accesos que haya que coordinar. Al preparar el presupuesto te indicamos las visitas previstas y acordamos contigo las fechas",
@@ -165,9 +118,6 @@
   },
   {
     "id": "ite-iee",
-    "pages": [
-      "iee"
-    ],
     "group": "La inspección y el informe",
     "question": "¿Puede servir una ITE como IEE?",
     "answer": "En León capital, la ITE que cumple el título II de la ordenanza municipal tiene efectos de IEE porque también aborda la accesibilidad y la eficiencia energética. Si ya tienes una ITE, revisamos contigo si sirve para el trámite que te han pedido",
@@ -177,17 +127,13 @@
   },
   {
     "id": "entrega",
-    "pages": [
-      "ite-leon-obligatoria"
-    ],
     "group": "La inspección y el informe",
-    "question": "¿Presentáis el informe en el Ayuntamiento?",
-    "answer": "Sí. Preparamos la documentación y, con tu autorización, la presentamos en tu nombre. En León capital el certificado y el informe se presentan por vía electrónica dentro del mes siguiente a su emisión",
-    "tags": "trámites registro"
+    "question": "¿Quién presenta el informe en el Ayuntamiento?",
+    "answer": "La responsabilidad corresponde a la propiedad. Con tu autorización, preparamos la documentación y la presentamos en tu nombre. Te entregamos una copia digital del certificado y del informe y, tras la presentación, el justificante de registro",
+    "tags": "trámites registro ayuntamiento presentación certificado autorización propietario"
   },
   {
     "id": "favorable",
-    "pages": [],
     "group": "Resultados y reparaciones",
     "question": "¿Qué hago si la ITE es favorable?",
     "answer": "Conserva el certificado, el informe y el justificante de presentación. Anota la fecha de la inspección para calcular cuándo corresponde la siguiente revisión",
@@ -195,7 +141,6 @@
   },
   {
     "id": "muestra",
-    "pages": [],
     "group": "La inspección y el informe",
     "question": "¿Qué parte del edificio se revisa en León capital?",
     "answer": "La inspección es visual. En León capital hay que revisar al menos el 50 % de la superficie construida total. Ese mínimo se aplica también por separado a la planta baja, a la planta bajo cubierta y a cada planta bajo rasante. Si no se puede alcanzar, el técnico debe justificarlo en el informe. Se mide la superficie inspeccionada, no la cantidad de viviendas",
@@ -203,9 +148,6 @@
   },
   {
     "id": "ausencia",
-    "pages": [
-      "precio-ite-leon"
-    ],
     "group": "Preparación de la visita",
     "question": "¿Qué pasa si un vecino no puede estar durante la visita?",
     "answer": "Avísanos con antelación para buscar otra forma de organizar el acceso. Si por causas ajenas al técnico hace falta una visita adicional, se aplica el importe indicado en el presupuesto",
@@ -213,17 +155,15 @@
   },
   {
     "id": "tipos",
-    "pages": [],
     "group": "La inspección y el informe",
     "question": "¿Realizáis informes para todo tipo de edificios?",
-    "answer": "Sí. Trabajamos con viviendas unifamiliares, bloques de viviendas y edificios de otros usos en León capital y provincia",
-    "tags": "locales comercios naves vivienda"
+    "answer": "Realizamos informes para todo tipo de edificios en León capital y provincia, desde viviendas unifamiliares y bloques de viviendas hasta oficinas, edificios comerciales, naves industriales y edificios públicos. Para saber si la inspección es obligatoria, hay que comprobar dónde está el edificio, su uso y su antigüedad",
+    "tags": "locales comercios naves vivienda unifamiliares tipos usos edificios públicos",
+    "path": "/ite-leon-obligatoria/",
+    "link": "Comprobar si la ITE es obligatoria"
   },
   {
     "id": "datos-precio",
-    "pages": [
-      "precio-ite-leon"
-    ],
     "group": "Precios y contratación",
     "question": "¿Basta con la dirección para pedir presupuesto?",
     "answer": "Puedes escribirnos con los datos que tengas. Para calcular el importe también necesitamos conocer las características del edificio, como el número de plantas, viviendas y locales",
@@ -231,9 +171,6 @@
   },
   {
     "id": "visitas-precio",
-    "pages": [
-      "precio-ite-leon"
-    ],
     "group": "Precios y contratación",
     "question": "¿Cuántas visitas incluye el presupuesto?",
     "answer": "Depende del edificio. Antes de empezar te indicamos las visitas incluidas y cuánto costaría una visita adicional si fuera necesaria por causas ajenas al técnico",
@@ -241,9 +178,6 @@
   },
   {
     "id": "vigencia",
-    "pages": [
-      "precio-ite-leon"
-    ],
     "group": "Precios y contratación",
     "question": "¿Cuánto tiempo es válido el presupuesto?",
     "answer": "El presupuesto tiene una validez de seis meses desde su emisión",
@@ -251,9 +185,6 @@
   },
   {
     "id": "iva",
-    "pages": [
-      "precio-ite-leon"
-    ],
     "group": "Precios y contratación",
     "question": "¿El presupuesto incluye el IVA y las tasas?",
     "answer": "Sí. El presupuesto detalla los honorarios, el IVA del 21 % desglosado, las tasas municipales que correspondan a la ITE, las del registro energético y el importe total",
@@ -261,9 +192,6 @@
   },
   {
     "id": "pago",
-    "pages": [
-      "precio-ite-leon"
-    ],
     "group": "Precios y contratación",
     "question": "¿Cuándo se paga la inspección?",
     "answer": "La mitad tras la visita y la otra mitad al entregar el informe",
@@ -271,9 +199,6 @@
   },
   {
     "id": "reparar",
-    "pages": [
-      "precio-ite-leon"
-    ],
     "group": "Precios y contratación",
     "question": "Si la ITE resulta desfavorable, ¿qué gastos puedo tener?",
     "answer": "El presupuesto de la inspección cubre la visita, el informe y los trámites acordados. Las reparaciones y los servicios técnicos posteriores se valoran por separado según las deficiencias detectadas",
@@ -283,9 +208,6 @@
   },
   {
     "id": "precio-iee",
-    "pages": [
-      "iee"
-    ],
     "group": "Informe de Evaluación de Edificios",
     "question": "¿Cuánto cuesta un IEE?",
     "answer": "Valoramos la superficie, los usos, la distribución y los accesos. Te entregamos un presupuesto personalizado con el detalle de los trabajos y el importe total",
@@ -293,9 +215,6 @@
   },
   {
     "id": "tiempo-iee",
-    "pages": [
-      "iee"
-    ],
     "group": "Informe de Evaluación de Edificios",
     "question": "¿Cuánto se tarda en realizar un IEE?",
     "answer": "El plazo depende del edificio y de los accesos que haya que coordinar. Al preparar el presupuesto te indicaremos cuándo podemos visitar el inmueble y entregar el informe. Si tienes una fecha límite, dínoslo al contactar",
@@ -303,20 +222,13 @@
   },
   {
     "id": "certificado",
-    "pages": [
-      "iee",
-      "precio-ite-leon"
-    ],
     "group": "Informe de Evaluación de Edificios",
     "question": "¿Incluye la certificación energética?",
-    "answer": "Sí. Incluimos la certificación energética, su registro y las tasas correspondientes. Si ya tienes un certificado vigente de todo el edificio y podemos utilizarlo, descontamos el coste de elaborarlo",
+    "answer": "Cuando corresponde, incluimos la certificación energética, su registro y las tasas correspondientes. Si ya tienes un certificado vigente de todo el edificio y podemos utilizarlo, descontamos el coste de elaborarlo",
     "tags": "cee registro ite iee"
   },
   {
     "id": "entrega-iee",
-    "pages": [
-      "iee"
-    ],
     "group": "Informe de Evaluación de Edificios",
     "question": "¿Os encargáis de presentar el IEE?",
     "answer": "Sí. Preparamos la documentación y, con tu autorización, la presentamos ante la administración correspondiente",
@@ -324,9 +236,6 @@
   },
   {
     "id": "coste-subsanar",
-    "pages": [
-      "ite-desfavorable"
-    ],
     "group": "Resultados y reparaciones",
     "question": "¿Cuánto cuesta solucionar una ITE desfavorable?",
     "answer": "El coste depende de las deficiencias detectadas, las reparaciones necesarias y los servicios técnicos que requiera la intervención. Podemos revisar tu informe y orientarte sobre los trabajos que necesitas",
@@ -334,9 +243,6 @@
   },
   {
     "id": "quien-paga",
-    "pages": [
-      "ite-desfavorable"
-    ],
     "group": "Resultados y reparaciones",
     "question": "¿Quién paga las reparaciones de una ITE desfavorable?",
     "answer": "Si afectan a elementos comunes, como la fachada o la cubierta, los propietarios suelen asumir el coste según su cuota de participación o el reparto establecido. Si afectan a elementos privativos, el coste puede corresponder al propietario de la vivienda o local",
@@ -344,9 +250,6 @@
   },
   {
     "id": "sin-reparar",
-    "pages": [
-      "ite-desfavorable"
-    ],
     "group": "Resultados y reparaciones",
     "question": "¿Qué pasa si no se realizan las reparaciones?",
     "answer": "El Ayuntamiento puede requerir a los propietarios que realicen las reparaciones. Si se incumple la orden, puede ejecutar los trabajos por cuenta de los propietarios. También pueden aplicarse sanciones según el incumplimiento",
@@ -354,9 +257,6 @@
   },
   {
     "id": "venta",
-    "pages": [
-      "ite-desfavorable"
-    ],
     "group": "Resultados y reparaciones",
     "question": "¿Se puede vender un piso con la ITE desfavorable?",
     "answer": "Sí. Una ITE desfavorable no impide por sí sola la compraventa. Informa al comprador sobre las deficiencias, las reparaciones pendientes y las posibles derramas de la comunidad y entrégale la documentación correspondiente",
@@ -364,9 +264,6 @@
   },
   {
     "id": "otro-tecnico",
-    "pages": [
-      "ite-desfavorable"
-    ],
     "group": "Resultados y reparaciones",
     "question": "¿Podéis revisar una ITE realizada por otro técnico?",
     "answer": "Sí. Revisamos informes de otros profesionales, te explicamos las deficiencias y valoramos los siguientes pasos",
@@ -374,10 +271,6 @@
   },
   {
     "id": "contratar",
-    "pages": [
-      "ite-desfavorable",
-      "precio-ite-leon"
-    ],
     "group": "Resultados y reparaciones",
     "question": "¿Tengo que contratar las reparaciones con {{marca}}?",
     "answer": "No. Puedes elegir libremente la empresa que realizará las reparaciones y contratar con nosotros únicamente los servicios técnicos que quieras",
@@ -385,9 +278,6 @@
   },
   {
     "id": "proyecto",
-    "pages": [
-      "ite-desfavorable"
-    ],
     "group": "Resultados y reparaciones",
     "question": "¿Es necesario realizar un proyecto para las reparaciones?",
     "answer": "Depende de la intervención. Antes de contratar las obras, consulta con el técnico qué documentación y permisos corresponden a los trabajos previstos",
@@ -395,9 +285,6 @@
   },
   {
     "id": "gestiones",
-    "pages": [
-      "ite-desfavorable"
-    ],
     "group": "Resultados y reparaciones",
     "question": "¿Podéis encargaros de los trámites con el Ayuntamiento?",
     "answer": "Sí. Podemos ayudarte a preparar la documentación y realizar las gestiones administrativas relacionadas con la subsanación de las deficiencias",
@@ -405,9 +292,6 @@
   },
   {
     "id": "documentos-iee",
-    "pages": [
-      "iee"
-    ],
     "group": "Informe de Evaluación de Edificios",
     "question": "¿Qué documentación necesito para solicitar un IEE?",
     "answer": "Si tienes una notificación, un certificado energético o un informe anterior, podemos revisarlos contigo. Te ayudamos a identificar qué documentación necesitas para tu trámite y dónde conseguirla",
@@ -415,10 +299,58 @@
   },
   {
     "id": "tiempo-ite",
-    "pages": [],
     "group": "La inspección y el informe",
     "question": "¿Cuánto se tarda en entregar el informe de la ITE?",
     "answer": "Antes de organizar las visitas te indicamos el plazo estimado de entrega. Si tienes una fecha límite, avísanos al pedir presupuesto para comprobar si podemos ajustarnos a ella",
     "tags": "duración tiempo dias plazo entrega"
+  },
+  {
+    "id": "negativa-acceso",
+    "group": "Preparación de la visita",
+    "question": "¿Qué pasa si un vecino no quiere que se acceda a su vivienda?",
+    "answer": "Primero intentamos aclarar sus dudas y acordar una forma de hacer la visita. El técnico valora si puede realizar las comprobaciones necesarias desde otros espacios. Si falta revisar alguna zona, deja constancia de ello y explica a la comunidad cómo proceder",
+    "tags": "negativa acceso vecino se niega entrar no deja pasar vivienda rechaza permiso"
+  },
+  {
+    "id": "presupuesto-junta",
+    "group": "Precios y contratación",
+    "question": "¿Podemos pedir un presupuesto para presentarlo en una junta de propietarios?",
+    "answer": "Sí. Te preparamos un presupuesto gratuito y sin compromiso para que la comunidad pueda consultar los trabajos incluidos, las visitas previstas y el importe total antes de decidir",
+    "tags": "presupuesto junta propietarios vecinos administrador comunidad reunión"
+  },
+  {
+    "id": "varios-edificios",
+    "group": "Precios y contratación",
+    "question": "¿Puedo solicitar presupuesto para varios edificios?",
+    "answer": "Sí. Puedes enviarnos los datos de cada edificio en una misma consulta. Preparamos un presupuesto independiente para cada inmueble",
+    "tags": "presupuestos varios edificios administrador fincas comunidades inmuebles"
+  },
+  {
+    "id": "documentacion-entregada",
+    "group": "La inspección y el informe",
+    "question": "¿Qué documentación recibiremos después de la inspección?",
+    "answer": "Te entregamos una copia digital del certificado y del informe. Si nos autorizas a presentarlos en el Ayuntamiento, también te facilitamos el justificante de registro",
+    "tags": "documentos entrega documentación recibo recibimos justificante copia digital registro"
+  },
+  {
+    "id": "unifamiliares",
+    "group": "Obligaciones y plazos",
+    "question": "¿Las viviendas unifamiliares también tienen que pasar la ITE?",
+    "answer": "En León capital, las viviendas unifamiliares también están incluidas. Si tu vivienda está en otro municipio, hay que comprobar qué normativa se aplica en él",
+    "tags": "casa chalet vivienda individual pueblo provincia"
+  },
+  {
+    "id": "fecha-desconocida",
+    "group": "Obligaciones y plazos",
+    "question": "¿Qué ocurre si desconozco el año de construcción de mi edificio?",
+    "answer": "Empieza por buscar el certificado final de obra. Si no lo tienes, podemos ayudarte a comprobar la fecha de terminación con otros documentos y revisar si una rehabilitación integral ha cambiado el plazo",
+    "tags": "año construcción antigüedad fecha desconocida no sé edad licencia"
+  },
+  {
+    "id": "fuera-padron",
+    "group": "Obligaciones y plazos",
+    "question": "¿Qué ocurre si mi edificio no aparece en el padrón municipal?",
+    "answer": "Comprueba la dirección y los datos del inmueble y consúltalo con el Ayuntamiento. Que el edificio no aparezca en la lista no significa que esté exento",
+    "tags": "no sale falta listado padrón exento ayuntamiento"
   }
 ]

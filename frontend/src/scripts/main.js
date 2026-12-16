@@ -14,6 +14,7 @@ if (form) configurarConsulta(form);
 
 function configurarConsulta(form) {
   const button = form.querySelector('[type=submit]');
+  const prueba = form.dataset.prueba === 'local';
   const fields = form.elements;
   const status = document.getElementById('estadoFormulario');
   const contact = document.getElementById('alternativas');
@@ -41,7 +42,10 @@ function configurarConsulta(form) {
   const val = (key) => fields[key].value.trim();
   if (radios.some((r) => r.value === servicio)) fields.servicio.value = servicio;
   function contextualizar() {
-    if (['ite', 'iee'].includes(val('servicio'))) {
+    if (val('servicio') === 'iee') {
+      hint.textContent =
+        'Puedes indicarnos para qué trámite necesitas el IEE y cuántas plantas, viviendas y locales tiene el edificio';
+    } else if (val('servicio') === 'ite') {
       hint.textContent =
         'Puedes indicarnos el número de plantas, viviendas y locales del edificio o cualquier otra información que consideres relevante';
     } else {
@@ -118,6 +122,11 @@ function configurarConsulta(form) {
       controls(invalid[0])[0].focus();
       return;
     }
+    // Sin API se validan los campos localmente y nunca se construye ni se envía la solicitud.
+    if (prueba) {
+      status.textContent = 'Modo de prueba. No se ha enviado ningún correo';
+      return;
+    }
     const payload = Object.fromEntries(
       ['servicio', 'nombre', 'municipio', 'telefono', 'email', 'direccion', 'mensaje', 'website'].map(
         (k) => [k, val(k)],
@@ -169,4 +178,5 @@ function configurarConsulta(form) {
     }
   });
   form.noValidate = true;
+  if (prueba) button.disabled = false;
 }

@@ -7,8 +7,11 @@ intro: Si has recibido una ITE desfavorable, empieza por comprobar si el técnic
 action: Consultar mi caso
 sources: true
 ---
+
 ## ¿Qué significa que una ITE sea desfavorable?
 
-El técnico ha encontrado deficiencias que deben corregirse. En el informe puedes ver dónde están, qué trabajos hacen falta y en qué plazo deben realizarse
+El resultado es desfavorable cuando el técnico detecta deficiencias que deben corregirse
+
+El certificado indica si la ITE es favorable o desfavorable. El informe explica el estado del edificio, qué deficiencias se han detectado, qué actuaciones hacen falta y en qué plazo. Si hay medidas urgentes, se detallan por separado
 
 A veces basta con reparar un elemento concreto, como un tramo de bajante que pierde agua. En otros casos, el técnico puede recomendar un estudio más detallado antes de decidir cómo intervenir

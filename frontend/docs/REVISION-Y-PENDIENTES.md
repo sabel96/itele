@@ -1,72 +1,437 @@
-# ITELE · Revisión y pendientes
+# ITELE · Revisión de contenidos y próximos desarrollos
 
-**León · 16 de diciembre de 2026 · Documento interno**
+**León · 16 de diciembre de 2026 · Uso interno**
 
-El proyecto está preparado para revisar la web en local. Los apartados que llevan la marca **REVISAR** requieren confirmación antes de dar los textos por definitivos. Las anotaciones de este documento quedan fuera de las páginas públicas.
+Las once correcciones editoriales del informe están incorporadas. El proyecto genera 11 páginas, tres guías y 48 preguntas en seis categorías. Se han revisado las compilaciones de GitHub Pages y del dominio propio. La publicación y la recepción de consultas reales requieren una comprobación independiente.
 
-## 1. Qué se ha integrado
+- Para mantener la web, consulta el [manual interno](ITELE-manual-interno.md).
+- Para resolver las dudas profesionales, ve a [consultas para el arquitecto técnico](#consultas-para-el-arquitecto-técnico). Los textos marcados con **REVISAR** son internos.
+- Para preparar la publicación, utiliza la [lista de comprobaciones](#antes-de-publicar).
 
-| Área | Resultado |
-| --- | --- |
-| Portada | La portada concentra la intención de búsqueda de ITE en León. Servicios, destinatarios, proceso, precio, perfil profesional, ocho preguntas y contacto |
-| Profesional | Inicio en 1990 en Dragados en Asturias, etapa por cuenta propia en León y dirección de obras en Los Álamos. La experiencia se vincula a la trayectoria profesional |
-| IEE | Conservación, accesibilidad, eficiencia energética, presupuesto y presentación. La pregunta sobre gestión de subvenciones se ha retirado también del buscador |
-| Precio | Presupuesto gratuito y personalizado, seis meses de validez, visitas, certificado energético, tasas, IVA desglosado y pago por mitades tras la visita y al entregar el informe |
-| Obligatoriedad | Calendario y padrón de León capital, criterios autonómicos, acceso a las viviendas y explicación diferenciada de los resultados favorable y desfavorable |
-| ITE desfavorable | Seis imágenes identificadas como ilustraciones generadas con IA. Aviso urgente, pasos, tres plazos, servicios técnicos, ocho preguntas, enlaces y contacto contextual |
-| Guías y preguntas | Tres guías y 41 preguntas en seis grupos. La búsqueda local admite tildes, sinónimos y errores sencillos. Al limpiar se recupera la vista inicial |
-| Contacto | Canales directos antes del formulario. Preselección editable según procedencia. Dirección y mensaje opcionales. Se admite teléfono o correo electrónico |
-| Información legal | Fechas independientes, permiso de distribución de las guías, privacidad con tablas, cookies y página 404 con tres opciones de navegación |
-| Mantenimiento | Ficha común para enlaces y datos profesionales. La configuración de contacto se reutiliza en el menú, el pie, las secciones y los metadatos |
+## Índice
 
-La redacción se ha integrado a partir de los textos recuperados y los acuerdos de revisión. En apartados sin una versión literal completa se ha redactado una versión coherente con esos acuerdos. No se han publicado importes orientativos ni plazos de entrega sin confirmar.
+1. [Cambios aplicados en Astro](#cambios-aplicados-en-astro)
+2. [Decisiones por página](#decisiones-por-página)
+3. [Contacto y formulario](#contacto-y-formulario)
+4. [Aviso legal, privacidad, cookies y error 404](#información-legal-y-error-404)
+5. [Consultas para el arquitecto técnico](#consultas-para-el-arquitecto-técnico)
+6. [Comprobaciones y publicación](#comprobaciones-y-publicación)
+7. [Desarrollos futuros](#desarrollos-futuros)
+8. [Fuentes oficiales](#fuentes-oficiales)
+9. [Anexo de preguntas y respuestas del ZIP](#preguntas-y-respuestas-del-zip)
+10. [Anexo de títulos y descripciones](#títulos-y-descripciones-del-zip)
 
-## 2. Pruebas y puesta en marcha
+## Cambios aplicados en Astro
 
-### Comprobado en local
+- [x] Explicar la autorización de presentación, la entrega de la copia digital y el justificante de registro.
+- [x] Enlazar los padrones para inspecciones en 2026 y 2027, además de otros años y trámites.
+- [x] Añadir la tabla de cinco supuestos y dos desplegables de municipios.
+- [x] Distinguir los tipos de edificio que se atienden de la obligación de pasar la ITE.
+- [x] Separar la negativa y la ausencia durante la visita. Añadir presupuestos para juntas y varios inmuebles, y documentación entregada.
+- [x] Distinguir certificado e informe y usar el título «Te ayudamos a resolver una ITE desfavorable».
+- [x] Mostrar las seis preguntas de obligatoriedad en el orden acordado.
+- [x] Mostrar las ocho de resultado desfavorable con la pregunta del proyecto en quinto lugar.
+- [x] Presentar tres tarjetas relacionadas por página con destinos específicos.
+- [x] Personalizar los cierres de Precio y Obligatoriedad, con dos acciones en esta última.
+- [x] Separar el orden de cada página de las respuestas comunes.
 
-- [x] Compilaciones de dominio propio y de GitHub Pages, con 11 páginas por destino y 7 URL en el sitemap de producción.
-- [x] Enlaces internos, identificadores, anclas, imágenes, títulos, descripciones, URL canónicas y datos estructurados. NIF y domicilio visibles únicamente en el aviso legal de la web compilada.
-- [x] Chromium a 320, 390, 575, 768, 820, 992, 1024 y 1366 píxeles de ancho. Sin desplazamiento horizontal y con los títulos, los comienzos de párrafo y los bordes de las tarjetas alineados en cada fila.
-- [x] Menú móvil, navegación de tarjetas, búsqueda, resultados vacíos, borrado del filtro y apertura de preguntas.
-- [x] Inicio, precio y obligatoriedad seleccionan ITE. El servicio IEE selecciona IEE. La guía desfavorable y el botón de ayuda seleccionan orientación. El menú y el acceso directo permiten elegir desde cero.
-- [x] Solo teléfono, solo correo, validaciones, dirección opcional incluida en la petición, bloqueo del doble clic y conservación del contenido tras un error. Se simularon éxito, fallo, respuesta incierta y modo de prueba.
-- [x] Una URL inexistente devuelve el estado 404 con el servidor local de previsualización. En Pages sin API siguen disponibles los tres canales directos.
+Además, se han integrado tres variantes del fondo arquitectónico, el mapa de títulos de las FAQ y el espaciado compacto en las tarjetas de deficiencias. El formulario se muestra también en la copia de GitHub Pages, con validación local y aviso de prueba si falta la API. El aviso evita confundir la prueba con una solicitud recibida.
 
-### Antes de publicar
+## Decisiones por página
 
-- [ ] **Técnico.** Resolver las preguntas del apartado siguiente y contrastar el texto comercial con un presupuesto real anonimizado.
-- [ ] **Responsable de la web.** Revisar los datos del titular, correo, teléfono, enlaces de contacto y visibilidad del repositorio y del sitio de pruebas.
-- [ ] **Privacidad.** Confirmar los proveedores y el tratamiento efectivo de los datos. Revisar la información del formulario y las páginas legales con asesoría.
-- [ ] **Servidor.** Validar los campos también en la API, controlar envíos duplicados y abusivos y probar la recepción real, incluido el caso de teléfono sin correo y el campo de dirección del edificio.
-- [ ] **Despliegue.** Verificar HTTPS, dominio canónico, redirecciones, indexación y sitemap del destino. Probar una ruta inexistente, los canales directos y los enlaces oficiales desde el dominio final.
-- [ ] **Seguimiento.** Verificar el padrón, las condiciones de la ordenanza y las fuentes antes de publicar y al actualizar los ejemplos por año.
+[Inicio](#inicio-e-inspección-técnica) · [IEE](#informe-de-evaluación-de-edificios) · [Precio](#precio-de-la-ite) · [Guías](#guías-y-buscador) · [Obligatoriedad](#obligatoriedad-de-la-ite) · [ITE desfavorable](#ite-desfavorable) · [Cierres](#contenidos-relacionados-y-cierres)
 
-## 3. Consultas para el arquitecto técnico
+### Estilo común
 
-REVISAR · **¿Cuánto se tarda en realizar un IEE?** La duración de la visita depende del tamaño del edificio, las viviendas y locales que haya que inspeccionar y la facilidad para coordinar los accesos. Después de la visita necesitamos unos días para preparar el informe. Antes de empezar te indicaremos una fecha estimada de entrega. Si tienes una fecha límite, dínoslo para comprobar si podemos ajustarnos a ella.
+- ITELE se presenta como marca respaldada por un arquitecto técnico identificable. Usar la primera persona del plural en los servicios y la primera del singular en el perfil profesional.
+- Escribir con un tono cercano, claro y profesional. Explicar qué debe hacer la persona, qué recibirá y qué puede dejar en manos de ITELE. Evitar frases comerciales forzadas, historias inventadas y mensajes alarmistas.
+- Mantener la estética de ITELE, la cabecera oscura, el fondo arquitectónico y la misma jerarquía tipográfica. Solo el bloque inicial de portada ocupa la altura de la pantalla.
+- Alinear por fila los bordes de las tarjetas, las imágenes, los títulos, el comienzo de los párrafos y los enlaces. Conservar todo el texto aunque un título ocupe dos líneas. En móvil, apilar cuando falte espacio.
+- Hacer clicable la tarjeta completa. Dejar los títulos de las guías sin subrayado, con foco de teclado visible. Evitar flechas decorativas, sombras llamativas y estilos de servicios que afecten a otras tarjetas.
+- Utilizar numeración sencilla. Retirar los puntos al final de los párrafos comerciales y conservar la puntuación entre frases y en las páginas legales.
+- Mantener un H1 por página y encabezados descriptivos. En las preguntas frecuentes, usar un H2 específico del tema. Retirar «¿Tienes alguna duda?» y «antes de contratar la inspección» de esos encabezados.
 
-REVISAR · **¿Cuánto dura la visita de la ITE?** Confirmar cómo se calcula su duración, cuándo se comunica al cliente y en qué casos se requieren varias visitas.
+### Inicio e inspección técnica
 
-REVISAR · **¿Cuándo se entrega el informe de la ITE?** Confirmar un intervalo orientativo, desde qué momento se cuenta y qué condiciones pueden modificarlo.
+**Ruta** `/` · **H1** «Inspección Técnica de Edificios en León»
 
-REVISAR · **¿De qué depende el precio?** Validar la sección 10.2. Contrastar superficie, uso, distribución, plantas, viviendas, locales, sótanos, ubicación y accesos con el cálculo real. Distinguir entre los datos necesarios para calcular el presupuesto y los que se piden en el primer contacto. La documentación disponible no se presenta como un factor de precio.
+La portada es la página principal del servicio de ITE. Mantener una sola URL para esa búsqueda. El IEE tiene página propia porque responde a otra necesidad.
 
-| Tema | Pregunta que hay que resolver | Aplicación |
+**Bloque inicial.** Hablar exclusivamente de la ITE. Mantener el año de inicio profesional en la biografía.
+
+> Realizamos la ITE de tu edificio en León capital y provincia. Nos encargamos de la visita, la elaboración del informe y su presentación ante el Ayuntamiento
+>
+> Trabajamos con propietarios, comunidades de vecinos y administradores de fincas
+
+Botones «Solicitar presupuesto» y «¿Tengo que pasar la ITE?». El primero abre Contacto con ITE seleccionada. El segundo lleva a la guía de obligatoriedad. Debajo se ofrece contacto directo con Abel.
+
+**Servicios.** Resaltar «¿Qué podemos hacer por ti?» y conservar el H2 «Servicios de inspección de edificios en León». La tarjeta ITE lleva al proceso de la portada y la tarjeta IEE abre su página.
+
+| Servicio | Descripción | Enlace |
 | --- | --- | --- |
-| Presupuesto | ¿Cómo se reflejan las visitas adicionales, las tasas de cada trámite y el registro energético en el documento real? | Contrastar el desglose con una plantilla sin datos personales. Distinguir los costes incluidos de los que se presupuestan aparte |
-| Certificado energético | ¿Cuándo se puede aprovechar un certificado vigente y qué alcance debe tener? | Alinear ITE, IEE, precio y preguntas frecuentes |
-| Accesos | ¿Cómo se seleccionan y coordinan las viviendas necesarias en cada caso? | Revisar explicaciones de la visita y de los accesos. Evitar prometer un porcentaje fijo de viviendas |
-| ITE desfavorable | ¿Cuándo es necesaria otra inspección tras las obras y qué documentación acredita la subsanación? | Validar la respuesta de la sección 15.6 |
-| Informe de otro profesional | ¿En qué condiciones se puede emitir un certificado de subsanación sobre una ITE realizada por otro técnico? | Distinguir la revisión de informes, ya aceptada, de la certificación posterior |
-| Obras | ¿Qué reparaciones requieren proyecto y qué proyectos y direcciones de obra se pueden asumir? | Ajustar alcance profesional y pregunta sobre proyecto de reparación |
-| Imágenes | ¿Son técnicamente representativas las seis ilustraciones de daños y sus descripciones? | Mantenerlas identificadas como ilustrativas. No presentarlas como trabajos propios |
+| Inspección Técnica de Edificios | Revisamos el estado de tu edificio y te explicamos qué necesita. Nos encargamos de la visita, el informe y su presentación en el Ayuntamiento | Cómo realizamos la ITE |
+| Informe de Evaluación de Edificios | Si te han pedido un IEE, evaluamos la conservación, la accesibilidad y la eficiencia energética del edificio y preparamos la documentación para el trámite | Qué incluye el IEE |
 
-## 4. Privacidad, seguridad y proveedores
+**¿A quién ayudamos?** Mantener los tres destinatarios y adaptar la explicación a cada uno.
 
-**Confirmado.** Alojamiento previsto en un VPS Linux de OVHcloud. Se admitirá documentación por correo y WhatsApp. La administración de la finca podrá facilitar datos de contacto para coordinar accesos. Las fotografías del interior de viviendas se utilizarán exclusivamente para el encargo y no se publicarán.
+| Destinatario | Mensaje de la tarjeta |
+| --- | --- |
+| Propietarios | Te ayudamos a saber si tu edificio tiene que pasar la inspección y qué documentación necesitas |
+| Comunidades de vecinos | Acordamos con la comunidad cómo organizar la visita a las zonas comunes y a las viviendas que sea necesario revisar |
+| Administradores de fincas | Revisamos contigo los plazos y la documentación de cada edificio para que puedas organizar la inspección con los vecinos |
 
-**Por concretar.** Región del VPS y copias de seguridad, modalidad de Gmail, modalidad de WhatsApp, almacenamiento, asesoría externa, programa de facturación y colaboradores. Para cada proveedor hay que determinar el servicio, los datos necesarios, la relación contractual y las transferencias internacionales y garantías que correspondan.
+**¿Cómo se realiza la Inspección Técnica de Edificios?** Conservar «¿Cómo trabajamos?» como texto de apoyo. Numerar del 1 al 3, con el primer paso «Nos cuentas», sin el formato «Paso 01».
+
+1. **Nos cuentas.** Nos cuentas dónde se encuentra tu edificio y cuáles son sus características. Preparamos un presupuesto personalizado en el que detallamos los trabajos y las visitas previstas
+2. **Visitamos el inmueble.** Acordamos la fecha de la visita y coordinamos los accesos. Revisamos el estado de la estructura, las fachadas, la cubierta y las instalaciones, entre otros elementos
+3. **Te explicamos el resultado.** Elaboramos el informe, te explicamos el resultado y resolvemos tus dudas. Si detectamos deficiencias, te indicamos cómo corregirlas. Te entregamos una copia digital del certificado y del informe. Con tu autorización, los presentamos en el Ayuntamiento y te facilitamos el justificante de registro
+
+El reparto de tareas se detalla en el apartado de [documentación](#documentación-y-resultado).
+
+**Precio en portada.** Dar una idea rápida mediante la comparación entre una vivienda unifamiliar pequeña y un bloque con varios portales y garajes. Mantener «resulta más económico». El detalle de conceptos, visitas y pago corresponde a la guía de precio.
+
+**Profesional.** El año definitivo es **1990**. El recorrido empieza en Dragados, en Asturias, continúa con proyectos por cuenta propia en León y llega a Los Álamos, en la dirección de obras de grandes superficies. El año se refiere al ejercicio profesional. Evitar atribuir toda la trayectoria a inspecciones ITE.
+
+> Ejerzo como arquitecto técnico desde 1990 y he dedicado gran parte de mi trayectoria profesional a la dirección de obra
+>
+> Empecé en Dragados, en Asturias. Después desarrollé distintos proyectos por cuenta propia en León y, más adelante, en Los Álamos, me encargué de la dirección de obras de grandes superficies
+>
+> En ITELE me encargo personalmente de visitar tu edificio, realizar la inspección y elaborar el informe. Desde la primera consulta puedes hablar directamente conmigo, plantearme tus dudas y conocer qué pasos debes seguir
+
+Como referencia interna se mencionaron trabajos en Asturias, Granada, Málaga, Palencia, Madrid, Cartagena y León. La zona de servicio de esta web sigue siendo León capital y provincia.
+
+**Preguntas y cierre.** Mantener ocho preguntas. Explicar cuándo corresponde la ITE con palabras sencillas, cómo influye el tamaño en el precio, si hay que entrar en todas las viviendas, qué significa un resultado desfavorable, cómo actuar, la diferencia entre ITE e IEE, la cobertura provincial y la ayuda documental. Terminar con «Hablemos de tu edificio», el botón de presupuesto y los canales directos.
+
+> Cuéntanos dónde se encuentra tu edificio y qué necesitas. Si tienes dudas sobre la inspección o has recibido una notificación del Ayuntamiento, te ayudamos a entender qué pasos debes seguir
+
+### Informe de Evaluación de Edificios
+
+**Ruta** `/iee-leon/` · **H1** «Informe de Evaluación de Edificios (IEE) en León»
+
+- Abrir con «Solicitar presupuesto» y «¿Necesito un IEE?». La primera acción selecciona IEE y la segunda permite comprobar en qué casos se pide.
+- Explicar en tres tarjetas la conservación del edificio, la accesibilidad de los espacios comunes y la eficiencia energética.
+- Aclarar que pueden pedir un IEE para un trámite o una ayuda a la rehabilitación. Revisar la notificación y la fecha límite con el cliente.
+- Explicar por qué una ITE puede servir como IEE en León capital. Cuando la inspección cumple las condiciones de la ordenanza y cubre los tres aspectos, conviene comprobar su validez para el trámite antes de encargar otro documento. Ver la [nota de revisión normativa](#fuentes-oficiales).
+- Incluir las visitas previstas, la evaluación, el certificado energético cuando proceda, su registro y tasas, la elaboración del informe, la explicación de deficiencias y actuaciones, y la presentación administrativa autorizada.
+- Si se admite el certificado energético vigente del edificio, descontar su elaboración. Presupuestar aparte el proyecto de reparación y la dirección de obra.
+- La gestión de subvenciones queda fuera del servicio. Se retiraron tanto el aviso comercial de exclusión como la pregunta «¿Tramitáis ayudas?» del listado y del buscador. Sí se puede ofrecer ayuda para reunir la documentación técnica.
+- El precio depende de las características del edificio. Evitar presentar la documentación disponible como criterio de precio. Conservar «¿Cuánto se tarda en realizar un IEE?» sin comprometer un número de días pendiente de validar.
+
+### Precio de la ITE
+
+**Ruta** `/precio-ite-leon/` · **H1** «¿Cuánto cuesta pasar la ITE en León?»
+
+Se eligió ofrecer un presupuesto gratuito, personalizado y sin compromiso. Las cifras orientativas y los casos de ejemplo se aplazaron hasta disponer de datos fiables.
+
+| Concepto | Acuerdo |
+| --- | --- |
+| Unidad de cálculo | Conjunto del edificio. Para una comunidad se valora el inmueble completo |
+| Primer contacto | Se puede consultar con los datos disponibles. La dirección es opcional en el formulario |
+| Presupuesto | La dirección por sí sola resulta insuficiente. Solicitar municipio, dirección, plantas, viviendas, locales y características del inmueble. Ayudar a reunir lo que falte |
+| Factores del precio | **REVISAR 10.2.** Superficie, usos, distribución, portales, sótanos, cubierta, ubicación y accesos son criterios a contrastar con el técnico |
+| Visitas | Número de visitas según el edificio. Incluir desplazamientos y visitas previstos. Detallar el importe de una visita adicional por causas ajenas al técnico, por ejemplo si falta acceso |
+| Entrega y trámites | Inspección, certificado, informe, explicación del resultado y presentación municipal con autorización. Detallar las tasas municipales cuando procedan |
+| Energía | Certificación energética cuando corresponda, registro y tasas. Descontar la elaboración si es válido y aprovechable el certificado del edificio |
+| Impuestos y total | Mostrar honorarios, IVA del 21 % desglosado, tasas e importe total |
+| Validez | Seis meses desde la emisión del presupuesto |
+| Forma de pago | 50 % tras la visita y 50 % al entregar el informe |
+| Trabajos posteriores | Las reparaciones, el proyecto, la dirección de obra y los servicios posteriores de subsanación se valoran aparte según el encargo |
+
+Mantener un único H2 «Preguntas frecuentes sobre el precio de la ITE». Explicar que el cliente puede elegir libremente la empresa de reparaciones y contratar con ITELE únicamente los servicios técnicos que quiera.
+
+### Guías y buscador
+
+**Ruta** `/guias/` · **H1** «Guías y preguntas frecuentes sobre la ITE en León»
+
+Las tres guías destacadas son obligatoriedad, precio e ITE desfavorable. Cada tarjeta se abre desde toda su superficie. Debajo se muestran seis categorías con enlaces internos y preguntas desplegables.
+
+- La búsqueda funciona mientras se escribe. Sustituye temporalmente la vista inicial por las guías y preguntas relacionadas. «Limpiar» recupera las tres tarjetas, el índice y todas las preguntas.
+- Mantener los ejemplos «Precio», «Plazos», «Documentación» e «ITE desfavorable». Admitir tildes, sinónimos y erratas sencillas. Diferenciar las siglas ITE e IEE.
+- Si no hay coincidencias, invitar a probar otras palabras o consultar el caso. Al entrar sin JavaScript, las respuestas deben seguir siendo legibles.
+- Reutilizar las respuestas del buscador en las páginas de servicio y guías. El [anexo](#preguntas-y-respuestas-del-zip) identifica qué preguntas aparecen en cada página del ZIP.
+
+El cierre «¿Sigues teniendo dudas?» ofrece «Necesito ayuda» y lleva a Contacto con la orientación seleccionada.
+
+### Preguntas incorporadas al buscador
+
+Estas cuatro consultas ya están en el buscador. Las otras tres nuevas preguntas se han incorporado también a la guía de obligatoriedad. Se mantienen las ocho preguntas de portada.
+
+**¿Qué pasa si un vecino no quiere que se acceda a su vivienda?**
+
+> Primero intentamos aclarar sus dudas y acordar una forma de hacer la visita. El técnico valora si puede realizar las comprobaciones necesarias desde otros espacios. Si falta revisar alguna zona, deja constancia de ello y explica a la comunidad cómo proceder
+
+**¿Podemos pedir un presupuesto para presentarlo en una junta de propietarios?**
+
+> Sí. Te preparamos un presupuesto gratuito y sin compromiso para que la comunidad pueda consultar los trabajos incluidos, las visitas previstas y el importe total antes de decidir
+
+**¿Puedo solicitar presupuesto para varios edificios?**
+
+> Sí. Puedes enviarnos los datos de cada edificio en una misma consulta. Preparamos un presupuesto independiente para cada inmueble
+
+**¿Qué documentación recibiremos después de la inspección?**
+
+> Te entregamos una copia digital del certificado y del informe. Si nos autorizas a presentarlos en el Ayuntamiento, también te facilitamos el justificante de registro
+
+**Dos respuestas ampliadas**
+
+- **Quién puede encargar la inspección.** La propiedad o la comunidad pueden contratarla. El administrador puede gestionarla en su nombre con la autorización correspondiente.
+- **Tipos de edificio.** «Realizamos informes para todo tipo de edificios en León capital y provincia, desde viviendas unifamiliares y bloques de viviendas hasta oficinas, edificios comerciales, naves industriales y edificios públicos». Comprobar la competencia profesional para cada encargo concreto.
+
+### Obligatoriedad de la ITE
+
+**Ruta** `/ite-leon-obligatoria/` · **H1** «¿Cuándo es obligatoria la ITE en León?»
+
+**León capital.** Explicar primero la regla con palabras sencillas. La primera inspección se realiza el año siguiente a cumplir 40 años desde la terminación. Para las siguientes se cuentan diez años desde la última inspección y se dispone del año natural siguiente. La rehabilitación integral o total que cumpla los requisitos puede cambiar la fecha de referencia.
+
+| Ejemplo sin otras circunstancias que alteren el cálculo | Año en que se cumple el plazo de referencia | Año de inspección |
+| --- | --- | --- |
+| Edificio terminado en 1986 | 2026, al cumplir 40 años | 2027 |
+| Última ITE realizada en 2016 | 2026, al cumplirse diez años | 2027 |
+
+Para identificar la fecha de terminación, acudir primero al certificado final de obra. En su defecto, consultar el acta de recepción, la fecha de notificación de la licencia de primera ocupación y los demás datos que admita el Ayuntamiento, en ese orden.
+
+#### Padrones y ámbito provincial
+
+**Aplicar en la guía.** Mostrar el año en que toca inspeccionar el inmueble en el texto del enlace. El Ayuntamiento identifica el PDF por el año anterior. Mantener el enlace general para consultar rectificaciones y otros ejercicios.
+
+| Enlace para la web | Fuente municipal |
+| --- | --- |
+| [Edificios que deben pasar la ITE en 2026](https://www.aytoleon.es/es/necesito/Documents/ITE/padron_2025.pdf) | Padrón de 2025 |
+| [Edificios que deben pasar la ITE en 2027](https://www.aytoleon.es/es/necesito/Documents/ITE/padron_2026.pdf) | Padrón de 2026 |
+| [Otros años, trámites y modelos](https://www.aytoleon.es/es/necesito/Paginas/ite.aspx) | Ayuntamiento de León |
+
+La publicación del padrón tiene efectos de notificación. Si el inmueble no aparece o los datos no coinciden, aconsejar la consulta municipal antes de descartar la obligación. Evitar dar por hecho que llegará una carta.
+
+**Otros municipios.** La población por sí sola no determina la obligación en toda España. En Castilla y León se aplica el ámbito del artículo 315 bis del Reglamento de Urbanismo. Comprobar además el planeamiento, las ordenanzas locales y los requerimientos del expediente. No trasladar automáticamente el calendario de León capital al resto de la provincia.
+
+| Población del municipio | Condición adicional | Edificios comprendidos en la regla autonómica |
+| --- | --- | --- |
+| 20.000 habitantes o más | Ninguna por pertenencia a un área funcional | Todos |
+| De 5.000 a 19.999 | En un área funcional estable | Todos |
+| De 5.000 a 19.999 | Fuera de esas áreas | Los que albergan uso residencial de tipología no unifamiliar |
+| De 2.000 a 4.999 | Con Plan General de Ordenación Urbana o dentro de un área funcional estable | Los que albergan uso residencial de tipología no unifamiliar |
+| Resto de supuestos | Comprobar la situación local | No se deduce una obligación general de ese artículo. Consultar el caso con el ayuntamiento |
+
+**Contenido de los dos desplegables del apartado 14.9.** La pertenencia al área se consulta junto con el número de habitantes y el uso del inmueble.
+
+- **Área funcional estable de León.** Chozas de Abajo, Cuadros, Garrafe de Torío, León, Mansilla Mayor, Onzonilla, San Andrés del Rabanedo, Santovenia de la Valdoncina, Sariegos, Valdefresno, Valverde de la Virgen, Vega de Infanzones, Villadangos del Páramo, Villaquilambre, Villasabariego y Villaturiel.
+- **Área funcional estable de Ponferrada.** Arganza, Benuza, Borrenes, Cabañas Raras, Cacabelos, Camponaraya, Carracedelo, Carucedo, Castropodame, Congosto, Cubillos del Sil, Molinaseca, Ponferrada, Priaranza del Bierzo, Sancedo y Toral de los Vados.
+
+#### Documentación y resultado
+
+**Visita.** La inspección es visual. El técnico revisa, entre otros elementos, la estructura, las fachadas, las cubiertas y las instalaciones. Explicar también la accesibilidad y la eficiencia energética. En León capital el mínimo del 50 % se calcula sobre la superficie construida total y se comprueba por separado en planta baja, bajo cubierta y cada planta bajo rasante. Justificar en el informe la imposibilidad de alcanzar esos mínimos cuando corresponda.
+
+**Acceso.** Mantener «No es necesario entrar en todas las viviendas». El técnico determina los espacios que necesita visitar. Acordar los accesos con la propiedad, los residentes y el administrador. Evitar traducir el porcentaje de superficie a un porcentaje fijo de pisos o presentar la coordinación como una advertencia a los vecinos.
+
+| Quién interviene | Qué aporta o recibe |
+| --- | --- |
+| Propiedad o comunidad | Datos del inmueble y de su representante, informes anteriores, documentación de rehabilitaciones y notificaciones disponibles. Acreditación de la representación cuando proceda |
+| ITELE | Certificado e informe, solicitud, formularios, archivos técnicos y declaraciones que correspondan. Presentación electrónica en nombre del cliente con autorización |
+| Cliente | Copia digital de la documentación y, tras la presentación, justificante de registro |
+
+**Texto propuesto para la guía**
+
+> Si tienes una inspección anterior, una notificación del Ayuntamiento o documentación de una rehabilitación, podemos revisarla contigo. Te ayudamos a localizar lo que falte
+>
+> Preparamos el certificado, el informe y la documentación del trámite. Si nos autorizas, la presentamos por vía electrónica en el Ayuntamiento. Te entregamos una copia digital y el justificante de registro
+
+En León capital, el plazo de presentación del certificado y del informe es de un mes desde su emisión. Distinguir este trámite de la acreditación de las reparaciones.
+
+- **Favorable.** Explicar la inscripción municipal, la conservación de la documentación y la fecha de la próxima revisión.
+- **Desfavorable.** Revisar medidas urgentes, organizar las reparaciones, atender los plazos del informe y acreditar los trabajos. Enlazar la guía específica.
+- **Plazo vencido.** Orientar sobre la revisión de avisos y del expediente, las fechas que fija el requerimiento y el contacto con el Ayuntamiento. Evitar cifras de sanciones o consecuencias automáticas.
+
+#### Las seis preguntas de obligatoriedad
+
+La selección del apartado 14.11 es la siguiente. La columna de respuesta recoge el criterio que debe transmitirse, con lenguaje sencillo.
+
+| Orden y pregunta | Qué debe explicar la respuesta |
+| --- | --- |
+| 1. ¿Tengo que pasar la ITE aunque no haya recibido una carta del Ayuntamiento? | Puede corresponderte. Comprueba el padrón y el plazo, aunque no hayas recibido una carta |
+| 2. ¿Las viviendas unifamiliares también tienen que pasar la ITE? | En León capital están incluidas. En otros municipios hay que revisar la regla aplicable |
+| 3. ¿Qué ocurre si desconozco el año de construcción de mi edificio? | Buscar la documentación de terminación, revisar posibles rehabilitaciones integrales y ofrecer ayuda para comprobar la fecha |
+| 4. ¿Qué ocurre si mi edificio no aparece en el padrón municipal? | Consultarlo con el Ayuntamiento y comprobar los datos del inmueble antes de dar por hecho que queda exento |
+| 5. ¿Tengo que pasar la ITE si he reformado recientemente mi vivienda? | Una reforma parcial de una vivienda no reinicia por sí sola el cómputo del edificio. Distinguirla de una rehabilitación integral |
+| 6. ¿Quién presenta el informe en el Ayuntamiento? | La responsabilidad corresponde a la propiedad. Con autorización, ITELE prepara y presenta la documentación y entrega el justificante |
+
+### ITE desfavorable
+
+**Ruta** `/ite-desfavorable/` · **H1** «ITE desfavorable en León: qué significa y qué hacer»
+
+**15.1 y 15.2 · Entender el resultado.** Explicar qué se debe corregir y dónde encontrarlo, con un enfoque orientado a soluciones. Evitar referencias alarmistas a demoliciones o a tener que abandonar la vivienda.
+
+> El certificado indica si la ITE es favorable o desfavorable. El informe explica el estado del edificio, qué deficiencias se han detectado, qué actuaciones hacen falta y en qué plazo. Si hay medidas urgentes, se detallan por separado
+
+**15.3 · Ejemplos de deficiencias.** Conservar la versión con seis imágenes realistas en WebP, con texto alternativo y una descripción comprensible. En escritorio se muestran tres por fila, en tableta dos y en móvil una.
+
+| Tarjeta | Ejemplo descrito | Texto alternativo |
+| --- | --- | --- |
+| Fachadas y balcones | Grietas, desprendimientos de revestimientos, deterioro de cornisas o problemas en las barandillas de los balcones | Revestimiento agrietado y desprendido en el frente de un balcón |
+| Tejados y cubiertas | Tejas deterioradas, filtraciones de agua, problemas de impermeabilización o canalones en mal estado | Teja de cerámica con una parte del borde rota |
+| Estructura y cimentación | Fisuras, deformaciones o deterioro de elementos estructurales como pilares, vigas y forjados | Armadura expuesta en la esquina de un pilar de hormigón de un garaje |
+| Humedades y filtraciones | Manchas de humedad en paredes y techos, entradas de agua en sótanos o problemas de condensación | Mancha de humedad y pintura levantada junto al techo de una habitación |
+| Instalaciones y saneamiento | Fugas de agua, bajantes deterioradas o problemas en las redes de evacuación de aguas | Depósitos y marcas de goteo en la unión de una bajante |
+| Elementos comunes | Escaleras deterioradas, pavimentos en mal estado, deficiencias en las barandillas o dificultades de acceso al edificio | Borde roto de un peldaño de terrazo en una escalera comunitaria |
+
+> Imágenes generadas con IA con fines ilustrativos. No corresponden a inspecciones realizadas por ITELE
+
+Aclarar que un desperfecto aislado no determina por sí solo el resultado de la inspección. El técnico valora el alcance y la gravedad dentro del conjunto del edificio.
+
+**15.4 · Qué hacer.** Mantener el aviso sobre peligro inminente antes de los pasos. Remitir de inmediato a las indicaciones del técnico y a las medidas que correspondan. En León capital, la guía recoge la dirección técnica y la declaración responsable previa para las obras urgentes de eliminación del riesgo y el certificado técnico al finalizar.
+
+1. **Revisa el informe.** Localiza los daños que ha detectado el técnico y pregúntale qué hay que reparar y por dónde conviene empezar
+2. **Comprueba los plazos.** Anota cuándo se presentaron el informe y el certificado en el Ayuntamiento. Revisa también el calendario de obras del informe y las notificaciones que hayas recibido
+3. **Planifica las reparaciones.** Pide presupuestos para los trabajos que indica el informe. Consulta con el técnico si necesitas un proyecto o dirección de obra
+4. **Tramita los permisos.** Antes de empezar, comprueba si debes presentar una declaración responsable o solicitar una licencia. Si necesitas licencia, espera a que el Ayuntamiento la conceda
+5. **Realiza las reparaciones.** Acuerda con la empresa un calendario que permita terminar los trabajos dentro del plazo indicado en el informe
+6. **Acredita las reparaciones.** Cuando terminen las obras, pide a un técnico competente que compruebe los trabajos y emita el certificado. Después, preséntalo en el Ayuntamiento
+
+**15.5 · Plazos para subsanar una ITE desfavorable en León.** Conservar este H2 y las tres tarjetas diferenciadas para León capital.
+
+| Plazo | Qué hay que hacer | Desde cuándo se cuenta |
+| --- | --- | --- |
+| 3 meses como máximo | Solicitar licencia de obras o presentar la declaración responsable que corresponda | Desde la presentación del certificado y del informe de la ITE en el registro municipal |
+| Según el informe | Ejecutar las reparaciones | Seguir el calendario de actuaciones, la urgencia indicada y los requerimientos del expediente |
+| 1 mes | Presentar en el Ayuntamiento el certificado que acredita la correcta ejecución de las reparaciones | Desde la emisión de ese certificado |
+
+**Mensaje destacado.** «Tienes tres meses para tramitar los permisos. Para saber cuándo deben terminar las obras, consulta el plazo de ejecución que figura en el informe».
+
+**15.6 · Acreditación.** Explicar la comprobación de los trabajos por un técnico competente y la emisión del certificado. Si el informe inicial procede de otro profesional, distinguir entre revisarlo y poder certificar la subsanación. Confirmar con el técnico cuándo haría falta una nueva inspección.
+
+**15.7 · Te ayudamos a resolver una ITE desfavorable.** Este es el título afirmativo elegido. La primera columna explica que se pueden revisar informes propios o de otros técnicos, ofrece presupuesto adaptado y contiene «Consultar mi caso». La segunda recoge revisión del informe, proyecto de reparación, dirección de obra, certificado de subsanación, gestiones administrativas y asesoramiento técnico. La oferta efectiva se ajustará a las atribuciones del profesional.
+
+**15.8 · Normativa sobre la ITE en León.** Mantener enlaces oficiales y fecha de revisión en la ficha central. La fecha corresponde a la revisión del contenido y no debe cambiarse automáticamente con cada compilación.
+
+**15.9 · Ocho preguntas en el orden acordado**
+
+1. ¿Cuánto cuesta solucionar una ITE desfavorable?
+2. ¿Quién paga las reparaciones de una ITE desfavorable?
+3. ¿Qué pasa si no se realizan las reparaciones?
+4. ¿Se puede vender un piso con la ITE desfavorable?
+5. ¿Es necesario realizar un proyecto para las reparaciones?
+6. ¿Podéis revisar una ITE realizada por otro técnico?
+7. ¿Tengo que contratar las reparaciones con ITELE?
+8. ¿Podéis encargaros de los trámites con el Ayuntamiento?
+
+Conservar la libertad de elección con la frase «Puedes elegir libremente la empresa que realizará las reparaciones y contratar con nosotros únicamente los servicios técnicos que quieras».
+
+**15.10 a 15.12.** Tras las preguntas, incluir contenidos relacionados, cierre específico y metadatos de la guía. El enlace de ayuda lleva a Contacto con «Necesito ayuda» y la pista sobre las deficiencias detectadas.
+
+### Contenidos relacionados y cierres
+
+| Página | Tres destinos de «También te puede interesar» | Cierre |
+| --- | --- | --- |
+| IEE | ITE en León, obligatoriedad, ITE desfavorable | Revisar el trámite y la documentación. «Solicitar presupuesto» con IEE seleccionado |
+| Precio | ITE en León, obligatoriedad, ITE desfavorable | Ayuda para reunir datos y presupuesto gratuito. «Solicitar presupuesto» |
+| Obligatoriedad | ITE en León, precio, ITE desfavorable | «Solicitar presupuesto» para ITE y «Consultar mi caso» para orientación |
+| ITE desfavorable | ITE en León, obligatoriedad, precio | «¿Necesitas ayuda?» y «Hablemos de tu edificio». Acción «Consultar mi caso» |
+
+Evitar enlaces a la propia página. El acceso a todas las preguntas se mantiene al final del bloque de preguntas frecuentes, separado de las tarjetas. Los canales directos continúan disponibles.
+
+**Texto propuesto para el cierre de precio**
+
+> Cuéntanos dónde se encuentra el edificio y qué características tiene. Si te falta algún dato, te ayudamos a conseguirlo. Preparamos un presupuesto gratuito y sin compromiso
+
+**Texto propuesto para el cierre de obligatoriedad**
+
+> Si tienes dudas sobre cuándo le toca pasar la ITE a tu edificio o has recibido una notificación del Ayuntamiento, podemos revisarla contigo y explicarte qué pasos debes seguir
+
+**Texto de cierre de ITE desfavorable**
+
+> Si has recibido una ITE desfavorable y tienes dudas sobre cómo proceder, podemos revisar tu informe y orientarte sobre los siguientes pasos
+
+## Contacto y formulario
+
+**Ruta** `/contacto/` · **H1** «Solicita información o presupuesto para tu ITE o IEE en León»
+
+Comenzar con «Cuéntanos qué necesitas y te ayudaremos a resolver tus dudas o a preparar un presupuesto personalizado». Antes del formulario, mostrar «¿Prefieres hablar directamente con nosotros?» y, por este orden, **Llamar, WhatsApp y Enviar correo**. LinkedIn se mantiene en la cabecera, el pie y la ficha profesional.
+
+### Entrada según procedencia
+
+| Desde dónde llega | Selección inicial | Comportamiento |
+| --- | --- | --- |
+| Menú, pie o entrada directa | Ninguna | El usuario elige libremente el motivo |
+| Presupuesto desde Inicio, Precio u Obligatoriedad | ITE | Pedir datos básicos del edificio |
+| Presupuesto desde IEE | IEE | Pedir datos básicos y permitir explicar el trámite |
+| «Necesito ayuda», consulta al profesional o consulta general | Necesito ayuda | Mostrar una ayuda abierta |
+| «Consultar mi caso» desde ITE desfavorable | Necesito ayuda | «Cuéntanos qué deficiencias se han detectado o qué dudas tienes sobre el informe» |
+
+Las opciones se pueden cambiar. La pista se adapta sin escribir sobre el mensaje del usuario. Mantener una única dirección canónica de Contacto, sin parámetros. El cierre de la guía de obligatoriedad permite elegir entre presupuesto de ITE y orientación.
+
+### Campos y aviso
+
+| Campo | Tratamiento |
+| --- | --- |
+| ¿En qué podemos ayudarte? | Obligatorio. ITE, IEE o Necesito ayuda |
+| Nombre y municipio | Obligatorios |
+| Dirección del edificio | Opcional en el primer contacto |
+| Teléfono y correo electrónico | Basta con uno válido. Si el usuario rellena ambos, se comprueban los dos |
+| Cuéntanos tu caso | Opcional. Ayuda contextual, sin adjuntos en esta versión |
+| Privacidad | Una sola casilla obligatoria y un aviso breve |
+| Envío | «Enviar consulta» |
+
+Conservar la disposición en una sola columna, las tres opciones de servicio y la alternativa de contacto directo. La política de privacidad se abre en una pestaña nueva para conservar los datos introducidos.
+
+> Autorizo el tratamiento de mis datos para atender mi consulta
+
+> Responsable: Abel Saña Reñones · Consulta tus derechos en la política de privacidad
+
+El responsable se obtiene de la ficha común. La casilla se limita a atender la consulta.
+
+### Respuestas al enviar
+
+- **En curso.** Mostrar «Enviando consulta…» y bloquear el doble clic.
+- **Recepción confirmada.** Sustituir el formulario por «Gracias por contactar con nosotros» y «Hemos recibido tu consulta y nos pondremos en contacto contigo lo antes posible».
+- **Fallo confirmado.** «No hemos podido enviar tu consulta. Inténtalo de nuevo más tarde o contacta directamente con nosotros». Conservar los datos.
+- **Sin confirmación.** «No hemos podido confirmar el envío. Es posible que hayamos recibido tu consulta. Si tienes dudas, puedes contactar directamente con nosotros». Evitar sugerir un reenvío automático.
+- **Prueba.** «Modo de prueba. No se ha enviado ningún correo». Diferenciar este estado de una consulta real.
+
+## Información legal y error 404
+
+### Aviso legal y condiciones de uso
+
+**Ruta** `/aviso-legal/` · **Bloque 17**
+
+Se mantienen la identificación del titular y la información profesional, la finalidad de la página, las condiciones de uso, la seguridad y la protección de datos, el alcance orientativo de los contenidos, las cookies, los enlaces externos, la propiedad intelectual, la disponibilidad del sitio, la legislación aplicable, la jurisdicción y el contacto.
+
+Las tres páginas legales comparten plantilla. La fecha de actualización se edita por separado para cada página. La cabecera de estas páginas prescinde del botón comercial. Mantener el NIF y el domicilio del titular únicamente en el aviso legal de la web compilada.
+
+**Párrafo de descargas ya incorporado**
+
+> Se permite la descarga, impresión y distribución gratuita de las guías publicadas por ITELE para uso informativo, siempre que se conserve su contenido íntegro y se respete su autoría.
+
+El permiso ya está recogido. La generación de archivos PDF y sus botones de descarga son un desarrollo posterior.
+
+### Privacidad
+
+**Ruta** `/privacidad/` · **Bloque 18**
+
+| Apartado | Contenido que debe conservarse |
+| --- | --- |
+| 18.1 · Responsable | Identidad, correo y enlace a los datos del aviso legal |
+| 18.2 · Datos y procedencia | Contacto, inmueble, consulta, facturación, documentación técnica, datos de terceros, fotografías y navegación. Mencionar el formulario solo cuando esté disponible |
+| 18.3 · Finalidades y bases | Distinguir consulta, presupuesto, contrato, facturación, coordinación de visitas y protección de la web. Sin publicidad sin autorización |
+| 18.4 · Conservación | Tabla por tratamiento. Separar conservación de datos y vigencia comercial de la oferta |
+| 18.5 · Destinatarios | Administraciones y profesionales que intervienen en el encargo. Identificar proveedores y diferencias de alojamiento entre producción y pruebas |
+| 18.6 · Derechos | Acceso, rectificación, supresión, oposición, limitación, portabilidad, retirada del consentimiento, canal de ejercicio y reclamación ante la AEPD |
+| 18.7 · Protección | Seguridad, acceso restringido a fotografías y documentos y confidencialidad |
+| 18.8 · Actualizaciones | Informar de los cambios cuando corresponda y mostrar la fecha al final de la página |
+
+**18.7 · ¿Cómo protegemos tus datos?**
+
+> En ITELE aplicamos medidas de seguridad para proteger tus datos personales frente a pérdidas, alteraciones, accesos no autorizados y usos indebidos.
+>
+> Solo pueden acceder a la documentación técnica y a las fotografías de los inmuebles las personas autorizadas que las necesiten para realizar su trabajo. Todas ellas están sujetas al deber de confidencialidad.
+
+**18.8 · Actualizaciones de esta política**
+
+> Si cambia la forma en que tratamos tus datos o la normativa aplicable, actualizaremos esta política. Cuando corresponda, te informaremos de los cambios antes de aplicarlos.
+>
+> Puedes consultar la fecha de la última actualización al final de esta página.
+
+**Lo confirmado.** Alojamiento previsto en un VPS Linux de OVHcloud. Se permite aportar documentación por correo electrónico y WhatsApp. La administración de la finca puede facilitar datos de contacto para coordinar accesos. Las fotografías del interior de las viviendas se reservan al encargo y quedan excluidas de la publicidad y la publicación.
+
+**Lo pendiente.** Verificar región del VPS y copias, modalidad de Gmail y WhatsApp, ubicación y condiciones de almacenamiento, asesoría externa, programa de facturación y colaboradores. Para cada proveedor identificar datos, servicio, relación contractual y posibles transferencias internacionales. Que un proveedor aparezca en la plantilla no acredita que se hayan revisado sus condiciones.
 
 | Actuación | Criterio de cierre |
 | --- | --- |
@@ -80,45 +445,444 @@ REVISAR · **¿De qué depende el precio?** Validar la sección 10.2. Contrastar
 | Derechos | Comprobar el buzón de contacto. Registrar solicitudes y plazos, habilitar un procedimiento de respuesta y validar el enlace a la AEPD |
 | Cookies y registros | Revisar las respuestas HTTP, cookies, almacenamiento y solicitudes externas en el dominio final. Revisar los registros de acceso del VPS y el tratamiento de direcciones IP por separado. Si se añaden tecnologías sujetas a consentimiento, configurar el mecanismo antes de activarlas |
 
-Durante las pruebas de navegación locales no se detectaron peticiones automáticas a servidores externos, cookies de la página ni datos en el almacenamiento local o de sesión del navegador. Queda por comprobar el entorno de producción real.
+### Cookies
 
-## 5. Propuestas de desarrollo futuro
+**Ruta** `/cookies/` · **Bloque 19**
 
-### Primera prioridad · Utilidad para comunidades y administradores
+> Esta web no utiliza cookies de análisis ni de publicidad.
+>
+> Si abres un enlace a WhatsApp, LinkedIn u otro sitio externo, se aplicará la política de cookies de ese servicio.
 
-1. **Guías descargables en PDF.** Generarlas desde el mismo contenido que la web. Incluir fecha de revisión, fuentes, contacto y código QR a la página correspondiente. Descarga gratuita sin formulario. El permiso de impresión y distribución ya figura en el aviso legal.
-2. **Comprobador de obligatoriedad.** Empezar por León capital y una fuente municipal verificable. Mostrar el ejercicio consultado y remitir a la administración si el inmueble no se identifica con certeza.
-3. **Calculadora orientativa y ejemplos reales.** Esperar a validar la fórmula y contar con casos anonimizados y representativos. Reflejar supuestos, visitas, impuestos y exclusiones.
-4. **Control de referencias oficiales.** Automatizar la detección de enlaces rotos y programar la revisión humana de cambios normativos. Cambiar las fechas editoriales solo después de revisar el contenido.
+Se mantiene un aviso breve. En las pruebas de navegación locales no se detectaron peticiones automáticas a servidores externos, cookies de la página ni datos en el almacenamiento local o de sesión del navegador. La decisión sobre el aviso de consentimiento se revisará en el dominio final y al incorporar cualquier herramienta nueva.
 
-### Nuevas guías
+### Error 404
 
-- Qué elementos se revisan en una ITE y cómo preparar la visita.
+**Ruta** `/404.html` · **Bloque 20**
+
+- Antetítulo «Error 404».
+- Título «No encontramos esta página».
+- Descripción «Puede que el enlace haya cambiado o que la página ya no esté disponible».
+- Acciones «Volver al inicio», «Consultar guías» y «Contactar». Se apilan cuando hace falta en móvil.
+
+Se comprobó la respuesta HTTP 404 en el servidor local de previsualización. Falta repetir la prueba con una ruta inexistente en el dominio definitivo.
+
+## Consultas para el arquitecto técnico
+
+Las siguientes anotaciones son internas. Mantener **REVISAR** al inicio de cada cuestión pendiente y trasladar únicamente la respuesta validada a la web.
+
+### Visita, documentación y plazos
+
+REVISAR · **¿Cuánto se tarda en realizar un IEE?** Confirmar el tiempo de visita, el de elaboración posterior y desde qué momento se cuenta. Borrador para contrastar con el técnico.
+
+> La duración de la visita depende del tamaño del edificio, de las viviendas y locales que haya que inspeccionar y de los accesos. Después de la visita necesitamos unos días para preparar el informe. Antes de empezar te indicaremos una fecha estimada de entrega. Si tienes una fecha límite, dínoslo para comprobar si podemos ajustarnos a ella
+
+REVISAR · **¿Cuánto dura la visita de la ITE?** Confirmar si puede darse una duración aproximada antes de concertarla y en qué casos hacen falta varias visitas.
+
+REVISAR · **¿Cuánto se tarda en entregar el informe de ITE?** Confirmar si el plazo comienza al terminar la última visita o al recibir la documentación necesaria. Precisar qué se puede prometer si existe un requerimiento.
+
+REVISAR · **¿Cómo se eligen las viviendas que hay que visitar?** Aclarar cómo se coordinan los accesos, qué alternativas admite el técnico y qué deja documentado cuando no puede revisar alguna zona.
+
+REVISAR · **¿Puedo dejar las llaves o encargar el acceso a una persona de confianza?** Confirmar si hace falta que esté presente la propiedad, en qué condiciones puede delegar y qué autorización se requiere.
+
+REVISAR · **¿Debe acompañar al técnico el presidente o el administrador?** Confirmar si basta con organizar previamente el acceso a los espacios comunes y a las viviendas seleccionadas.
+
+### Presupuestos y alcance de los servicios
+
+REVISAR · **10.2. ¿Qué factores determinan realmente el precio?** Validar el cálculo, los datos imprescindibles para presupuestar y las circunstancias que encarecen una inspección. Distinguir la información de primer contacto de la necesaria para calcular el importe.
+
+REVISAR · **¿Cómo se detallan visitas, tasas y registro energético?** Comparar la web con una plantilla de presupuesto anonimizada. Verificar los conceptos incluidos, el coste adicional por causas ajenas al técnico, el IVA y los hitos de pago. Distinguir las tasas de la inspección de los costes de permisos de obras posteriores.
+
+REVISAR · **¿Cuándo se puede reutilizar un certificado energético?** Confirmar vigencia, alcance del edificio, registro, aceptación para el trámite y aplicación del descuento. Comprobar la habilitación y el reparto de responsabilidades si interviene otro certificador.
+
+REVISAR · **¿Qué servicios se ofrecen para cada tipo de inmueble?** Confirmar el alcance de las atribuciones y las posibles colaboraciones en edificios con usos distintos del residencial.
+
+### Resultado desfavorable y obras
+
+REVISAR · **15.6. ¿Hay que repetir la ITE tras las reparaciones?** Precisar cuándo basta con acreditar los trabajos, cuándo hay que volver al inmueble y cuándo se necesita otra inspección o documentación complementaria.
+
+REVISAR · **¿Se puede certificar la subsanación si otro técnico hizo la ITE?** Está aceptado revisar el informe, orientar y ayudar con las gestiones. Confirmar por separado si cabe firmar el certificado y qué comprobaciones previas hacen falta.
+
+REVISAR · **¿Qué reparaciones requieren proyecto?** Validar ejemplos, permisos y alcance profesional para redactar proyectos, asumir direcciones de obra o emitir certificados.
+
+REVISAR · **¿Son representativas las seis imágenes?** Revisar daños, descripciones, textos alternativos y coherencia constructiva. Mantener su identificación como imágenes ilustrativas generadas con IA.
+
+REVISAR · **¿Se puede ofrecer asistencia a juntas o valorar presupuestos de constructoras?** Son posibilidades futuras. Preparar un presupuesto para una junta sí está acordado. Asistir a ella o comparar ofertas de obra son servicios diferentes.
+
+## Comprobaciones y publicación
+
+### Mantenimiento y SEO
+
+- La ficha común `src/data/itele.json` concentra marca, dominio, titular, profesión, año de inicio, colegiación, teléfono, correo, WhatsApp, LinkedIn, referencias oficiales y fechas. Un cambio debe reflejarse en navegación, textos, enlaces y metadatos. Los datos del envío real de correo se configuran aparte.
+- Las preguntas se mantienen en `src/data/faq.json`, las tarjetas de guía en `src/data/navigation.ts` y los ejemplos ilustrados en `src/data/deficiencias.json`. La redacción de las guías está en `src/content/guias/`. Las listas de `src/data/faq-por-pagina.json` controlan la selección de cada página. Los padrones se actualizan en `fuentesITE.padrones` y las áreas funcionales en `src/data/provincia.json`.
+- Las siete páginas públicas del dominio propio son Inicio, IEE, Precio, Guías, Obligatoriedad, ITE desfavorable y Contacto. El mapa del sitio excluye las tres legales y la 404.
+- La versión de GitHub Pages utiliza la base `/itele/`, lleva `noindex` y prescinde del sitemap. La marca `noindex` no restringe el acceso. Revisar la visibilidad de los datos del aviso legal antes de compartir el prototipo.
+- El dominio propio utiliza la raíz `/`. Mantener una URL canónica por página, títulos y descripciones propios, migas de pan, metadatos sociales en español y datos estructurados acordes con el contenido visible. La guía desfavorable usa una imagen de las deficiencias al compartirla.
+
+### Verificado con el proyecto entregado
+
+- [x] Instalación limpia del proyecto base con la actualización aplicada y once pruebas de Node superadas.
+- [x] Compilaciones de dominio propio y de GitHub Pages, con 11 páginas por destino y 7 URL en el sitemap de producción.
+- [x] Enlaces internos, identificadores, anclas, imágenes, títulos, descripciones, URL canónicas y datos estructurados. NIF y domicilio visibles únicamente en el aviso legal de la web compilada.
+- [x] Chromium a 320, 390, 575, 768, 820, 992, 1024 y 1366 píxeles de ancho. Sin desplazamiento horizontal y con los títulos, los comienzos de párrafo y los bordes de las tarjetas alineados en cada fila.
+- [x] Menú móvil, navegación de tarjetas, búsqueda, resultados vacíos, borrado del filtro y apertura de preguntas.
+- [x] Inicio, precio y obligatoriedad seleccionan ITE. El servicio IEE selecciona IEE. La guía desfavorable y el botón de ayuda seleccionan orientación. El menú y el acceso directo permiten elegir desde cero.
+- [x] Solo teléfono, solo correo, validaciones, dirección opcional incluida en la petición, bloqueo del doble clic y conservación del contenido tras un error. Se simularon éxito, fallo, respuesta incierta y modo de prueba.
+- [x] Una URL inexistente devuelve el estado 404 con el servidor local de previsualización. En Pages sin API se muestran los tres canales directos y el formulario de prueba.
+
+### Antes de publicar
+
+Al publicar, repetir las comprobaciones en el dominio real. Verificar los enlaces a ambos padrones en la sede municipal y comprobar la entrega de un correo de prueba en el buzón previsto.
+
+| Responsable | Cómo cerrar la comprobación |
+| --- | --- |
+| Arquitecto técnico | Resolver las cuestiones marcadas, contrastar el presupuesto y revisar la terminología de la visita, los servicios y la subsanación |
+| Contenidos | Tras subir la actualización, revisar las preguntas compartidas, su orden por página, la visibilidad de los contactos y las tarjetas en móvil |
+| Responsable de ITELE | Confirmar titular, colegiación, dominio, teléfono, WhatsApp, correo, LinkedIn y titularidad de los perfiles. Revisar que no se publican notas internas |
+| Asesoría y responsable de privacidad | Contrastar finalidades, bases, proveedores, información a vecinos, conservación, medidas de seguridad, textos legales y aviso del formulario |
+| Desarrollo | Conectar el formulario a la API, validar en servidor, evitar duplicados, limitar abuso y verificar correos reales. Comprobar la dirección opcional y el caso de teléfono sin correo |
+| Servidor | Verificar HTTPS, redirecciones, raíz, enlaces, estado 404, registros del VPS, copias, restauración, cookies y peticiones externas reales |
+| SEO | Revisar las siete URL canónicas, robots, sitemap, indexación y resultados compartidos. Confirmar que el entorno de pruebas continúa separado de producción |
+| Seguimiento | Revisar el padrón anual, las referencias municipales, las posibles rectificaciones y la normativa. Actualizar las fechas editoriales solo después de comprobar el contenido |
+
+**Envío de consultas.** El proyecto Astro incluye la interfaz y la petición a `/api/contact`. En local se reenvía al servicio del puerto 3001. En GitHub Pages, sin una API HTTPS configurada, se muestran el formulario de prueba y los tres canales directos. El envío al buzón, la protección del servidor y la configuración del VPS no se han probado en producción.
+
+## Desarrollos futuros
+
+### Herramientas para clientes
+
+1. **Guías descargables en PDF.** Generar los PDF a partir del mismo contenido que la web, con diseño de ITELE, fecha de revisión, fuentes, contacto y código QR a la página correspondiente. Actualizar ambas versiones juntas. Permitir descarga gratuita, impresión y distribución sin pedir datos.
+2. **Buscador del padrón.** Comenzar por León capital. Permitir buscar calle y número, mostrar el ejercicio y la fuente municipal y orientar sobre posibles errores o direcciones no encontradas. Prever actualizaciones anuales.
+3. **Consulta de obligatoriedad.** Combinar los datos del inmueble, la última inspección, posibles rehabilitaciones y la normativa local. Indicar cuándo la información es insuficiente. Diferenciar la orientación inicial de la consulta del padrón oficial.
+4. **Ejemplos reales de presupuestos, opción C.** Se aplazaron por falta de datos. Recopilar casos anonimizados que representen distintos edificios y mostrar qué incluyen, visitas, impuestos y exclusiones.
+5. **Calculadora orientativa.** Validar primero la fórmula y los supuestos con el profesional. Mantener el presupuesto personalizado para los casos que requieran una valoración específica.
+6. **Control de fuentes.** Automatizar la detección de enlaces rotos, revisar los cambios normativos y mantener sincronizadas fuentes y fechas en las páginas y en los futuros PDF.
+
+### Comunidades y administradores
+
+- Valorar una página específica para administradores de fincas, con solicitud conjunta de varios edificios y presupuestos separados. El servicio de solicitar varios presupuestos puede ofrecerse ya por los canales actuales.
+- Probar el seguimiento de vencimientos con administradores antes de desarrollar un área de gestión de edificios, presupuestos, visitas e informes.
+- Estudiar una vía segura para aportar informes, con límites de acceso, tamaño, formato y conservación. El formulario inicial sigue sin adjuntos.
+- Valorar contenidos o páginas propias de asesoramiento técnico, revisión de ITE desfavorables, proyectos de reparación, dirección de obra y certificados de subsanación, únicamente con servicios y atribuciones confirmados.
+- Explorar la asistencia a juntas y la valoración de presupuestos de constructoras tras confirmarlo con el técnico.
+
+### Contenidos y posicionamiento
+
+- Preparación de la visita y elementos que se revisan.
 - Diferencias entre ITE, IEE y certificado de eficiencia energética.
 - Qué ocurre si no se pasa la ITE o si no se subsanan las deficiencias.
 - Compraventa de una vivienda con una ITE desfavorable.
 - Derramas y reparto de gastos en una comunidad de propietarios.
+- Estudiar otras páginas municipales según demanda, cobertura efectiva y normativa propia. Mantener la portada como referencia de ITE en León.
+- Medir consultas de búsqueda y rendimiento en Search Console tras publicar. Revisar la arquitectura según los datos. Mantener separada la decisión sobre analítica web y cookies.
+- Incorporar casos reales solo con material adecuado y autorización para el uso previsto. Las fotografías del interior de las viviendas tomadas para un encargo no se utilizarán en publicidad.
 
-### Segunda fase · Validar la demanda
+## Fuentes oficiales
 
-- Probar con administradores un seguimiento sencillo de vencimientos y valorar después un área de gestión de presupuestos, visitas e informes.
-- Estudiar una vía segura para aportar informes, con límites de acceso, tamaño, formato y conservación. El formulario inicial continuará sin adjuntos.
-- Valorar contenidos específicos para otros municipios según normativa, demanda y cobertura real. Evitar duplicar la portada con una página de ITE que responda a la misma búsqueda.
-- Medir consultas y rendimiento en Search Console tras la publicación. Revisar la arquitectura según los datos. Mantener separada la decisión sobre analítica web y cookies.
-- Incorporar casos reales solo si se cuenta con material adecuado y autorización para el uso previsto. Conservar la exclusión de las fotografías privadas de inspección para publicidad.
+Los padrones de los dos ejercicios están vinculados en [Padrones y ámbito provincial](#padrones-y-ámbito-provincial). El resto de referencias se agrupa por tema para facilitar revisiones futuras.
 
-## 6. Fuentes para las comprobaciones
+**Edificios, ámbito territorial e impuestos**
 
-- [Ayuntamiento de León · Ordenanza de ITE, artículos 14, 17 y 18](https://www.aytoleon.es/es/tu-ayuntamiento/corporaci%C3%B3n/secretaria/Ordenanzas%20Generales/20251201%20Ordenanza%20de%20la%20Inspecci%C3%B3n%20T%C3%A9cnica%20de%20Edificos.pdf)
+- [Ayuntamiento de León · Ordenanza de ITE, artículos 5, 6, 10, 12, 14, 15, 17 y 18](https://www.aytoleon.es/es/tu-ayuntamiento/corporaci%C3%B3n/secretaria/Ordenanzas%20Generales/20251201%20Ordenanza%20de%20la%20Inspecci%C3%B3n%20T%C3%A9cnica%20de%20Edificos.pdf)
 - [Ayuntamiento de León · Padrones y trámites de ITE](https://www.aytoleon.es/es/necesito/Paginas/ite.aspx)
+- [Ley de Urbanismo de Castilla y León · Artículo 110](https://www.boe.es/buscar/act.php?id=BOE-A-1999-12599#a110)
+- [Reglamento de Urbanismo de Castilla y León · Artículo 315 bis](https://www.boe.es/biblioteca_juridica/codigos/pdf/075_Codigo_de_Urbanismo_de_Castilla_y_Leon.pdf#page=262)
+- [Ley 9/2014 de Castilla y León · Anexo, áreas funcionales estables de León y Ponferrada](https://www.boe.es/buscar/act.php?id=BOE-A-2014-13305)
+- [Ley de Suelo y Rehabilitación Urbana · Artículo 29](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11723#a29)
+- [Agencia Tributaria · Tipos de IVA](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/manual-iva-2026/capitulo-04-sujetos-pasivos-repercusion-impositivo/tipo-impositivo.html)
+
+**Privacidad, seguridad y cookies**
+
 - [RGPD · Artículos 5, 6, 12 a 14 y 32](https://www.boe.es/doue/2016/119/L00001-00088.pdf)
 - [Ley Orgánica 3/2018 · Confidencialidad, información y bloqueo](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673)
 - [Ley 34/2002 · Artículo 22.2](https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758)
 - [AEPD · Guía sobre el uso de las cookies](https://www.aepd.es/guias/guia-cookies.pdf)
 - [AEPD · Seguridad de los tratamientos](https://www.aepd.es/derechos-y-deberes/medidas-de-cumplimiento/seguridad-de-los-tratamientos)
-- [Ley de Urbanismo de Castilla y León · Artículo 110](https://www.boe.es/buscar/act.php?id=BOE-A-1999-12599#a110)
-- [Reglamento de Urbanismo de Castilla y León · Artículo 315 bis](https://www.boe.es/biblioteca_juridica/codigos/pdf/075_Codigo_de_Urbanismo_de_Castilla_y_Leon.pdf#page=262)
-- [Ley de Suelo y Rehabilitación Urbana · Artículo 29](https://www.boe.es/buscar/act.php?id=BOE-A-2015-11723#a29)
-- [Agencia Tributaria · Tipos de IVA](https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/manual-iva-2026/capitulo-04-sujetos-pasivos-repercusion-impositivo/tipo-impositivo.html)
 
-**Nota para la revisión normativa.** El artículo 17 de la ordenanza de León recoge los efectos de la ITE como IEE y remite al artículo 29.2 del texto refundido estatal. El BOE indica que los apartados 2 a 6 están anulados. La web atribuye la previsión a la norma municipal. Conviene comprobar la aceptación del informe en cada procedimiento concreto.
+REVISAR · **Aplicación de la ITE como IEE.** El artículo 17 de la ordenanza municipal recoge los efectos de la ITE realizada conforme a su título II y remite al artículo 29.2 del texto refundido estatal. El texto consolidado del BOE identifica como anulados los apartados 2 a 6. Fundamentar la explicación local en la ordenanza, verificar el contenido del informe y comprobar los requisitos del trámite concreto. Evitar prometer una equivalencia universal.
+
+
+## Preguntas y respuestas del ZIP
+
+Las 48 preguntas aparecen en Guías. Para cada pregunta se indican las páginas adicionales y la posición en cada una. Las respuestas pendientes de validación técnica se revisan con el profesional antes de publicar.
+
+| Categoría del buscador | Preguntas |
+| --- | --- |
+| Obligaciones y plazos | 9 |
+| La inspección y el informe | 8 |
+| Preparación de la visita | 4 |
+| Precios y contratación | 10 |
+| Resultados y reparaciones | 11 |
+| Informe de Evaluación de Edificios | 6 |
+| **Total** | **48** |
+
+### Obligaciones y plazos en el buscador
+
+**1. ¿Cómo sé si mi edificio tiene que pasar la ITE?**  
+*También en Inicio (1)*
+
+En León capital, si tu edificio cumple 40 años este año, le toca pasar la primera ITE el año que viene. Después, cuando se cumplan diez años desde la última inspección, tendrás el año siguiente para volver a pasarla. Puedes comprobarlo en el padrón del Ayuntamiento
+
+**2. ¿Es obligatoria la ITE en todos los municipios de León?**  
+*Solo en Guías*
+
+La ley estatal no fija un número de habitantes que, por sí solo, obligue a pasar la ITE en toda España. En Castilla y León cuentan la población, la pertenencia a un área funcional estable, el planeamiento urbanístico y el uso del inmueble. Comprueba también la ordenanza y los posibles requerimientos de tu ayuntamiento
+
+**3. ¿Tengo que pasar la ITE aunque no haya recibido una carta del Ayuntamiento?**  
+*También en Obligatoriedad (1)*
+
+Sí, puede corresponderte aunque no hayas recibido una carta. En León capital, la publicación del padrón tiene efectos de notificación. Comprueba en él el año en que debes pasar la inspección
+
+**4. ¿Tengo que pasar la ITE si he reformado recientemente mi vivienda?**  
+*También en Obligatoriedad (5)*
+
+Una reforma parcial de tu vivienda no cambia por sí sola el calendario de la ITE del edificio. Si se ha realizado una rehabilitación integral del inmueble, revisamos contigo si la fecha de fin de obra cambia el plazo
+
+**5. ¿Quién se encarga de contratar la ITE?**  
+*Solo en Guías*
+
+La propiedad o la comunidad de vecinos pueden contratar la inspección. El administrador de fincas puede gestionarla en su nombre con la autorización correspondiente
+
+**6. ¿Qué hago si ya ha pasado el plazo?**  
+*Solo en Guías*
+
+Consulta el estado del expediente municipal y comprueba si hay algún requerimiento con una fecha límite. Podemos revisar contigo la notificación para organizar la inspección
+
+**7. ¿Las viviendas unifamiliares también tienen que pasar la ITE?**  
+*También en Obligatoriedad (2)*
+
+En León capital, las viviendas unifamiliares también están incluidas. Si tu vivienda está en otro municipio, hay que comprobar qué normativa se aplica en él
+
+**8. ¿Qué ocurre si desconozco el año de construcción de mi edificio?**  
+*También en Obligatoriedad (3)*
+
+Empieza por buscar el certificado final de obra. Si no lo tienes, podemos ayudarte a comprobar la fecha de terminación con otros documentos y revisar si una rehabilitación integral ha cambiado el plazo
+
+**9. ¿Qué ocurre si mi edificio no aparece en el padrón municipal?**  
+*También en Obligatoriedad (4)*
+
+Comprueba la dirección y los datos del inmueble y consúltalo con el Ayuntamiento. Que el edificio no aparezca en la lista no significa que esté exento
+
+### La inspección y el informe en el buscador
+
+**10. ¿Realizáis inspecciones fuera de León capital?**  
+*También en Inicio (7)*
+
+Sí. Trabajamos en León capital y en toda la provincia. Indícanos el municipio y el tipo de edificio para comprobar qué requisitos se aplican en tu caso
+
+**11. ¿Cuánto dura la inspección?**  
+*Solo en Guías*
+
+Depende del tamaño y la distribución del edificio y de los accesos que haya que coordinar. Al preparar el presupuesto te indicamos las visitas previstas y acordamos contigo las fechas
+
+**12. ¿Puede servir una ITE como IEE?**  
+*También en IEE (2)*
+
+En León capital, la ITE que cumple el título II de la ordenanza municipal tiene efectos de IEE porque también aborda la accesibilidad y la eficiencia energética. Si ya tienes una ITE, revisamos contigo si sirve para el trámite que te han pedido
+
+**13. ¿Quién presenta el informe en el Ayuntamiento?**  
+*También en Obligatoriedad (6)*
+
+La responsabilidad corresponde a la propiedad. Con tu autorización, preparamos la documentación y la presentamos en tu nombre. Te entregamos una copia digital del certificado y del informe y, tras la presentación, el justificante de registro
+
+**14. ¿Qué parte del edificio se revisa en León capital?**  
+*Solo en Guías*
+
+La inspección es visual. En León capital hay que revisar al menos el 50 % de la superficie construida total. Ese mínimo se aplica también por separado a la planta baja, a la planta bajo cubierta y a cada planta bajo rasante. Si no se puede alcanzar, el técnico debe justificarlo en el informe. Se mide la superficie inspeccionada, no la cantidad de viviendas
+
+**15. ¿Realizáis informes para todo tipo de edificios?**  
+*Solo en Guías*
+
+Realizamos informes para todo tipo de edificios en León capital y provincia, desde viviendas unifamiliares y bloques de viviendas hasta oficinas, edificios comerciales, naves industriales y edificios públicos. Para saber si la inspección es obligatoria, hay que comprobar dónde está el edificio, su uso y su antigüedad
+
+**16. ¿Cuánto se tarda en entregar el informe de la ITE?**  
+*Solo en Guías*
+
+Antes de organizar las visitas te indicamos el plazo estimado de entrega. Si tienes una fecha límite, avísanos al pedir presupuesto para comprobar si podemos ajustarnos a ella
+
+**17. ¿Qué documentación recibiremos después de la inspección?**  
+*Solo en Guías*
+
+Te entregamos una copia digital del certificado y del informe. Si nos autorizas a presentarlos en el Ayuntamiento, también te facilitamos el justificante de registro
+
+### Preparación de la visita en el buscador
+
+**18. ¿Es necesario entrar en todas las viviendas?**  
+*También en Inicio (3)*
+
+No es necesario entrar en todas las viviendas. El técnico determina qué zonas hay que revisar para valorar el estado del edificio. Antes de la visita acordamos los accesos con la comunidad
+
+**19. ¿Qué documentación necesito para solicitar un presupuesto de ITE?**  
+*También en Inicio (8)*
+
+Para empezar, indícanos la dirección, el municipio y cuántas plantas, viviendas y locales tiene el edificio. Si tienes una notificación del Ayuntamiento o un informe anterior, puede ser útil. Te ayudamos a reunir la información que te falte
+
+**20. ¿Qué pasa si un vecino no puede estar durante la visita?**  
+*También en Precio (3)*
+
+Avísanos con antelación para buscar otra forma de organizar el acceso. Si por causas ajenas al técnico hace falta una visita adicional, se aplica el importe indicado en el presupuesto
+
+**21. ¿Qué pasa si un vecino no quiere que se acceda a su vivienda?**  
+*Solo en Guías*
+
+Primero intentamos aclarar sus dudas y acordar una forma de hacer la visita. El técnico valora si puede realizar las comprobaciones necesarias desde otros espacios. Si falta revisar alguna zona, deja constancia de ello y explica a la comunidad cómo proceder
+
+### Precios y contratación en el buscador
+
+**22. ¿Cuánto cuesta pasar la ITE en León?**  
+*También en Inicio (2), Precio (1)*
+
+El precio depende principalmente del tamaño y del tipo de edificio. Por ejemplo, inspeccionar una vivienda unifamiliar de pequeñas dimensiones resulta más económico que inspeccionar un bloque de viviendas con varios portales y garajes
+
+**23. ¿Pedir presupuesto tiene algún coste?**  
+*También en Precio (2)*
+
+El presupuesto es gratuito y sin compromiso. Antes de decidir, podrás consultar los trabajos incluidos y el importe total
+
+**24. ¿Basta con la dirección para pedir presupuesto?**  
+*También en Precio (4)*
+
+Puedes escribirnos con los datos que tengas. Para calcular el importe también necesitamos conocer las características del edificio, como el número de plantas, viviendas y locales
+
+**25. ¿Cuántas visitas incluye el presupuesto?**  
+*También en Precio (5)*
+
+Depende del edificio. Antes de empezar te indicamos las visitas incluidas y cuánto costaría una visita adicional si fuera necesaria por causas ajenas al técnico
+
+**26. ¿Cuánto tiempo es válido el presupuesto?**  
+*También en Precio (6)*
+
+El presupuesto tiene una validez de seis meses desde su emisión
+
+**27. ¿El presupuesto incluye el IVA y las tasas?**  
+*También en Precio (7)*
+
+Sí. El presupuesto detalla los honorarios, el IVA del 21 % desglosado, las tasas municipales que correspondan a la ITE, las del registro energético y el importe total
+
+**28. ¿Cuándo se paga la inspección?**  
+*También en Precio (8)*
+
+La mitad tras la visita y la otra mitad al entregar el informe
+
+**29. Si la ITE resulta desfavorable, ¿qué gastos puedo tener?**  
+*También en Precio (9)*
+
+El presupuesto de la inspección cubre la visita, el informe y los trámites acordados. Las reparaciones y los servicios técnicos posteriores se valoran por separado según las deficiencias detectadas
+
+**30. ¿Podemos pedir un presupuesto para presentarlo en una junta de propietarios?**  
+*Solo en Guías*
+
+Sí. Te preparamos un presupuesto gratuito y sin compromiso para que la comunidad pueda consultar los trabajos incluidos, las visitas previstas y el importe total antes de decidir
+
+**31. ¿Puedo solicitar presupuesto para varios edificios?**  
+*Solo en Guías*
+
+Sí. Puedes enviarnos los datos de cada edificio en una misma consulta. Preparamos un presupuesto independiente para cada inmueble
+
+### Resultados y reparaciones en el buscador
+
+**32. ¿Qué ocurre si la ITE es desfavorable?**  
+*También en Inicio (4)*
+
+El técnico ha encontrado deficiencias que hay que corregir. En el informe verás dónde están, qué actuaciones recomienda y qué plazo tienes para llevarlas a cabo
+
+**33. ¿Qué tengo que hacer si mi ITE es desfavorable?**  
+*También en Inicio (5)*
+
+Comprueba si el informe indica alguna medida urgente. Después, revisa las reparaciones necesarias y los plazos. Cuando terminen los trabajos, habrá que acreditar que se han corregido las deficiencias
+
+**34. ¿Qué hago si la ITE es favorable?**  
+*Solo en Guías*
+
+Conserva el certificado, el informe y el justificante de presentación. Anota la fecha de la inspección para calcular cuándo corresponde la siguiente revisión
+
+**35. ¿Cuánto cuesta solucionar una ITE desfavorable?**  
+*También en ITE desfavorable (1)*
+
+El coste depende de las deficiencias detectadas, las reparaciones necesarias y los servicios técnicos que requiera la intervención. Podemos revisar tu informe y orientarte sobre los trabajos que necesitas
+
+**36. ¿Quién paga las reparaciones de una ITE desfavorable?**  
+*También en ITE desfavorable (2)*
+
+Si afectan a elementos comunes, como la fachada o la cubierta, los propietarios suelen asumir el coste según su cuota de participación o el reparto establecido. Si afectan a elementos privativos, el coste puede corresponder al propietario de la vivienda o local
+
+**37. ¿Qué pasa si no se realizan las reparaciones?**  
+*También en ITE desfavorable (3)*
+
+El Ayuntamiento puede requerir a los propietarios que realicen las reparaciones. Si se incumple la orden, puede ejecutar los trabajos por cuenta de los propietarios. También pueden aplicarse sanciones según el incumplimiento
+
+**38. ¿Se puede vender un piso con la ITE desfavorable?**  
+*También en ITE desfavorable (4)*
+
+Sí. Una ITE desfavorable no impide por sí sola la compraventa. Informa al comprador sobre las deficiencias, las reparaciones pendientes y las posibles derramas de la comunidad y entrégale la documentación correspondiente
+
+**39. ¿Podéis revisar una ITE realizada por otro técnico?**  
+*También en ITE desfavorable (6)*
+
+Sí. Revisamos informes de otros profesionales, te explicamos las deficiencias y valoramos los siguientes pasos
+
+**40. ¿Tengo que contratar las reparaciones con ITELE?**  
+*También en Precio (11), ITE desfavorable (7)*
+
+No. Puedes elegir libremente la empresa que realizará las reparaciones y contratar con nosotros únicamente los servicios técnicos que quieras
+
+**41. ¿Es necesario realizar un proyecto para las reparaciones?**  
+*También en ITE desfavorable (5)*
+
+Depende de la intervención. Antes de contratar las obras, consulta con el técnico qué documentación y permisos corresponden a los trabajos previstos
+
+**42. ¿Podéis encargaros de los trámites con el Ayuntamiento?**  
+*También en ITE desfavorable (8)*
+
+Sí. Podemos ayudarte a preparar la documentación y realizar las gestiones administrativas relacionadas con la subsanación de las deficiencias
+
+### Informe de Evaluación de Edificios en el buscador
+
+**43. ¿Qué diferencia hay entre una ITE y un IEE?**  
+*También en Inicio (6), IEE (1)*
+
+La ITE es una inspección periódica del edificio. El IEE recoge su estado de conservación, la accesibilidad y la eficiencia energética. En León capital, la ITE realizada conforme a la ordenanza municipal también evalúa esos tres aspectos y puede servir como IEE
+
+**44. ¿Cuánto cuesta un IEE?**  
+*También en IEE (3)*
+
+Valoramos la superficie, los usos, la distribución y los accesos. Te entregamos un presupuesto personalizado con el detalle de los trabajos y el importe total
+
+**45. ¿Cuánto se tarda en realizar un IEE?**  
+*También en IEE (4)*
+
+El plazo depende del edificio y de los accesos que haya que coordinar. Al preparar el presupuesto te indicaremos cuándo podemos visitar el inmueble y entregar el informe. Si tienes una fecha límite, dínoslo al contactar
+
+**46. ¿Incluye la certificación energética?**  
+*También en IEE (5), Precio (10)*
+
+Cuando corresponde, incluimos la certificación energética, su registro y las tasas correspondientes. Si ya tienes un certificado vigente de todo el edificio y podemos utilizarlo, descontamos el coste de elaborarlo
+
+**47. ¿Os encargáis de presentar el IEE?**  
+*También en IEE (6)*
+
+Sí. Preparamos la documentación y, con tu autorización, la presentamos ante la administración correspondiente
+
+**48. ¿Qué documentación necesito para solicitar un IEE?**  
+*También en IEE (7)*
+
+Si tienes una notificación, un certificado energético o un informe anterior, podemos revisarlos contigo. Te ayudamos a identificar qué documentación necesitas para tu trámite y dónde conseguirla
+
+## Títulos y descripciones del ZIP
+
+Metadatos del dominio propio. En GitHub Pages sin API se mencionan los tres canales que permiten contactar directamente.
+
+| Ruta | Título | Descripción |
+| --- | --- | --- |
+| `/` | ITE en León \| Inspección Técnica de Edificios · ITELE | Realizamos la ITE en León capital y provincia. Visitamos el edificio, te explicamos el informe y lo presentamos en el Ayuntamiento. Solicita presupuesto. |
+| `/iee-leon/` | IEE en León \| Informe de Evaluación de Edificios · ITELE | Solicita un IEE en León. Evaluamos la conservación, la accesibilidad y la eficiencia energética del edificio y nos encargamos de presentar el informe. |
+| `/precio-ite-leon/` | Precio de la ITE en León \| Presupuesto personalizado · ITELE | Consulta qué influye en el precio de una ITE en León, qué visitas y trámites incluye el presupuesto, cómo se paga y qué datos necesitas para solicitarlo. |
+| `/guias/` | Guías y preguntas frecuentes sobre la ITE en León \| ITELE | Busca tu duda sobre plazos, precios, visitas, documentación y resultados de la ITE o el IEE en León. |
+| `/ite-leon-obligatoria/` | ¿Cuándo es obligatoria la ITE en León? \| Plazos y normativa | Comprueba cuándo corresponde la primera ITE en León capital, cada cuánto se repite y dónde consultar el padrón municipal. |
+| `/ite-desfavorable/` | ITE desfavorable en León \| Qué hacer y cómo solucionarlo | ¿Has recibido una ITE desfavorable en León? Descubre qué pasos debes seguir, qué plazos tienes y cómo acreditar las reparaciones ante el Ayuntamiento. |
+| `/contacto/` | Contacto y presupuesto de ITE e IEE en León \| ITELE | Solicita información o presupuesto para tu ITE o IEE en León capital y provincia. Contacta con nosotros por teléfono, WhatsApp, correo electrónico o formulario. |
+| `/aviso-legal/` | Aviso legal \| ITELE | Identificación del titular y condiciones de uso de ITELE. |
+| `/privacidad/` | Política de privacidad \| ITELE | Conoce cómo trata ITELE tus datos personales, con quién los comparte y cómo ejercer tus derechos. |
+| `/cookies/` | Política de cookies \| ITELE | Información sobre el uso de cookies en ITELE y los enlaces a servicios externos. |
+| `/404.html` | Página no encontrada \| ITELE | La página solicitada no existe. |
+
+[Volver al índice](#índice)

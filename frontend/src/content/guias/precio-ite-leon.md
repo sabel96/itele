@@ -27,13 +27,13 @@ Revisamos dónde se encuentra el edificio y cómo acceder a las zonas que hay qu
 
 - El desplazamiento y las visitas previstas para tu edificio
 - La inspección, el certificado y la elaboración del informe
-- La explicación del resultado y la presentación de la documentación en el Ayuntamiento
-- La certificación energética del edificio, su registro y las tasas correspondientes
+- La explicación del resultado y la presentación de la documentación en el Ayuntamiento con tu autorización
+- La certificación energética del edificio cuando proceda, su registro y las tasas correspondientes
 - Las tasas municipales del trámite de la ITE, cuando procedan
 
 Si ya tienes un certificado energético vigente, revisamos si cubre todo el edificio y sirve para el trámite. Si podemos utilizarlo, descontamos el coste de elaborarlo
 
-El presupuesto tiene una **validez de seis meses**. Verás los honorarios, el IVA del 21 % desglosado y el importe total antes de decidir
+El presupuesto tiene una **validez de seis meses** desde su emisión. Verás los honorarios, el IVA del 21 % desglosado y el importe total antes de decidir
 
 ## ¿Cuándo puede haber gastos adicionales?
 

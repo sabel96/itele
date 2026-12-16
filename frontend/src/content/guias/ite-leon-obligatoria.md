@@ -20,54 +20,32 @@ Si la última inspección se realizó en 2016, los diez años se cumplen en 2026
 
 ## ¿Cómo saber si mi edificio tiene que pasar la ITE?
 
-1. Comprueba la fecha de terminación del edificio
+1. Busca la fecha de terminación en el certificado final de obra. Si te falta, consulta, por este orden, el acta de recepción, la fecha de notificación de la licencia de primera ocupación y los demás datos que admita el Ayuntamiento
 2. Si ha habido una rehabilitación integral, localiza la documentación de fin de obra porque puede cambiar la fecha de referencia
 3. Pregunta al administrador o a la propiedad si se conserva un certificado de una inspección anterior
-
-## ¿Dónde consultar el padrón municipal?
-
-Consulta los padrones que encontrarás en el apartado de [normativa y fuentes oficiales](#normativa). Fíjate en el año que indica el documento para realizar la inspección. Por ejemplo, el padrón de 2026 corresponde a las inspecciones de 2027
-
-La publicación del padrón tiene efectos de notificación. Si no encuentras tu dirección o los datos no coinciden, consulta al Ayuntamiento antes de descartar la obligación, aunque no hayas recibido una carta
+4. Comprueba el año que figura en el [padrón municipal](#padrones)
 
 ## ¿Quién debe contratar la inspección?
 
-La obligación corresponde a los propietarios. En propiedad horizontal, la comunidad puede encargar la inspección del edificio completo y coordinar las visitas a través de su presidente o administrador
+La obligación corresponde a los propietarios. La comunidad puede contratar la inspección del edificio completo. Con la autorización correspondiente, el administrador puede gestionarla en su nombre
 
 ## ¿Qué se revisa durante la inspección del edificio?
 
-El técnico revisa el estado de la estructura, las fachadas, las cubiertas y las instalaciones. También evalúa la accesibilidad y la eficiencia energética del edificio
+La inspección es visual. El técnico revisa el estado de la estructura, las fachadas, las cubiertas y las instalaciones. También evalúa la accesibilidad y la eficiencia energética del edificio
 
 ### Acceso a las viviendas
 
-Antes de la visita acordamos con la propiedad o el administrador qué espacios necesitamos ver. Si hay que entrar en alguna vivienda o local, coordinamos el acceso con quienes lo utilizan
+No es necesario entrar en todas las viviendas. El técnico determina qué espacios necesita revisar. Si hay que entrar en alguna vivienda o local, coordinamos el acceso con la propiedad, el administrador y quienes lo utilizan
 
 En León capital se debe revisar al menos el 50 % de la superficie construida. Ese mínimo se comprueba también por separado en la planta baja, la planta bajo cubierta y cada planta bajo rasante. El técnico debe justificar en el informe si no puede alcanzar esos porcentajes
 
 ## ¿Qué documentación hay que presentar?
 
-En León capital hay que presentar por vía electrónica la solicitud, el certificado y el informe dentro del mes siguiente a su emisión. Preparamos los archivos técnicos y, si nos autorizas, presentamos la documentación en tu nombre
+Si tienes una inspección anterior, una notificación del Ayuntamiento o documentación de una rehabilitación, podemos revisarla contigo. Te ayudamos a localizar lo que falte
 
-## ¿Qué ocurre después de la inspección?
+- **La propiedad o la comunidad** facilita los datos del inmueble y de su representante. Cuando corresponda, hay que acreditar la representación
+- **Nosotros** preparamos el certificado, el informe, la solicitud, los formularios, los archivos técnicos y las declaraciones que correspondan
 
-### Si el resultado es favorable
+En León capital, el certificado y el informe deben presentarse por vía electrónica en el Ayuntamiento en el plazo de un mes desde su emisión
 
-El Ayuntamiento inscribe la ITE en el registro municipal. Conserva el certificado, el informe y el justificante de presentación para la próxima revisión
-
-### Si el resultado es desfavorable
-
-Comprueba si hay medidas urgentes y revisa los plazos del informe. Tendrás que corregir las deficiencias y acreditar las reparaciones. Encontrarás los pasos en la guía de ITE desfavorable que enlazamos al final de esta página
-
-## ¿Qué ocurre si no se realiza la ITE?
-
-El Ayuntamiento puede requerir el cumplimiento de la obligación. Si el plazo ya ha pasado, comprueba los avisos recibidos, las fechas y el estado del expediente municipal. Si existe un requerimiento, indícanos qué solicita y cuándo vence
-
-## ¿Qué normativa se aplica en otros municipios de León?
-
-No existe una cifra de población que determine por sí sola la obligación de pasar la ITE en toda España. En la provincia de León hay que comprobar la población, la pertenencia a un área funcional estable, el planeamiento urbanístico y el uso del inmueble. El artículo 315 bis del Reglamento de Urbanismo de Castilla y León distingue estos casos
-
-- **Desde 20.000 habitantes** se incluyen todos los edificios
-- **De 5.000 a 19.999 habitantes** se incluyen todos los edificios si el municipio pertenece a un área funcional estable. En los demás se incluyen los que albergan uso residencial no unifamiliar, como los bloques de viviendas
-- **De 2.000 a 4.999 habitantes** se incluyen los edificios con uso residencial no unifamiliar si el municipio tiene Plan General de Ordenación Urbana o pertenece a un área funcional estable
-
-Comprueba también las ordenanzas locales y los requerimientos del ayuntamiento de tu municipio. Si tienes dudas, indícanos dónde está el inmueble y qué tipo de edificio es
+Te entregamos una copia digital de la documentación. Si nos autorizas, la presentamos en tu nombre y te facilitamos el justificante de registro

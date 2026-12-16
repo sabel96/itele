@@ -4,7 +4,15 @@ export const links = [
   ['/precio-ite-leon/', 'Precio'],
   ['/guias/', 'Guías'],
 ];
-export const guides = [
+export type GuideCard = [path: string, title: string, text: string];
+
+export const portada: GuideCard = [
+  '/',
+  'Inspección Técnica de Edificios en León',
+  'Conoce qué revisamos en la visita, cómo preparamos el informe y qué documentación te entregamos',
+];
+
+export const guides: GuideCard[] = [
   [
     '/ite-leon-obligatoria/',
     '¿Cuándo es obligatorio pasar la ITE?',

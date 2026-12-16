@@ -1,9 +1,12 @@
 /* ITELE · Hoja de estilos global. Cargar después de Bootstrap.
-   SVG de fondo: variable --architecture-image, definida en el proyecto. */
+   Astro resuelve las rutas de los tres fondos para el destino elegido. */
 
 /* 01 · Variables y base */
 
 :root {
+  --architecture-image: url("./fondos/edificios-referencia-tenue-escritorio.svg");
+  --architecture-size: min(1600px, 100%, 145svh) auto;
+  --architecture-opacity: 0.05;
   --grafito: #222631;
   --altura-navbar: 88px;
   --fondo: #f6f6f6;
@@ -30,13 +33,6 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--altura-navbar);
-}
-
-:root {
-  --architecture-image: url("./edificios-referencia-tenue-escritorio.svg");
-  --architecture-size: min(1600px, 100%, 180vh) auto;
-  --architecture-size: min(1600px, 100%, 180svh) auto;
-  --architecture-opacity: 0.05;
 }
 
 body {
@@ -67,7 +63,7 @@ body::before {
 /* Tablet */
 @media (max-width: 1023px) {
   :root {
-    --architecture-image: url("./edificios-referencia-tenue-tablet.svg");
+    --architecture-image: url("./fondos/edificios-referencia-tenue-tablet.svg");
     --architecture-size: min(820px, 100%, 145svh) auto;
     --architecture-opacity: 0.05;
   }
@@ -76,16 +72,16 @@ body::before {
 /* Móvil */
 @media (max-width: 599px) {
   :root {
-    --architecture-image: url("./edificios-referencia-tenue-movil.svg");
+    --architecture-image: url("./fondos/edificios-referencia-tenue-movil.svg");
     --architecture-size: min(480px, 100%, 100svh) auto;
     --architecture-opacity: 0.05;
   }
 }
 
-/* Pantallas horizontales de poca altura */
+/* En horizontal y con poca altura se usa la ilustración más apaisada. */
 @media (orientation: landscape) and (max-height: 600px) {
   :root {
-    --architecture-image: url("./edificios-referencia-tenue-escritorio.svg");
+    --architecture-image: url("./fondos/edificios-referencia-tenue-escritorio.svg");
     --architecture-size: min(1600px, 100%, 145svh) auto;
     --architecture-opacity: 0.05;
   }
@@ -1211,11 +1207,6 @@ footer a:focus-visible {
 @media (max-width: 767.98px) {
   #ite .row.g-4 {
     grid-template-columns: 1fr;
-  }
-
-  body::before {
-    background-size: auto 55svh;
-    background-position: center bottom;
   }
 
   .professional-values {

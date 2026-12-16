@@ -1,0 +1,179 @@
+---
+import { url } from '../utils/paths';
+import { columnas, supuestos, areas } from '../data/provincia.json';
+---
+
+<div class="reading">
+  <h2>¿Qué ocurre después de la inspección?</h2>
+  <h3>Si el resultado es favorable</h3>
+  <p>
+    El Ayuntamiento inscribe la ITE en el registro municipal. Conserva el certificado, el informe y el
+    justificante de registro. Anota la fecha de la inspección. En León capital, una vez que se cumplan diez
+    años, tendrás todo el año siguiente para volver a pasarla
+  </p>
+  <h3>Si el resultado es desfavorable</h3>
+  <p>
+    Comprueba primero si hay medidas urgentes. Organiza las reparaciones según los plazos del informe y
+    acredita los trabajos ante el Ayuntamiento.
+    <a href={url('/ite-desfavorable/')}>Consulta qué hacer después de una ITE desfavorable</a>
+  </p>
+  <h2>¿Qué ocurre si no se realiza la ITE?</h2>
+  <p>
+    El Ayuntamiento puede requerir el cumplimiento de la obligación. Si el plazo ya ha pasado, revisa los
+    avisos recibidos y consulta el estado de tu expediente con el Ayuntamiento. Si existe un requerimiento,
+    indícanos qué solicita y cuándo vence
+  </p>
+</div>
+
+<section class="bloque-guia provincia" aria-labelledby="municipios">
+  <h2 id="municipios">¿Qué normativa se aplica en otros municipios de León?</h2>
+  <div class="reading">
+    <p>
+      El número de habitantes por sí solo no determina la obligación de pasar la ITE en toda España. En la
+      provincia de León también influyen el uso del inmueble, el planeamiento urbanístico y la pertenencia a
+      un área funcional estable
+    </p>
+    <p>
+      El artículo 315 bis del Reglamento de Urbanismo de Castilla y León distingue los siguientes casos.
+      Comprueba también las ordenanzas, los plazos y los requerimientos del ayuntamiento de tu municipio
+    </p>
+  </div>
+  <table>
+    <caption class="visually-hidden"
+      >Ámbito de la ITE según la población, la ubicación y el uso del edificio</caption
+    >
+    <thead>
+      <tr>{columnas.map((columna) => <th scope="col">{columna}</th>)}</tr>
+    </thead>
+    <tbody>
+      {
+        supuestos.map(([poblacion, condicion, edificios]) => (
+          <tr>
+            <th scope="row">{poblacion}</th>
+            <td>
+              <span aria-hidden="true">Condición</span>
+              {condicion}
+            </td>
+            <td>
+              <span aria-hidden="true">Edificios incluidos</span>
+              {edificios}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  <p class="reading">
+    Un bloque de viviendas es un ejemplo de edificio residencial de tipología no unifamiliar
+  </p>
+  <h3>Municipios de las áreas funcionales estables</h3>
+  <p class="reading">
+    Busca tu municipio en los dos listados y comprueba en la tabla qué regla le corresponde
+  </p>
+  {
+    areas.map(({ nombre, municipios }) => (
+      <details>
+        <summary>{nombre}</summary>
+        <ul>
+          {municipios.map((municipio) => (
+            <li>{municipio}</li>
+          ))}
+        </ul>
+      </details>
+    ))
+  }
+</section>
+
+<style>
+  .provincia table {
+    margin: 1.5rem 0 2.25rem;
+    width: 100%;
+    font-size: var(--texto-lectura);
+    line-height: 1.5;
+  }
+  th,
+  td {
+    padding: 1rem;
+    border-bottom: 1px solid #bec5cf;
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th {
+    background: var(--grafito);
+    color: var(--blanco);
+  }
+  tbody,
+  details {
+    background: #ffffffa6;
+  }
+  td span {
+    display: none;
+  }
+  details {
+    margin-top: 0.75rem;
+    border: 1px solid var(--borde);
+    border-radius: 0.75rem;
+  }
+  summary {
+    cursor: pointer;
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+    color: var(--acento-texto);
+    font-size: var(--texto-lectura);
+  }
+  ul {
+    padding: 0 1.25rem 1.1rem 2.6rem;
+    margin: 0;
+    columns: 3 16rem;
+    column-gap: 2rem;
+    font-size: var(--texto-lectura);
+    line-height: 1.5;
+  }
+  li {
+    break-inside: avoid;
+    margin-bottom: 0.45rem;
+  }
+  @media (max-width: 767.98px) {
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    tbody,
+    tr,
+    th,
+    td {
+      display: block;
+    }
+    tbody {
+      background: transparent;
+    }
+    tr {
+      background: #ffffffa6;
+      border: 1px solid var(--borde);
+      border-radius: 0.75rem;
+      margin-bottom: 0.85rem;
+      overflow: hidden;
+    }
+    th,
+    td {
+      padding: 0.75rem 1rem;
+      border: 0;
+    }
+    th {
+      background: var(--grafito);
+      color: var(--blanco);
+    }
+    td + td {
+      padding-top: 0;
+    }
+    td span {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--acento-texto);
+    }
+  }
+</style>

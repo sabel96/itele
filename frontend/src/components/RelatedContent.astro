@@ -1,16 +1,17 @@
 ---
-import { guides } from '../data/navigation';
-import { url } from '../utils/paths';
+import { guides, portada } from '../data/navigation';
+import GuideCards from './GuideCards.astro';
+
+interface Props {
+  current: string;
+}
 const { current } = Astro.props;
+// En IEE se enlazan las guías de obligatoriedad y resultado, sin mezclar precios de dos servicios.
+const excluir = current === 'iee-leon' ? '/precio-ite-leon/' : '/' + current + '/';
+const cards = [portada, ...guides.filter(([path]) => path !== excluir)];
 ---
 
-<nav class="container py-4 related" aria-label="También te puede interesar">
-  <h2 class="h4">También te puede interesar</h2>
-  <div class="d-flex flex-wrap gap-3">
-    {
-      [['/', 'Inspección Técnica de Edificios en León'], ...guides]
-        .filter(([path]) => path !== '/' + current + '/')
-        .map(([path, title]) => <a href={url(path)}>{title}</a>)
-    }
-  </div>
+<nav class="container py-4 related" aria-labelledby="relacionados">
+  <h2 class="h4" id="relacionados">También te puede interesar</h2>
+  <GuideCards {cards} />
 </nav>

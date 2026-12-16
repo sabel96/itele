@@ -40,6 +40,8 @@ github = sys.argv[1] == "github"
 company = json.loads(read("src/data/itele.json"))
 pictures = json.loads(read("src/data/deficiencias.json"))
 questions = json.loads(read("src/data/faq.json"))
+selections = json.loads(read("src/data/faq-por-pagina.json"))
+province = json.loads(read("src/data/provincia.json"))
 site = "https://sabel96.github.io" if github else (os.getenv("SITE_URL") or company["dominio"]).rstrip("/")
 base = "/itele/" if github else "/"
 pages = {path: Page(path) for path in root.rglob("*.html")}
@@ -65,7 +67,12 @@ for path, page in pages.items():
         image = "img/deficiencias/" + pictures[0]["imagen"]
     assert meta["og:image"] == site + base + image and (root / image).is_file(), path
     assert ("noindex" in meta["robots"]) == (github or relative not in public), path
-    assert base + "img/edificios-referencia-tenue.svg" in page.text, path
+    css = " ".join(read(root / a["href"][len(base):]) for a in page.elements("link")
+                   if a.get("rel") == "stylesheet" and a["href"].startswith(base))
+    for variant in ["escritorio", "tablet", "movil"]:
+        files = list((root / "_astro").glob("edificios-referencia-tenue-" + variant + ".*.svg"))
+        assert len(files) == 1 and base + files[0].relative_to(root).as_posix() in css, (path, variant)
+    assert "--architecture-image" not in page.elements("body")[0].get("style", ""), path
     assert all(a.get("alt", "").strip() for a in page.elements("img")), path
     assert page.schemas and all(schema.get("@type") for schema in page.schemas), path
     assert all(marker not in page.text for marker in ("REVISAR", "Paso 01", "{{marca}}", "→")), path
@@ -104,18 +111,56 @@ else:
     urls = {e.text for e in ET.parse(root / "sitemap-0.xml").iterfind(".//{*}loc")}
     assert urls == {site + "/" + path for path in public}, urls
 
-form = pages[root / "contacto/index.html"].elements("form")
-endpoint = os.getenv("PUBLIC_CONTACT_ENDPOINT", "" if github else "/api/contact")
-assert [f.get("action") for f in form] == ([endpoint] if endpoint else []), form
+contact = pages[root / "contacto/index.html"]
+forms = contact.elements("form")
+assert len(forms) == 1 and forms[0]["id"] == "formularioContacto", forms
+form = forms[0]
+endpoint = os.getenv("PUBLIC_CONTACT_ENDPOINT")
+if endpoint is not None:
+    assert form.get("action", "") == endpoint, form
+if form.get("data-prueba") == "local":
+    assert not form.get("action") and form.get("method") == "dialog", form
+    assert "avisoPrueba" in contact.ids and "Formulario de prueba" in contact.text
+else:
+    assert form.get("method") == "post" and form.get("action"), form
+    if github:
+        assert form["action"].startswith("https://"), form
+    assert "avisoPrueba" not in contact.ids
+assert [e["value"] for e in contact.elements("input") if e.get("name") == "servicio"] == [
+    "ite", "iee", "orientacion"]
+assert {"nombre", "municipio", "email", "telefono", "direccion", "mensaje", "consent",
+        "estadoFormulario", "recibido", "pista"} <= set(contact.ids)
 assert len({q["id"] for q in questions}) == len(questions)
 variants = {"": "inicio", "iee-leon/": "iee", "guias/": "guias"}
 for route in public[:-1]:
     variant = variants.get(route, route.rstrip("/"))
     page = pages[root / route / "index.html"]
-    expected_ids = {q["id"] for q in questions if variant == "guias" or variant in q["pages"]}
-    actual_ids = {a["id"] for a in page.elements("div") if a.get("class") == "accordion-item"}
-    assert actual_ids == expected_ids, (route, actual_ids ^ expected_ids)
+    actual_ids = [a["id"] for a in page.elements("div") if a.get("class") == "accordion-item"]
     if variant == "guias":
+        assert set(actual_ids) == {q["id"] for q in questions}
         faq = next(s for s in page.schemas if s["@type"] == "FAQPage")
         assert len(faq["mainEntity"]) == len(questions)
+    else:
+        assert actual_ids == selections[variant], (route, actual_ids)
+    if variant not in ("inicio", "guias"):
+        destinations = ["", "ite-leon-obligatoria/", "precio-ite-leon/", "ite-desfavorable/"]
+        destinations.remove("precio-ite-leon/" if variant == "iee" else route)
+        links = [a["href"] for a in page.elements("a") if "guide-card" in a.get("class", "").split()]
+        assert links == [base + dest for dest in destinations], (route, links)
+
+obligation = pages[root / "ite-leon-obligatoria/index.html"]
+links = [a["href"] for a in obligation.elements("a")]
+for service in ("ite", "orientacion"):
+    assert base + "contacto/?servicio=" + service in links, service
+for year in company["fuentesITE"]["padrones"]:
+    assert year["url"] in links and str(year["inspeccion"]) in obligation.text, year
+assert len(obligation.elements("details")) == 2
+assert len(obligation.elements("tr")) == 1 + len(province["supuestos"])
+for area in province["areas"]:
+    assert all(town in obligation.text for town in area["municipios"])
+negative = pages[root / "ite-desfavorable/index.html"]
+assert "Te ayudamos a resolver una ITE desfavorable" in negative.text
+for picture in pictures:
+    assert any(img["src"] == base + "img/deficiencias/" + picture["imagen"]
+               and img["alt"] == picture["alt"] for img in negative.elements("img"))
 print(f"{sys.argv[1]} · {len(pages)} páginas y {len(questions)} preguntas verificadas")

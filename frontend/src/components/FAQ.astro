@@ -1,9 +1,12 @@
 ---
 import { marca } from '../data/business';
 import originales from '../data/faq.json';
+import porPagina from '../data/faq-por-pagina.json';
 import StructuredData from './StructuredData.astro';
 import { url } from '../utils/paths';
-import type { string } from 'astro:schema';
+interface Props {
+  variant: string;
+}
 const { variant } = Astro.props;
 const all = variant === 'guias';
 const questions = originales.map((q) => ({
@@ -11,11 +14,25 @@ const questions = originales.map((q) => ({
   question: q.question.replaceAll('{{marca}}', marca),
   answer: q.answer.replaceAll('{{marca}}', marca),
 }));
-const items = questions.filter((q) => all || q.pages.includes(variant));
-const currentPath = variant === 'iee' ? '/iee-leon/' : '/' + variant + '/';
+const byId = new Map(questions.map((q) => [q.id, q]));
+if (byId.size !== questions.length) throw new Error('Hay identificadores duplicados en faq.json');
+function selectQuestions(page: string) {
+  const selections: Record<string, string[]> = porPagina;
+  const ids = selections[page];
+  if (!Array.isArray(ids) || !ids.length || ids.length !== new Set(ids).size) {
+    throw new Error('Revisa la selección de preguntas en faq-por-pagina.json para ' + page);
+  }
+  return ids.map((id) => {
+    const item = byId.get(id);
+    if (!item) throw new Error('Falta la pregunta ' + id + ' en faq.json');
+    return item;
+  });
+}
+const items = variant === 'guias' ? questions : selectQuestions(variant);
+const currentPath = variant === 'inicio' ? '/' : variant === 'iee' ? '/iee-leon/' : '/' + variant + '/';
 function searchTags(q: (typeof questions)[number]) {
   const subject = q.group === 'Informe de Evaluación de Edificios' ? 'iee' : 'ite';
-  return [q.tags, subject, q.pages.includes('ite-desfavorable') ? 'desfavorable' : ''].join(' ');
+  return [q.tags, subject, porPagina['ite-desfavorable'].includes(q.id) ? 'desfavorable' : ''].join(' ');
 }
 const orden = [
   'Obligaciones y plazos',
@@ -31,14 +48,9 @@ const groupTitles: Record<string, string> = {
   'ite-desfavorable': 'Preguntas frecuentes sobre la ITE desfavorable',
   'ite-leon-obligatoria': 'Preguntas frecuentes sobre los plazos y obligaciones de la ITE',
 };
-
 const groups = all
-  ? [...new Set(items.map((q) => q.group))].sort(
-      (a, b) => orden.indexOf(a) - orden.indexOf(b)
-    )
-  : [
-      groupTitles[variant] ?? 'Preguntas frecuentes sobre la ITE en León',
-    ];
+  ? [...new Set(items.map((q) => q.group))].sort((a, b) => orden.indexOf(a) - orden.indexOf(b))
+  : [groupTitles[variant] ?? 'Preguntas frecuentes sobre la ITE en León'];
 ---
 
 <section class="section" id="preguntas">

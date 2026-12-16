@@ -3,6 +3,7 @@ import { titular } from '../data/business';
 import { url } from '@/utils/paths';
 import Canales from './Canales.astro';
 const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT;
+const prueba = !endpoint;
 const opciones = [
   ['ite', 'ITE', 'Inspección Técnica de Edificios'],
   ['iee', 'IEE', 'Informe de Evaluación de Edificios'],
@@ -10,10 +11,10 @@ const opciones = [
 ];
 const campos = [
   ['nombre', 'Nombre', 'text', 'name', '¿Cómo te llamas?', 120],
-  ['municipio', 'Municipio', 'text', 'address-level2', '¿En qué municipio se encuentra el edificio?', 120],
+  ['municipio', 'Municipio', 'text', 'address-level2', 'Municipio del edificio', 120],
   ['direccion', 'Dirección del edificio', 'text', 'address-line1', 'Calle, número y portal', 180],
   ['telefono', 'Teléfono', 'tel', 'tel', 'Tu número de teléfono', 30],
-  ['email', 'Correo electrónico', 'email', 'email', 'Tu dirección de correo electrónico', 254],
+  ['email', 'Correo electrónico', 'email', 'email', 'Tu correo electrónico', 254],
 ] as const;
 ---
 
@@ -32,143 +33,146 @@ const campos = [
         <p class="contact-alternatives-label">¿Prefieres hablar directamente con nosotros?</p>
         <div class="contact-links"><Canales /></div>
       </div>
-      {
-        endpoint ? (
-          <div class="service-card contact-card-final">
-            <form
-              id="formularioContacto"
-              method="post"
-              action={endpoint}
-              aria-describedby="camposObligatorios"
-            >
-              <fieldset class="contact-fieldset">
-                <legend>¿En qué podemos ayudarte?</legend>
-                <div class="service-options">
-                  {opciones.map(([value, name, text]) => (
-                    <label class="service-option">
-                      <input
-                        type="radio"
-                        name="servicio"
-                        value={value}
-                        required
-                        aria-describedby="error-servicio"
-                      />
-                      <span>
-                        <strong>{name}</strong>
-                        <span>{text}</span>
-                      </span>
-                    </label>
-                  ))}
-                </div>
-                <p id="error-servicio" class="field-error" hidden />
-                <p id="camposObligatorios" class="contact-help mt-3">
-                  Selecciona una opción y completa los campos marcados con *. Para poder responderte
-                  necesitamos un teléfono o un correo electrónico
-                </p>
-              </fieldset>
-              <div class="contact-fields mt-3">
-                {campos.map(([name, label, type, auto, placeholder, max]) => {
-                  const required = ['nombre', 'municipio'].includes(name);
-                  const medio = ['telefono', 'email'].includes(name);
-                  return (
-                    <div>
-                      <label for={name} class="form-label">
-                        {label}
-                        {required ? ' *' : name === 'direccion' ? ' (opcional)' : ''}
-                      </label>
-                      <input
-                        class="form-control"
-                        {type}
-                        id={name}
-                        {name}
-                        maxlength={max}
-                        {placeholder}
-                        autocomplete={auto}
-                        required={required}
-                        aria-describedby={
-                          medio ? 'camposObligatorios error-medio error-' + name : 'error-' + name
-                        }
-                      />
-                      <p class="field-error" id={'error-' + name} hidden />
-                      {name === 'email' && <p id="error-medio" class="field-error" hidden />}
-                    </div>
-                  );
-                })}
-                <div>
-                  <label class="form-label" for="mensaje">
-                    Cuéntanos tu caso <span class="optional-label">(opcional)</span>
-                  </label>
-                  <p id="pista" class="contact-help mb-2">
-                    Cuéntanos qué necesitas o qué dudas tienes sobre tu edificio
-                  </p>
-                  <textarea
-                    class="form-control"
-                    id="mensaje"
-                    name="mensaje"
-                    maxlength="3000"
-                    rows="5"
-                    aria-describedby="pista error-mensaje"
-                  />
-                  <p id="error-mensaje" class="field-error" hidden />
-                </div>
-                <div hidden aria-hidden="true">
-                  <label for="website">Deja este campo vacío</label>
-                  <input
-                    type="text"
-                    name="website"
-                    id="website"
-                    tabindex="-1"
-                    maxlength="200"
-                    autocomplete="off"
-                  />
-                </div>
-                <div>
-                  <div class="form-check">
+      <div class="service-card contact-card-final">
+        <form
+          id="formularioContacto"
+          method={prueba ? 'dialog' : 'post'}
+          action={endpoint || undefined}
+          data-prueba={prueba ? 'local' : undefined}
+          aria-describedby={prueba ? 'avisoPrueba camposObligatorios' : 'camposObligatorios'}
+        >
+          {
+            prueba && (
+              <p class="aviso-prueba" id="avisoPrueba">
+                <strong>Formulario de prueba.</strong> Los datos no se envían. Para contactar, usa los
+                enlaces anteriores
+              </p>
+            )
+          }
+          <fieldset class="contact-fieldset">
+            <legend>¿En qué podemos ayudarte?</legend>
+            <div class="service-options">
+              {
+                opciones.map(([value, name, text]) => (
+                  <label class="service-option">
                     <input
-                      class="form-check-input"
-                      id="consent"
-                      name="consent"
-                      type="checkbox"
+                      type="radio"
+                      name="servicio"
+                      value={value}
                       required
-                      aria-describedby="nota-privacidad error-consent"
+                      aria-describedby="error-servicio"
                     />
-                    <label class="form-check-label" for="consent">
-                      Autorizo el tratamiento de mis datos para atender mi consulta *
+                    <span>
+                      <strong>{name}</strong>
+                      <span>{text}</span>
+                    </span>
+                  </label>
+                ))
+              }
+            </div>
+            <p id="error-servicio" class="field-error" hidden></p>
+            <p id="camposObligatorios" class="contact-help mt-3">
+              Selecciona una opción y completa los campos marcados con *. Para poder responderte necesitamos
+              un teléfono o un correo electrónico
+            </p>
+          </fieldset>
+          <div class="contact-fields mt-3">
+            {
+              campos.map(([name, label, type, auto, placeholder, max]) => {
+                const required = ['nombre', 'municipio'].includes(name);
+                const medio = ['telefono', 'email'].includes(name);
+                return (
+                  <div>
+                    <label for={name} class="form-label">
+                      {label}
+                      {required ? ' *' : name === 'direccion' ? ' (opcional)' : ''}
                     </label>
+                    <input
+                      class="form-control"
+                      {type}
+                      id={name}
+                      {name}
+                      maxlength={max}
+                      {placeholder}
+                      autocomplete={auto}
+                      required={required}
+                      aria-describedby={
+                        medio ? 'camposObligatorios error-medio error-' + name : 'error-' + name
+                      }
+                    />
+                    <p class="field-error" id={'error-' + name} hidden />
+                    {name === 'email' && <p id="error-medio" class="field-error" hidden />}
                   </div>
-                  <p id="nota-privacidad" class="nota-privacidad">
-                    Responsable: {titular.nombre} · Consulta tus derechos en la{' '}
-                    <a href={url('/privacidad/')} target="_blank" rel="noopener noreferrer">
-                      política de privacidad<span class="visually-hidden"> (se abre en otra pestaña)</span>
-                    </a>
-                  </p>
-                  <p id="error-consent" class="field-error" hidden />
-                </div>
+                );
+              })
+            }
+            <div>
+              <label class="form-label" for="mensaje">
+                Cuéntanos tu caso <span class="optional-label">(opcional)</span>
+              </label>
+              <p id="pista" class="contact-help mb-2">
+                Cuéntanos qué necesitas o qué dudas tienes sobre tu edificio
+              </p>
+              <textarea
+                class="form-control"
+                id="mensaje"
+                name="mensaje"
+                maxlength="3000"
+                rows="5"
+                aria-describedby="pista error-mensaje"></textarea>
+              <p id="error-mensaje" class="field-error" hidden></p>
+            </div>
+            <div hidden aria-hidden="true">
+              <label for="website">Deja este campo vacío</label>
+              <input
+                type="text"
+                name="website"
+                id="website"
+                tabindex="-1"
+                maxlength="200"
+                autocomplete="off"
+              />
+            </div>
+            <div>
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  id="consent"
+                  name="consent"
+                  type="checkbox"
+                  required
+                  aria-describedby="nota-privacidad error-consent"
+                />
+                <label class="form-check-label" for="consent">
+                  Autorizo el tratamiento de mis datos para atender mi consulta *
+                </label>
               </div>
-              <div class="contact-submit">
-                <button type="submit" class="btn btn-primary contact-submit-button">
-                  Enviar consulta
-                </button>
-              </div>
-              <p id="estadoFormulario" role="status" aria-live="polite" class="contact-status" />
-              <div id="alternativas" hidden>
-                <div class="contact-links mt-3">
-                  <Canales />
-                </div>
-              </div>
-            </form>
-            <div id="recibido" tabindex="-1" hidden>
-              <h2>Gracias por contactar con nosotros</h2>
-              <p>Hemos recibido tu consulta y nos pondremos en contacto contigo lo antes posible</p>
+              <p id="nota-privacidad" class="nota-privacidad">
+                Responsable: {titular.nombre} · Consulta tus derechos en la{' '}
+                <a href={url('/privacidad/')} target="_blank" rel="noopener noreferrer">
+                  política de privacidad<span class="visually-hidden"> (se abre en otra pestaña)</span>
+                </a>
+              </p>
+              <p id="error-consent" class="field-error" hidden></p>
             </div>
           </div>
-        ) : (
-          <p class="reading">
-            Para pedir presupuesto, indícanos el municipio y el número aproximado de plantas, viviendas y
-            locales. Si has recibido una notificación, cuéntanos qué te piden y cuándo vence el plazo
-          </p>
-        )
-      }
+          <div class="contact-submit">
+            <button type="submit" disabled={prueba} class="btn btn-primary contact-submit-button">
+              Enviar consulta
+            </button>
+          </div>
+          <p id="estadoFormulario" role="status" aria-live="polite" class="contact-status"></p>
+          <div id="alternativas" hidden>
+            <div class="contact-links mt-3">
+              <Canales />
+            </div>
+          </div>
+        </form>
+        <div id="recibido" tabindex="-1" hidden>
+          <h2>Gracias por contactar con nosotros</h2>
+          <p>Hemos recibido tu consulta y nos pondremos en contacto contigo lo antes posible</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>

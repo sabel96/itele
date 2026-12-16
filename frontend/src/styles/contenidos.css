@@ -94,7 +94,6 @@ main h2[id],
   letter-spacing: -0.032em;
 }
 .guia :is(.reading, .fuentes) a:not(.btn),
-.related a,
 .temas a {
   color: var(--acento-texto);
 }
@@ -132,9 +131,6 @@ main h2[id],
 }
 .fuentes small {
   color: var(--pizarra);
-}
-.related a {
-  font-size: 1.05rem;
 }
 .related h2,
 .cierre h2 {
@@ -186,10 +182,17 @@ main h2[id],
   text-decoration: none;
 }
 .temas a:hover,
-.related a:hover,
 .guia .reading a:not(.btn):hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
+}
+#contacto .aviso-prueba {
+  margin-bottom: 1.25rem;
+  padding: 0.65rem 0.9rem;
+  border-left: 3px solid var(--acento);
+  background: #22263108;
+  font-size: 0.96rem;
+  line-height: 1.45;
 }
 #contacto .nota-privacidad {
   margin: 0.45rem 0 0 1.5rem;
@@ -235,6 +238,19 @@ main:has(.error-page) {
   }
 }
 @media (max-width: 767.98px) {
+  #contacto.contact-section {
+    padding-top: 1.5rem;
+  }
+  #contacto .contact-intro {
+    margin-bottom: 1rem;
+  }
+  #contacto .aviso-prueba {
+    margin-bottom: 1rem;
+    padding: 0.5rem 0.75rem;
+  }
+  #contacto .contact-fieldset legend {
+    margin-bottom: 0.75rem;
+  }
   #contacto .service-options,
   .temas {
     grid-template-columns: minmax(0, 1fr);
@@ -358,6 +374,21 @@ main:has(.error-page) {
 @media (max-width: 679.98px) {
   .deficiencias {
     grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  /* En una columna cada ejemplo se ajusta al texto que contiene. */
+  .deficiencia {
+    --inset: 0.9rem;
+    display: block;
+    grid-row: auto;
+  }
+  .deficiencia h3 {
+    padding: 0.7rem var(--inset) 0.25rem;
+    line-height: 1.2;
+  }
+  .deficiencia p {
+    padding-bottom: 0.75rem;
+    line-height: 1.45;
   }
   .guia .container,
   main > nav.container {

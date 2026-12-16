@@ -1,0 +1,29 @@
+---
+import { fuentesITE } from '../data/business';
+const tramites = fuentesITE.enlaces.find((fuente) => fuente.id === 'tramites');
+if (!tramites) throw new Error('Falta el enlace de trámites en fuentesITE.enlaces de itele.json');
+---
+
+<h2 id="padrones">¿Dónde consultar el padrón municipal?</h2>
+<p>Elige el año en que toca pasar la ITE. El Ayuntamiento de León publica el padrón el año anterior</p>
+<ul>
+  {
+    fuentesITE.padrones.map(({ inspeccion, url }) => (
+      <li>
+        <a href={url} target="_blank" rel="noopener noreferrer">
+          Edificios que deben pasar la ITE en {inspeccion}
+          <span class="visually-hidden"> (PDF, se abre en otra pestaña)</span>
+        </a>
+      </li>
+    ))
+  }
+  <li>
+    <a href={tramites.url} target="_blank" rel="noopener noreferrer">
+      Otros años, trámites y modelos<span class="visually-hidden"> (se abre en otra pestaña)</span>
+    </a>
+  </li>
+</ul>
+<p>
+  La publicación del padrón tiene efectos de notificación. Si no encuentras tu dirección o los datos no
+  coinciden, consulta al Ayuntamiento antes de descartar la obligación, aunque no hayas recibido una carta
+</p>

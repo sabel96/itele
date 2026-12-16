@@ -7,6 +7,8 @@ import FAQ from '../components/FAQ.astro';
 import RelatedContent from '../components/RelatedContent.astro';
 import OfficialSources from '../components/OfficialSources.astro';
 import Desfavorable from '../components/Desfavorable.astro';
+import Padrones from '../components/Padrones.astro';
+import Obligatoriedad from '../components/Obligatoriedad.astro';
 import StructuredData from '../components/StructuredData.astro';
 import { url } from '../utils/paths';
 import ejemplos from '../data/deficiencias.json';
@@ -19,6 +21,7 @@ const { description, label, heading, action, sources } = entry.data;
 const title = entry.data.title.replaceAll('{{marca}}', marca);
 const intro = entry.data.intro.replaceAll('{{marca}}', marca);
 const negativa = entry.id === 'ite-desfavorable';
+const obligatoria = entry.id === 'ite-leon-obligatoria';
 const service = negativa ? 'orientacion' : 'ite';
 const origin = negativa ? 'ite-desfavorable' : '';
 const query = new URLSearchParams({ servicio: service });
@@ -44,8 +47,10 @@ const socialImage = negativa ? '/img/deficiencias/' + ejemplos[0].imagen : '/img
       <div class="reading">
         <p class="lead">{intro}</p>
         <a class="btn btn-primary" href={url('/contacto/?' + query)}>{action}</a>
+        {obligatoria && <Padrones />}
         <Content />
       </div>
+      {obligatoria && <Obligatoriedad />}
       {negativa && <Desfavorable />}
       {sources && <OfficialSources />}
     </div>
@@ -61,8 +66,13 @@ const socialImage = negativa ? '/img/deficiencias/' + ejemplos[0].imagen : '/img
         {origin}
         action="Consultar mi caso"
       />
+    ) : obligatoria ? (
+      <CTA
+        text="Si tienes dudas sobre cuándo le toca pasar la ITE a tu edificio o has recibido una notificación del Ayuntamiento, podemos revisarla contigo y explicarte qué pasos debes seguir"
+        consulta
+      />
     ) : (
-      <CTA {action} />
+      <CTA text="Cuéntanos dónde se encuentra el edificio y qué características tiene. Si te falta algún dato, te ayudamos a conseguirlo. Preparamos un presupuesto gratuito y sin compromiso" />
     )
   }
 </Base>

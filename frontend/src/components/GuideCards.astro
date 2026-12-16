@@ -1,6 +1,10 @@
 ---
-import { guides } from '../data/navigation';
+import { guides, type GuideCard } from '../data/navigation';
 import { url } from '../utils/paths';
+interface Props {
+  cards?: GuideCard[];
+}
+const { cards = guides } = Astro.props;
 const tags: Record<string, string> = {
   '/ite-leon-obligatoria/':
     'ITE obligatoria plazos padrón notificación vivienda antigüedad años documentación ayuntamiento normativa municipios cuándo pasar',
@@ -13,7 +17,7 @@ const tags: Record<string, string> = {
 
 <div class="guide-grid">
   {
-    guides.map(([path, title, text]) => (
+    cards.map(([path, title, text]) => (
       <a class="service-card guide-card" href={url(path)} data-tags={tags[path]}>
         <h3>{title}</h3>
         <p>{text}</p>
@@ -30,8 +34,8 @@ const tags: Record<string, string> = {
 
   .guide-card {
     display: grid;
-    grid-template-rows: subgrid;
-    grid-row: span 2;
+    grid-template-rows: auto 1fr;
+    align-items: start;
     color: inherit;
     text-decoration: none;
     row-gap: 0.75rem;
@@ -50,6 +54,12 @@ const tags: Record<string, string> = {
   @media (min-width: 992px) {
     .guide-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    @supports (grid-template-rows: subgrid) {
+      .guide-card {
+        grid-template-rows: subgrid;
+        grid-row: span 2;
+      }
     }
   }
 </style>

@@ -7,6 +7,7 @@ const {
   action = 'Solicitar presupuesto',
   service = 'ite',
   origin = '',
+  consulta = false,
   text = 'Cuéntanos dónde se encuentra tu edificio y qué necesitas. Si tienes dudas sobre la inspección o has recibido una notificación del Ayuntamiento, te ayudamos a entender qué pasos debes seguir',
 } = Astro.props;
 const query = new URLSearchParams({ servicio: service });
@@ -21,6 +22,13 @@ if (origin) query.set('origen', origin);
       <p class="reading">{text}</p>
       <div class="contact-links mt-4">
         <a class="btn btn-primary" href={url('/contacto/?' + query)}>{action}</a>
+        {
+          consulta && (
+            <a class="btn btn-outline-dark" href={url('/contacto/?servicio=orientacion')}>
+              Consultar mi caso
+            </a>
+          )
+        }
         <Canales />
       </div>
     </div>
